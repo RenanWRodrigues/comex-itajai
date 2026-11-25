@@ -40,7 +40,7 @@ flowchart LR
 | Jobs | `src/jobs` | conectores, db, domain | React |
 | API | `src/app/api` | db, domain | conectores (exceto rotas de saúde) |
 | UI | `src/app/(dash)`, `src/components` | API (fetch server-side), domain (formatadores) | segredos, chamadas a APIs externas |
-| 3D | `src/lib/lite3d` | nada (matemática + canvas) | React, rede |
+| 3D | `src/lib/lite3d` | só `topojson-client` (mapa); resto é matemática + canvas | React, rede externa, outras camadas; cores chegam por `theme` (tokens) |
 
 Regra verificada por teste de arquitetura (`tests/architecture.test.ts`, ver prompt 01) com `dependency-cruiser`.
 

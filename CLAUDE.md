@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–02 concluídos (esqueleto, esteira de testes, design system em `/_design`). Os scripts `db:*`, `seed:sim`,
+> **Estado atual:** prompts 00–03 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`). Os scripts `db:*`, `seed:sim`,
 > `ingest` e `fixtures:record` ainda falham de propósito (`scripts/not-yet.mjs`) até os prompts 05/06.
-> Próximo: `prompts/03-motor-3d.md`.
+> Próximo: `prompts/04-dominio-e-kpis.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,

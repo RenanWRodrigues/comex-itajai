@@ -1,3 +1,5 @@
+import type { Lite3DTheme } from '@/lib/lite3d/theme';
+
 /**
  * Ylumora design tokens (docs/DESIGN_SYSTEM.md). The single source of colour, radius, glass and type values.
  * `src/app/globals.css` declares the same values as CSS custom properties; tokens.test.ts keeps both in sync.
@@ -106,3 +108,30 @@ export const cssVars: Record<string, string> = {
   '--gap': `${space.gap}px`,
   '--max-w': `${space.maxWidth}px`,
 };
+
+/** Colours injected into the lite3d engine (src/lib/lite3d stays independent of the UI layer). */
+export const lite3dTheme: Lite3DTheme = {
+  font: 'Inter, system-ui, sans-serif',
+  ink: color.ink,
+  mut: color.mut,
+  base: color.bg,
+  labelBg: 'rgba(4,5,26,0.78)',
+  tipBg: 'rgba(11,13,42,.94)',
+  tipBorder: color.vi,
+  oceanEdge: '#0B1650',
+  oceanMid: '#0A1240',
+  graticule: 'rgba(120,140,255,0.16)',
+  land: '#1C2468',
+  landStroke: 'rgba(96,130,255,0.75)',
+  highlightLand: '#1E5F86',
+  highlightStroke: color.cy,
+  atmosphere: '#5B8CFF',
+  rim: 'rgba(140,190,255,0.55)',
+  origin: color.cy,
+  scale: [color.cy, color.vi, color.mg],
+  floor: 'rgba(34,40,110,0.25)',
+  floorGrid: 'rgba(140,150,255,0.22)',
+};
+
+/** Route/column colour by on-time performance (semantic: cyan ≥ 90 %, violet 80–90 %, pink < 80 %). */
+export const otdColor = (otd: number) => (otd >= 0.9 ? color.cy : otd >= 0.8 ? color.vi : color.mg);

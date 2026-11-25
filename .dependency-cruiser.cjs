@@ -64,10 +64,12 @@ module.exports = {
     },
     {
       name: 'lite3d-is-standalone',
-      comment: 'Motor 3D: só matemática + canvas. Sem React, rede ou outras camadas.',
+      comment: 'Motor 3D: só matemática + canvas (+ topojson-client para o mapa). Sem React, rede externa ou outras camadas.',
       severity: 'error',
       from: { path: '^src/lib/lite3d' },
-      to: { pathNot: '^src/lib/lite3d' },
+      to: {
+        pathNot: ['^src/lib/lite3d', 'node_modules/topojson-client/', 'node_modules/@types/topojson-(client|specification)/'],
+      },
     },
     {
       name: 'no-circular',
@@ -78,7 +80,8 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: 'node_modules' },
-    exclude: { path: '\\.test\\.tsx?$' },
+    // Test files and test-only helpers (testing/ folders) may import vitest and fixtures.
+    exclude: { path: ['\\.test\\.tsx?$', '/testing/'] },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: 'tsconfig.json' },
     enhancedResolveOptions: {

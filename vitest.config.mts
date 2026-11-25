@@ -26,6 +26,7 @@ export default defineConfig({
         'src/app/**/{page,layout,loading,error,not-found,template}.tsx',
         // Dev-only catalogue, exercised by e2e (visual + a11y).
         'src/app/%5Fdesign/**',
+        'src/app/%5F3d/**',
       ],
       reporter: ['text-summary', 'html', 'lcov'],
       // Targets from docs/TESTING.md — the CI fails below these.

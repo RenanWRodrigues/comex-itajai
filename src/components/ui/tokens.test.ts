@@ -1,6 +1,6 @@
 import { globSync, readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { cssVars, toneInk, color } from './tokens';
+import { cssVars, toneInk, color, otdColor } from './tokens';
 
 const css = readFileSync('src/app/globals.css', 'utf8');
 const declared = Object.fromEntries(
@@ -15,6 +15,16 @@ describe('tokens', () => {
   it('mapeia a semântica das metas para cores fixas', () => {
     expect(toneInk).toEqual({ good: color.cy, warn: color.warnInk, bad: color.badInk, ref: color.au });
   });
+});
+
+describe('otdColor', () => {
+  it.each([
+    [0.95, color.cy],
+    [0.9, color.cy],
+    [0.85, color.vi],
+    [0.8, color.vi],
+    [0.62, color.mg],
+  ])('OTD %d → cor da faixa', (otd, c) => expect(otdColor(otd)).toBe(c));
 });
 
 describe('regra 8 do CLAUDE.md — só tokens nos componentes', () => {

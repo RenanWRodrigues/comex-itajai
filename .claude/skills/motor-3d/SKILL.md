@@ -27,8 +27,15 @@ versão TypeScript em `src/lib/lite3d/` com a mesma API.
 | `surface.ts` | `createSurface3D(host, opts)` → grade (x × y) → z com cores por valor |
 | `loop.ts` | laço com `requestAnimationFrame`, pausa fora da tela (`IntersectionObserver`) e aba oculta |
 | `labels.ts` | colisão de rótulos e clamp dentro do canvas |
+| `scene.ts` | câmera, enquadramento, piso, eixos, arrasto/giro/zoom compartilhados por barras e superfície |
+| `dom.ts` | canvas + dica (texto puro via `textContent`, nunca HTML), `observeSize`, `fitCanvas` |
+| `theme.ts` | tipo `Lite3DTheme`; as cores vêm de `lite3dTheme` em `src/components/ui/tokens.ts` |
+| `index.ts` | API pública usada pelos wrappers |
 
 Wrappers React em `src/components/charts3d/*` só fazem `useEffect(create → setData → destroy)`; nada de cálculo.
+`Chart3DShell` dá a todos os gráficos os botões Pausar/Girar, +, −, Centralizar, `role="img"` + `aria-label` e o
+texto alternativo quando não há canvas 2D. O motor não importa nada da UI: cores entram pelo `theme`.
+Página de demonstração: `/_3d` (só em desenvolvimento).
 
 ## Regras
 - Raster do globo em resolução fixa (400 px) escalado; overlays vetoriais em resolução real (`devicePixelRatio ≤ 2`).

@@ -52,3 +52,9 @@ next-env.d.ts
 /test-results/
 /blob-report/
 /playwright/.cache/
+
+# pnpm store accidentally created inside the repo by containers
+/.pnpm-store/
+
+# generated on install from world-atlas (scripts/copy-world.mjs)
+/public/world/
