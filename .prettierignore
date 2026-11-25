@@ -10,3 +10,4 @@ data
 docs
 prompts
 *.md
+src/app/globals.css

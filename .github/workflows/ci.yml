@@ -39,8 +39,6 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: E2E + a11y
         run: pnpm test:e2e
-      - name: Visual
-        run: pnpm test:visual
 
       - name: Upload reports
         if: ${{ !cancelled() }}
@@ -51,4 +49,30 @@ jobs:
             coverage/
             playwright-report/
             test-results/
+          retention-days: 14
+
+  visual:
+    # Same image as `pnpm test:visual` uses locally via Docker, so baselines match byte for byte.
+    # Keep the tag equal to the @playwright/test version in package.json.
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --ipc=host
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Visual comparison
+        run: pnpm test:visual
+      - name: Upload diffs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diffs
+          path: test-results/
           retention-days: 14

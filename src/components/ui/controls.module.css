@@ -1,0 +1,65 @@
+/* Shared styles for filter controls (SegmentedControl, Select, Button). */
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+}
+
+.segButton {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--mut);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.segButton:hover {
+  color: var(--ink);
+}
+
+.segButton[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--grad-active);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.select {
+  min-height: 44px;
+  padding: 8px 10px;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 14px;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--cy);
+}

@@ -16,7 +16,7 @@
     "test": "vitest run --project unit --project dom",
     "test:watch": "vitest --project unit --project dom",
     "test:e2e": "playwright test --project=chromium --project=mobile",
-    "test:visual": "playwright test --project=visual --pass-with-no-tests",
+    "test:visual": "node scripts/visual.mjs",
     "test:live": "vitest run --project live",
     "depcruise": "depcruise",
     "db:generate": "node scripts/not-yet.mjs db:generate 05",

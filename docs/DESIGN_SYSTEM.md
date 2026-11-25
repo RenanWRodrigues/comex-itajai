@@ -21,6 +21,13 @@ Referências visuais: `design-reference/assets/site-ylumora.png` (site), `design
 | raio | 14 (cartão pequeno) · 18 (cartão) · 999 (pílula) | |
 | vidro | `background: linear-gradient(180deg,rgba(14,16,52,.62),rgba(6,8,30,.72)); backdrop-filter: blur(14px)` | cartões |
 
+Tokens de apoio (também em `tokens.ts`): `--line-soft`, `--warn-ink` `#B9A6FF` e `--bad-ink` `#FF7AB4` (versões de texto
+de violeta/rosa), fundos de pílula, `--surface`, `--field` e `--grad-active` `#0E7490→#6D28D9` (botão ativo: o par do
+protótipo `#22C5F0→#8B5CF6` com texto branco fica abaixo de AA).
+
+**Contraste** (verificado em `src/components/ui/contrast.test.ts`): direto sobre o céu só `--ink` e `--mut`; `--dim` e as
+cores semânticas só dentro de cartões, faixa de KPIs ou barra de filtros (sobre o brilho violeta ficam abaixo de 4,5:1).
+
 Semântica de cor é **sempre** a mesma: ciano = bom, violeta = atenção, rosa = ruim. Nunca só cor: acompanhe com
 texto ("meta 95%"), ícone ou posição.
 

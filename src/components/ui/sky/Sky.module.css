@@ -1,0 +1,24 @@
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Planet horizon: 160vw × 120vh ellipse starting at 86vh with a blue rim of light. */
+.horizon {
+  position: absolute;
+  top: 86vh;
+  left: -30vw;
+  width: 160vw;
+  height: 120vh;
+  border-radius: 50%;
+}

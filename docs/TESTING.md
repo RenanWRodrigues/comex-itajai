@@ -10,7 +10,7 @@
 | Integração banco | Vitest + PGlite | `src/db/**/*.test.ts`, `src/jobs/**/*.test.ts` | migrações, upsert idempotente, ingestão ponta a ponta |
 | Componente | Testing Library | `src/components/**/*.test.tsx` | renderização, estados vazio/erro, acessibilidade básica |
 | E2E | Playwright | `e2e/*.spec.ts` | filtros recalculam KPIs, navegação, upload CSV |
-| Visual | Playwright screenshots | `e2e/visual/*.spec.ts` | fundo Ylumora, layout, 3D renderizado (tolerância 2%) |
+| Visual | Playwright screenshots | `e2e/visual/*.spec.ts` | fundo Ylumora, layout, 3D renderizado (tolerância 2%). Sempre em Linux: `pnpm test:visual` usa a imagem `mcr.microsoft.com/playwright` via Docker fora do Linux, e o CI roda na mesma imagem |
 | A11y | @axe-core/playwright | `e2e/a11y.spec.ts` | zero violações sérias/críticas |
 | Ao vivo | Vitest (`--project live`) | `tests/live/*.test.ts` | APIs reais ainda batem com o schema (nightly) |
 

@@ -1,25 +1,102 @@
-/* Minimal base until the Ylumora tokens land in prompt 02. */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+/* Ylumora tokens as CSS custom properties — keep in sync with src/components/ui/tokens.ts (tokens.test.ts checks). */
+:root {
+  color-scheme: dark;
+  --bg: #04051A;
+  --ink: #F5F7FB;
+  --mut: #B4BCD6;
+  --dim: #8F98B8;
+  --line: rgba(140,150,255,.2);
+  --line-soft: rgba(140,150,255,.12);
+  --cy: #22D3EE;
+  --vi: #8B5CF6;
+  --mg: #EC4899;
+  --au: #E8C26A;
+  --ok: #34D399;
+  --warn-ink: #B9A6FF;
+  --bad-ink: #FF7AB4;
+  --pill-warn-ink: #C9B8FF;
+  --pill-good-bg: rgba(34,211,238,.14);
+  --pill-warn-bg: rgba(139,92,246,.2);
+  --pill-bad-bg: rgba(236,72,153,.18);
+  --pill-ref-bg: rgba(232,194,106,.16);
+  --surface: rgba(11,13,42,.62);
+  --field: rgba(4,5,26,.75);
+  --grad: linear-gradient(90deg,#22D3EE,#8B5CF6 55%,#EC4899);
+  --grad-title: linear-gradient(90deg,#F43F8E,#8B5CF6 45%,#00C8FF 80%);
+  --glass: linear-gradient(180deg,rgba(14,16,52,.62),rgba(6,8,30,.72));
+  --grad-active: linear-gradient(90deg,#0E7490,#6D28D9);
+  --r-sm: 14px;
+  --r-md: 18px;
+  --r-pill: 999px;
+  --blur-glass: 14px;
+  --blur-surface: 12px;
+  --gap: 14px;
+  --max-w: 1360px;
 }
 
-html {
-  color-scheme: dark;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  margin: 0;
 }
 
 body {
-  background: #04051a;
-  color: #f5f7fb;
-  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 var(--font-inter, Inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-.placeholder {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
-  padding: 24px;
-  text-align: center;
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+:where(a, button, select, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--cy);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

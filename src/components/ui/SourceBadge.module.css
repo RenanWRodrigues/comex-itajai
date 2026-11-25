@@ -1,0 +1,22 @@
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.live {
+  color: var(--ok);
+}
+
+.ref {
+  color: var(--mut);
+}
+
+.sim {
+  color: var(--au);
+}

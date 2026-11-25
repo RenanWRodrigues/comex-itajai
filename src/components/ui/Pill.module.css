@@ -1,0 +1,28 @@
+.pill {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.good {
+  background: var(--pill-good-bg);
+  color: var(--cy);
+}
+
+.warn {
+  background: var(--pill-warn-bg);
+  color: var(--pill-warn-ink);
+}
+
+.bad {
+  background: var(--pill-bad-bg);
+  color: var(--bad-ink);
+}
+
+.ref {
+  background: var(--pill-ref-bg);
+  color: var(--au);
+}

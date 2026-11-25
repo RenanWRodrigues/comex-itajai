@@ -1,0 +1,74 @@
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: var(--gap);
+}
+
+.row {
+  display: grid;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.r1 {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+}
+
+.r3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.gradBar {
+  height: 12px;
+  border-radius: 6px;
+  background: var(--grad);
+}
+
+.tipArea {
+  position: relative;
+  height: 110px;
+  border: 1px dashed var(--line);
+  border-radius: var(--r-sm);
+}
+
+.pointer {
+  position: absolute;
+  left: 46px;
+  top: 22px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cy);
+}
+
+@media (max-width: 1080px) {
+  .r1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .r3 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .r3 > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .r3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

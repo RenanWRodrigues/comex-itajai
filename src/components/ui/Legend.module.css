@@ -1,0 +1,48 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--mut);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+}
+
+.mark {
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.line {
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.cy {
+  background: var(--cy);
+}
+.vi {
+  background: var(--vi);
+}
+.mg {
+  background: var(--mg);
+}
+.au {
+  background: var(--au);
+}
+.grad {
+  background: var(--grad);
+}

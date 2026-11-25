@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–01 concluídos (esqueleto Next 15 + esteira de testes). Os scripts `db:*`, `seed:sim`,
+> **Estado atual:** prompts 00–02 concluídos (esqueleto, esteira de testes, design system em `/_design`). Os scripts `db:*`, `seed:sim`,
 > `ingest` e `fixtures:record` ainda falham de propósito (`scripts/not-yet.mjs`) até os prompts 05/06.
-> Próximo: `prompts/02-design-system.md`.
+> Próximo: `prompts/03-motor-3d.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,
@@ -35,7 +35,7 @@ pnpm vitest run src/domain/kpis/otd.test.ts    # um arquivo
 pnpm vitest run -t "demurrage"                 # testes pelo nome
 pnpm playwright test e2e/demurrage.spec.ts     # um e2e
 pnpm test:e2e            # Playwright (sobe o app sozinho)
-pnpm test:visual         # screenshots (baselines só em Linux/CI — fontes diferem no Windows)
+pnpm test:visual         # screenshots em Linux: via Docker no Windows/macOS (Docker Desktop ligado), direto no CI
 pnpm test:live           # contratos contra as APIs reais (só manual ou nightly; precisa de rede)
 pnpm db:generate && pnpm db:migrate
 pnpm seed:sim            # gera dados simulados determinísticos (semente 20261124)

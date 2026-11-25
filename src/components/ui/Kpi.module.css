@@ -1,0 +1,62 @@
+.kpi {
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  backdrop-filter: blur(var(--blur-surface));
+  -webkit-backdrop-filter: blur(var(--blur-surface));
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.value {
+  display: block;
+  margin: 2px 0;
+  font:
+    800 clamp(19px, 1.6vw, 25px) / 1.15 var(--font-inter, Inter),
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  font-style: normal;
+  font-size: 12.5px;
+  white-space: nowrap;
+  color: var(--mut);
+}
+
+/* Shape + colour: an icon per tone (hidden from assistive tech, which gets the sr-only text instead). */
+.note[data-tone]::before {
+  margin-right: 4px;
+}
+.note[data-tone='good'] {
+  color: var(--cy);
+}
+.note[data-tone='good']::before {
+  content: '✓' / '';
+}
+.note[data-tone='warn'] {
+  color: var(--warn-ink);
+}
+.note[data-tone='warn']::before {
+  content: '!' / '';
+}
+.note[data-tone='bad'] {
+  color: var(--bad-ink);
+}
+.note[data-tone='bad']::before {
+  content: '✕' / '';
+}
+.note[data-tone='ref'] {
+  color: var(--au);
+}
+.note[data-tone='ref']::before {
+  content: '◆' / '';
+}
