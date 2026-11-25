@@ -22,6 +22,8 @@ function run(cmd, args) {
 if (process.platform === 'linux') run('pnpm', ['exec', ...playwrightArgs]);
 
 const { version } = JSON.parse(readFileSync('node_modules/@playwright/test/package.json', 'utf8'));
+// The Playwright image ships Node without corepack, so install the pnpm pinned in package.json.
+const pnpmVersion = JSON.parse(readFileSync('package.json', 'utf8')).packageManager.replace(/^pnpm@/, '');
 const image = `mcr.microsoft.com/playwright:v${version}-noble`;
 
 const probe = spawnSync('docker', ['info', '--format', '{{.OSType}}'], { encoding: 'utf8' });
@@ -55,5 +57,5 @@ run('docker', [
   image,
   'bash',
   '-c',
-  `corepack enable && pnpm install --frozen-lockfile --reporter=silent && pnpm exec ${playwrightArgs.map((a) => `'${a}'`).join(' ')}`,
+  `npm install -g pnpm@${pnpmVersion} --silent && pnpm install --frozen-lockfile --reporter=silent --store-dir /tmp/pnpm-store && pnpm exec ${playwrightArgs.map((a) => `'${a}'`).join(' ')}`,
 ]);

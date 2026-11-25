@@ -85,7 +85,7 @@ export function DesignDemo() {
         <Kpi id="lead_time" label="Lead time" value={fmtDays(46.2)} note="p90 61,0 dias" tone="warn" />
         <Kpi id="clearance_time" label="Desembaraço" value={fmtDays(2.25)} note="importação" />
         <Kpi id="dd_cost" label="Demurrage" value={fmtUsd(82_340)} note={fmtBrl(470_000)} tone="ref" />
-        <Kpi id="containers_at_risk" label="Em risco" value={fmtInt(12)} note="≤ 3 dias de free time" tone="warn" />
+        <Kpi id="containers_at_risk" label="Em risco" value={fmtInt(12)} note="free time ≤ 3 dias" tone="warn" />
         <Kpi id="teus" label="Volume" value={`${fmtInt(1366)} TEUs`} />
       </section>
 

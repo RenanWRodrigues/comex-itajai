@@ -104,6 +104,7 @@ describe('Table', () => {
   it('é nomeada pela legenda e alinha números à direita', () => {
     render(<Table caption="Desempenho por rota" columns={columns} rows={rows} rowKey={(r) => r.port} />);
     const table = screen.getByRole('table', { name: 'Desempenho por rota' });
+    expect(screen.getByRole('region', { name: 'Desempenho por rota' })).toHaveAttribute('tabindex', '0');
     const cell = within(table).getByText('1.366');
     expect(cell.className).toMatch(/num/);
     expect(cell).toHaveAttribute('data-label', 'TEUs');

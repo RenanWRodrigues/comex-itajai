@@ -35,7 +35,8 @@ export function Table<Row>({
   emptyMessage = 'Sem dados para os filtros escolhidos.',
 }: Props<Row>) {
   return (
-    <div className={styles.scroll}>
+    // Focusable, named region so keyboard users can scroll wide tables (axe: scrollable-region-focusable).
+    <div className={styles.scroll} role="region" aria-label={caption} tabIndex={0}>
       <table className={styles.table}>
         <caption className={captionHidden ? 'sr-only' : styles.caption}>{caption}</caption>
         <thead>

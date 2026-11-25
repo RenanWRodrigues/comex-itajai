@@ -1,7 +1,8 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Keep the dev-mode badge out of screenshots (visual baselines run against `next dev`).
+  devIndicators: false,
 };
 
 export default nextConfig;

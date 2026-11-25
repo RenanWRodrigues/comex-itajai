@@ -26,9 +26,15 @@
 }
 
 .note {
+  /* Wrap to at most two lines instead of truncating: a KPI note is information, not decoration. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
   font-style: normal;
   font-size: 12.5px;
-  white-space: nowrap;
+  line-height: 1.35;
   color: var(--mut);
 }
 
