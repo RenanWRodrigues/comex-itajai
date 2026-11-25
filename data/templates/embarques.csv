@@ -1,0 +1,4 @@
+booking_ref;flow;carrier_id;origin_locode;dest_locode;etd;atd;eta_initial;ata;promised_date;delivered_at;qty_ordered;qty_delivered;teus;contract_transit_days;rolled
+BK-0001;import;A;CNSHA;BRITJ;02/10/2026 18:00;03/10/2026 02:00;10/11/2026 08:00;11/11/2026 06:00;20/11/2026;19/11/2026 16:30;100;100;2;38;false
+BK-0002;import;C;CNNGB;BRITJ;05/10/2026 12:00;06/10/2026 09:00;12/11/2026 08:00;15/11/2026 22:00;22/11/2026;24/11/2026 10:00;40;38;4;37;false
+BK-0003;export;B;BRITJ;NLRTM;01/11/2026 20:00;02/11/2026 04:00;24/11/2026 07:00;;05/12/2026;;1;0;1;22;true

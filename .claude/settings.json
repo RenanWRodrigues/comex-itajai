@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm install)",
+      "Bash(pnpm add:*)",
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm typecheck:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm vitest:*)",
+      "Bash(pnpm playwright:*)",
+      "Bash(pnpm build)",
+      "Bash(pnpm db:*)",
+      "Bash(pnpm seed:sim)",
+      "Bash(pnpm dev)",
+      "Bash(node .claude/skills/novo-kpi/scripts/scaffold-kpi.mjs:*)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/*.pfx)",
+      "Read(./**/*.p12)",
+      "Bash(cat .env*)",
+      "Bash(pnpm ingest --source=siscomex:*)"
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+invoice_no;container_no;kind;days;amount;currency;invoice_date;status
+INV-9001;YLMU1234565;demurrage;0;0,00;USD;20/11/2026;paga
+INV-9002;YLMU2345671;demurrage;3;420,00;USD;24/11/2026;aberta

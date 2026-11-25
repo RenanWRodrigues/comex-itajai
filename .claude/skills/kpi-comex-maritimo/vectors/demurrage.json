@@ -1,0 +1,7 @@
+[
+  {"id":"D1","discharged_at":"2026-11-01T10:00:00-03:00","gate_out_at":"2026-11-10T09:00:00-03:00","free_days":7,"tiers":[{"from":1,"to":null,"rate_cents":10000}],"expect":{"used":10,"excess":3,"cost_cents":30000}},
+  {"id":"D2","discharged_at":"2026-11-01T23:50:00-03:00","gate_out_at":"2026-11-02T00:10:00-03:00","free_days":7,"tiers":[{"from":1,"to":null,"rate_cents":10000}],"expect":{"used":2,"excess":0,"cost_cents":0}},
+  {"id":"D3","discharged_at":"2026-11-01T08:00:00-03:00","gate_out_at":"2026-11-15T17:00:00-03:00","free_days":7,"tiers":[{"from":1,"to":5,"rate_cents":10000},{"from":6,"to":null,"rate_cents":15000}],"expect":{"used":15,"excess":8,"cost_cents":95000}},
+  {"id":"D4","discharged_at":"2026-11-20T08:00:00-03:00","gate_out_at":null,"today":"2026-11-24T12:00:00-03:00","free_days":7,"threshold":3,"tiers":[{"from":1,"to":null,"rate_cents":10000}],"expect":{"used":5,"remaining":2,"at_risk":true}},
+  {"id":"D6","discharged_at":"2026-11-01T02:30:00Z","gate_out_at":"2026-11-07T12:00:00-03:00","free_days":7,"tiers":[{"from":1,"to":null,"rate_cents":10000}],"expect":{"used":8,"excess":1,"cost_cents":10000}}
+]

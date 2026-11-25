@@ -1,0 +1,61 @@
+# Fontes de dados
+
+> Verifique cada endpoint com `pnpm fixtures:record` antes de implementar o conector. Se o formato real divergir
+> deste documento, atualize aqui **e** o schema Zod no mesmo commit.
+
+## 1. Comex Stat (MDIC/Secex) — aberta, gratuita
+- Base: `https://api-comexstat.mdic.gov.br`
+- Consultas (POST, JSON): `/general` (Brasil, 1997→), `/cities` (por município, 1997→), `/historical-data/` (1989–1996).
+- Descoberta (GET): `/general/details`, `/general/filters`, `/general/filters/{filtro}`, `/general/metrics`,
+  `/general/dates/updated`, tabelas auxiliares de países, NCM, UF, URF, vias.
+- Grupos usados (`details`): `country`, `state`, `urf` (unidade da Receita), `via`, `ncm`, `heading` (SH4), `chapter` (SH2), `economicBlock`.
+- Métricas: `metricFOB`, `metricKG`, `metricStatistic`, e em importação `metricFreight`, `metricInsurance`, `metricCIF`
+  (confirme em `/general/metrics`).
+- Corpo exemplo (confirmar nomes na descoberta):
+  ```json
+  {"flow":"import","monthDetail":true,"period":{"from":"2026-01","to":"2026-10"},
+   "filters":[{"filter":"urf","values":["0927800"]}],"details":["country","heading","via"],"metrics":["metricFOB","metricKG"]}
+  ```
+  O código da URF do Porto de Itajaí deve ser obtido em `/general/filters/urf` (não confie em código fixo).
+- Limites: a API costuma devolver **HTTP 429** pedindo nova tentativa em **10 s**, e às vezes timeout; respostas muito
+  grandes são recusadas — quebre por ano e por fluxo. Retry: até 5 tentativas, espera ≥ 10 s, jitter.
+- Atualização: mensal, no início do mês seguinte.
+
+## 2. ANTAQ — Estatístico Aquaviário (dados abertos)
+- Página de download da base histórica: `https://web3.antaq.gov.br/ea/sense/download.html#pt`
+- Arquivos anuais compactados com tabelas em texto separado por `;` (atracações, tempos de atracação, carga…).
+  **Confirme nomes de arquivos e colunas** na primeira gravação e registre aqui.
+- Uso: tempo de espera para atracação, tempo atracado, movimentação por porto/terminal/mês para Itajaí, Navegantes,
+  Itapoá, São Francisco do Sul, Paranaguá, Santos, Rio Grande.
+- Atualização: periódica (inventário de dados da ANTAQ cita atualização trimestral do download).
+- Implementação: baixar zip → stream de descompactação → parse CSV `;` com `latin1`/`utf8` conforme cabeçalho → upsert.
+
+## 3. Banco Central — gratuito
+- PTAX (Olinda): `https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='MM-DD-YYYY'&@dataFinalCotacao='MM-DD-YYYY'&$format=json`
+  → `value[]` com `cotacaoCompra`, `cotacaoVenda`, `dataHoraCotacao`.
+- SGS: `https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json&dataInicial=dd/MM/aaaa&dataFinal=dd/MM/aaaa`
+  - Consultas por período limitadas a **10 anos**; o atalho `/ultimos/N` devolve **no máximo 20** valores.
+  - Série 1 = dólar comercial venda (diário).
+
+## 4. Portal Único Siscomex — dados da própria empresa (autenticado)
+- Documentação: `https://docs.portalunico.siscomex.gov.br` (introdução à API pública e Swagger por módulo: DUIMP, DU-E, CCT).
+- Autenticação: `POST https://portalunico.siscomex.gov.br/portal/api/autenticar` com **TLS mútuo e certificado
+  ICP-Brasil (e-CPF/e-CNPJ)** do representante, header `Role-Type` com o perfil (ex.: `IMPEXP`; confirmar na documentação).
+  Resposta traz os headers `Set-Token` (enviar como `Authorization`) e `X-CSRF-Token` (enviar como `X-CSRF-Token`),
+  válidos por **60 minutos**. Ambiente de validação: `https://val.portalunico.siscomex.gov.br`.
+- Regras: **não autenticar em intervalos < 60 s**; reutilizar o token até expirar; respeitar o limite de consultas
+  automatizadas à DUIMP publicado pelo Siscomex; nunca paralelizar autenticação.
+- Uso no projeto: situação da DUIMP/DI (registro, canal, desembaraço), DU-E (registro, desembaraço, averbação),
+  presença de carga. Campos exatos: consultar Swagger e gravar fixtures **anonimizadas**.
+- Alternativa paga: APIs do Serpro (Consulta DU-E, Integra Comex) — fora do escopo inicial.
+- Padrão: `SISCOMEX_ENABLED=false` → conector usa fixtures/simulação.
+
+## 5. Dados internos (ERP/TMS/armadores)
+- Embarques, contêineres, eventos (ETD/ATD/ETA/ATA, descarga, gate-out, devolução de vazio), faturas de demurrage,
+  free time e tarifas por armador/contrato.
+- Entrada inicial: upload CSV com templates em `data/templates/`. Depois: API do ERP/TMS (fora do escopo deste kit).
+
+## 6. Referências geográficas
+- `world-atlas` (TopoJSON, Natural Earth 110m, domínio público) para o globo.
+- UN/LOCODE para portos (lista curada em `src/db/seed/ports.ts`, com lat/lon).
+- Rotas marítimas: pontos de passagem curados em `src/db/seed/routes.ts` (copiar de `design-reference/comex-itajai-3d.html`, objeto `PORTS`).

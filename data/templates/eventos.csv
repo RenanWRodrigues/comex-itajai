@@ -1,0 +1,5 @@
+booking_ref;event;occurred_at;location;note
+BK-0001;berthed;11/11/2026 10:00;BRITJ;berço 2
+BK-0001;declaration_registered;12/11/2026 09:30;BRITJ;DUIMP
+BK-0001;channel_assigned;12/11/2026 15:10;BRITJ;verde
+BK-0001;released;13/11/2026 08:00;BRITJ;

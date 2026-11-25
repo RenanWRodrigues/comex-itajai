@@ -1,0 +1,4 @@
+container_no;booking_ref;type;terminal_id;discharged_at;gate_out_at;empty_returned_at;free_days_demurrage;free_days_detention;free_mode;tariff_tiers
+YLMU1234565;BK-0001;40HC;NORTE;11/11/2026 14:00;16/11/2026 09:00;18/11/2026 15:00;7;7;separate;1-5:120.00|6+:180.00
+YLMU2345671;BK-0002;40HC;SUL;16/11/2026 08:00;;;7;7;separate;1-5:140.00|6+:200.00
+YLMU3456788;BK-0002;20DC;SUL;16/11/2026 08:00;;;14;0;combined;1+:90.00

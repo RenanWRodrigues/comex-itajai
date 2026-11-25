@@ -1,0 +1,39 @@
+# Estratégia de testes
+
+## Pirâmide
+| Camada | Ferramenta | Onde | O que prova |
+|---|---|---|---|
+| Unitário | Vitest | `src/**/*.test.ts` | regras puras: KPIs, datas, demurrage, matemática 3D, parsers |
+| Propriedade | fast-check | `src/domain/**/*.prop.test.ts` | invariantes (0 ≤ OTD ≤ 1; custo monotônico em dias; projeção 3D inversível) |
+| Contrato | Vitest + Zod + fixtures | `src/connectors/**/contract.test.ts` | resposta gravada da API passa no schema e no mapeamento |
+| Integração HTTP | Vitest + MSW 2 | `src/connectors/**/client.test.ts` | retry 429, timeout, paginação, autenticação |
+| Integração banco | Vitest + PGlite | `src/db/**/*.test.ts`, `src/jobs/**/*.test.ts` | migrações, upsert idempotente, ingestão ponta a ponta |
+| Componente | Testing Library | `src/components/**/*.test.tsx` | renderização, estados vazio/erro, acessibilidade básica |
+| E2E | Playwright | `e2e/*.spec.ts` | filtros recalculam KPIs, navegação, upload CSV |
+| Visual | Playwright screenshots | `e2e/visual/*.spec.ts` | fundo Ylumora, layout, 3D renderizado (tolerância 2%) |
+| A11y | @axe-core/playwright | `e2e/a11y.spec.ts` | zero violações sérias/críticas |
+| Ao vivo | Vitest (`--project live`) | `tests/live/*.test.ts` | APIs reais ainda batem com o schema (nightly) |
+
+## Metas de cobertura (falham o CI)
+`src/domain` ≥ 90% linhas e ramos · `src/connectors` ≥ 85% · `src/lib/lite3d` ≥ 80% · total ≥ 80%.
+
+## Convenções
+- Nome: `describe('<unidade>')` + `it('<comportamento esperado> quando <condição>')`, em português.
+- Relógio: `vi.useFakeTimers(); vi.setSystemTime(new Date('2026-11-24T12:00:00-03:00'))` em testes de data.
+- Aleatoriedade: geradores com semente; nada de `Math.random` em código testado (injete `rng`).
+- Fixtures: `tests/fixtures/<fonte>/<caso>.json`, gravadas com `pnpm fixtures:record`, **anonimizadas** (Siscomex:
+  troque números de declaração, CNPJ e nomes). Nunca grave token, cookie ou certificado.
+- Banco: cada teste cria um PGlite novo com migrações (`createTestDb()`), sem estado compartilhado.
+- Proibido: `.only`, `.skip` sem issue vinculada, `sleep` real (use timers falsos), rede real fora de `tests/live`.
+
+## Como testar o 3D
+1. **Matemática** (unitário): `project()`/`unproject()` inversíveis; ponto central visível; ponto antípoda invisível;
+   `densify()` mantém extremos e distância angular; `decodeWorld()` com fixture TopoJSON pequena.
+2. **Canvas** (componente, `vitest-canvas-mock` ou `@napi-rs/canvas`): renderiza sem exceção com dados vazios, 1 rota, 50 rotas.
+3. **Pixel** (Playwright): após render, `getImageData` no centro do globo ≠ cor do fundo; pixel no canto = fundo.
+4. **Visual**: screenshot do card com rotação pausada (`?static=1` congela tempo e ângulo).
+5. **Desempenho**: frame do globo < 16 ms em média (Playwright `performance.now()` em 120 frames, CI tolerância 25 ms).
+
+## CI (GitHub Actions `ci.yml`)
+lint → typecheck → test (cobertura) → build → e2e + a11y + visual (Chromium) → upload de relatórios.
+`nightly.yml`: `pnpm test:live` + ingestão em homologação; abre issue automática se um contrato quebrar.
