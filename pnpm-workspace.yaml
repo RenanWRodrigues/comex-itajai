@@ -1,0 +1,6 @@
+onlyBuiltDependencies:
+  - esbuild
+
+# eslint-config-next 15 loads its plugins by name through FlatCompat
+publicHoistPattern:
+  - '*eslint*'

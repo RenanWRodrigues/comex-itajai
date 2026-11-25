@@ -1,0 +1,42 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const PORT = 3000;
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${PORT}`;
+
+export default defineConfig({
+  testDir: 'e2e',
+  snapshotPathTemplate: 'e2e/__screenshots__/{testFilePath}/{arg}-{projectName}{ext}',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  ...(process.env.CI ? { workers: 2 } : {}),
+  reporter: process.env.CI ? [['html', { open: 'never' }], ['github']] : [['list']],
+  use: {
+    baseURL,
+    locale: 'pt-BR',
+    timezoneId: 'America/Sao_Paulo',
+    trace: 'on-first-retry',
+  },
+  projects: [
+    { name: 'chromium', testIgnore: /visual\//, use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile', testIgnore: /visual\//, use: { ...devices['Pixel 7'] } },
+    {
+      // Screenshot comparisons. Baselines must be generated on Linux (CI or the Playwright
+      // Docker image): font rendering differs on Windows/macOS and would always mismatch.
+      name: 'visual',
+      testMatch: /visual\/.*\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+  ],
+  // Without PLAYWRIGHT_BASE_URL, start the app ourselves (reused locally if already running).
+  ...(process.env.PLAYWRIGHT_BASE_URL
+    ? {}
+    : {
+        webServer: {
+          command: 'pnpm dev',
+          url: baseURL,
+          reuseExistingServer: !process.env.CI,
+          timeout: 120_000,
+        },
+      }),
+});
