@@ -1,12 +1,12 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { ROUTES } from './routes';
 
-// Pages are added here as they are built (prompts 15–19).
-const PAGES = ['/', '/_design', '/_3d'];
-
-for (const path of PAGES) {
+for (const path of ROUTES) {
   test(`${path} sem violações sérias de acessibilidade`, async ({ page }) => {
-    await page.goto(path);
+    // ?static=1 freezes the 3D loops: axe runs on the main thread, and three spinning canvases starved it into
+    // timeouts under a parallel run. The DOM being checked (names, roles, contrast) is the same.
+    await page.goto(`${path}?static=1`);
     const r = await new AxeBuilder({ page }).analyze();
     expect(r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
   });

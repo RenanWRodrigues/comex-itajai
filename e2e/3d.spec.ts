@@ -71,8 +71,8 @@ test('arrastar gira, + aproxima e Centralizar volta à vista inicial', async ({ 
   await page.goto('/_3d?static=1');
   await world;
   await waitPainted(page);
-  await page.waitForTimeout(300); // map texture applied
   const canvas = globeCanvas(page);
+  await waitStable(canvas); // map texture applied: a fixed sleep raced it under load
   const initial = await fingerprint(canvas);
 
   const box = (await canvas.boundingBox())!;

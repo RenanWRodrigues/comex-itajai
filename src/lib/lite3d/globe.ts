@@ -301,7 +301,11 @@ export function createGlobe(host: HTMLElement, opts: GlobeOptions): GlobeHandle 
       st.lon = anim.a[0] + (anim.b[0] - anim.a[0]) * e;
       st.lat = anim.a[1] + (anim.b[1] - anim.a[1]) * e;
       dirty = true;
-      if (k >= 1) anim = null;
+      if (k >= 1) {
+        // Land exactly on the home view: a + (b − a)·1 may miss b by an ulp, and b may be home ± 360°.
+        [st.lon, st.lat] = homeAt;
+        anim = null;
+      }
     } else if (st.spin && !drag && now - st.still > RESUME_AFTER_MS) {
       st.lon -= dt * SPIN_DEG_PER_MS;
       dirty = true;
