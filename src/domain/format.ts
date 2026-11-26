@@ -4,9 +4,10 @@
  * Money formatters take amounts in currency UNITS (dollars/reais), not cents — divide stored cents by 100 first.
  */
 import { formatInTimeZone } from 'date-fns-tz';
+import { TIME_ZONE } from './time';
 
+export { TIME_ZONE };
 export const DASH = '—';
-export const TIME_ZONE = 'America/Sao_Paulo';
 
 type Num = number | null | undefined;
 

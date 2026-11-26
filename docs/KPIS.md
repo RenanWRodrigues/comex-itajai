@@ -59,6 +59,57 @@ Definições
 | `hhi` | Concentração (HHI) | Σ (participação de cada país em %)² — 0 a 10.000 |
 | `volume_price_split` | Decomposição preço × volume | Δvalor = Δvolume×preço₀ + Δpreço×volume₁ |
 
+## Convenções de implementação
+Regras que as fórmulas acima não fixavam e que o código (`src/domain`) segue. Mudou aqui, mude o código e os testes
+no mesmo commit.
+
+Unidades (`meta.unit`)
+- `pct`: proporção limitada a [0, 1] (OTD, OTIF, incidência…). `ratio`: razão sem limite exibida em % (uso do free
+  time, frete sobre FOB). `pct_change`: variação com sinal (variação anual). `usd` em **dólares** (não centavos),
+  `usd_per_kg`, `days`, `count`, `index` (HHI).
+- Cada KPI declara em `meta.input` qual lista de linhas lê (`shipments`, `containers`, `declarations`, `comex`,
+  `port_calls`); `computeKpi(id, inputs, opts)` do registry entrega a lista certa.
+
+Nível de serviço
+- Pontualidade: "no prazo" inclui exatamente 24 h. Reservas com o mesmo `vessel_voyage` contam como **uma** escala, com
+  o ETA inicial mais cedo entre elas; sem `vessel_voyage`, cada reserva é uma escala.
+- OTIF: entrega acima do pedido conta como completa.
+
+Prazos
+- Tempo decorrido real em dias fracionários (horas ÷ 24), não dias de calendário: 54 h = 2,25 dias (C1).
+- Data de referência = **fim** do intervalo (trânsito → `ata`, lead time → `delivered_at`, espera → `berthed_at`,
+  permanência → `gate_out_at`, desembaraço → `released_at`; em `stage_breakdown`, o fim de cada etapa).
+- p90 por interpolação linear entre posições vizinhas (como PERCENTIL.INC do Excel).
+- Linha com o fim no período mas sem o início sai da média e é contada em `detail.missing` (vira
+  `data_quality_issues` na ingestão); fim antes do início sai da média e é contado em `detail.invalid`.
+- `stage_breakdown`: `value` = soma das médias das etapas com dados. `channel_mix`: `value` = participação do canal
+  verde; data de referência = `registered_at`; o tempo por canal só usa declarações liberadas.
+
+Demurrage e detention
+- Cada segmento (demurrage, detention ou combinado) entra no período pela data do seu fim; segmento em aberto termina
+  provisoriamente **hoje**. `dd_days` e `dd_cost` incluem os provisórios e os informam à parte em `detail`.
+- `dd_cost`: `value` em US$; valores em outras moedas ficam em `detail.by_currency_cents` (centavos por moeda) até a
+  conversão pela PTAX (`domain/fx.ts`, prompt 09).
+- `dd_cost_per_teu`: TEUs dos contêineres com segmento cobrado terminando no período (inclusive os de custo zero), pelo
+  tipo: 20' = 1 TEU, 40'/45' = 2 TEU.
+- `containers_at_risk` é um retrato de hoje (não usa o período) e olha o segmento que está correndo: demurrage antes
+  da saída, detention depois (ou o combinado). `n` = contêineres em aberto.
+- `dd_incidence`: contêineres com excedente total > 0 ÷ contêineres com vazio devolvido no período.
+- Demurrage e detention usam as mesmas `tariff_tiers` do contêiner. As faixas precisam cobrir 1, 2, 3… sem buracos nem
+  sobreposição (o schema recusa); se a última faixa for fechada, os dias seguintes pagam a tarifa dela.
+
+Comércio exterior
+- Um mês do Comex Stat entra no período quando o **dia 1** do mês está no período.
+- Variação anual e decomposição comparam com o mesmo período deslocado um ano (29/02 → 28/02).
+- `share_itajai` exige o código da URF de Itajaí em `opts.urf`, lido de `/general/filters/urf` (sem ele → `null`).
+- `freight_share` só usa linhas de importação com frete informado. `hhi` ignora linhas sem país.
+- `volume_price_split` usa o preço médio ponderado (US$/kg): mudança de mix de produtos aparece na parte de preço.
+
+Rotas (`src/domain/routes.ts`)
+- Uma entrada por porto estrangeiro (origem na importação, destino na exportação), juntando os dois fluxos. TEUs pela
+  data de embarque (`atd`); OTD, trânsito e desvio com as datas de referência dos próprios KPIs.
+- Pior rota = menor OTD; empate vai para a de mais TEUs.
+
 ## Vetores de teste obrigatórios
 Copie estes casos para `src/domain/kpis/__tests__/vectors.test.ts`. Todos os horários em `-03:00` salvo indicação.
 
