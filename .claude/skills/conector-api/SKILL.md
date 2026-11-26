@@ -21,7 +21,10 @@ Passos
 1. Descubra o formato real: `pnpm fixtures:record --source=<fonte>` → revise e anonimize `tests/fixtures/<fonte>/*.json`.
 2. Escreva `schema.ts` a partir da fixture; rode `contract.test.ts`.
 3. Escreva `map.ts` + `map.test.ts` (inclua linha com campo faltando e número com vírgula decimal).
-4. Escreva `client.ts` usando `createClient({ baseUrl, timeoutMs, retry: { max, minDelayMs, on: [429, 502, 503, 504] }, rateLimit })`.
+4. Escreva `client.ts` usando `createClient({ baseUrl, timeoutMs, retry: { max, minDelayMs, on: [429, 502, 503, 504, 'timeout', 'network'] }, rateLimit })`
+   e passe o schema Zod na chamada (`http.get(path, { schema })`). `max` = tentativas além da primeira; `Retry-After`
+   é respeitado à risca; timeout e erro de rede só são repetidos se estiverem em `on`. Para gravar fixtures, crie
+   `record.ts` exportando `plan: RecordPlan` (`src/lib/fixtures/recorder.ts`). Logs só via `src/lib/log.ts`.
 5. Escreva `ingest.ts` com janela incremental (última data em banco − margem de segurança) e `upsert` por chave natural.
 6. Registre a fonte em `src/jobs/registry.ts` e em `docs/DATA_SOURCES.md`; adicione teste ao vivo em `tests/live/<fonte>.test.ts`.
 

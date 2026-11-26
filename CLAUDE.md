@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–05 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
-> domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`). Os scripts `ingest` e
-> `fixtures:record` ainda falham de propósito (`scripts/not-yet.mjs`) até o prompt 06.
-> Próximo: `prompts/06-http-e-fixtures.md`.
+> **Estado atual:** prompts 00–06 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
+> domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`, cliente HTTP + logger + fixtures
+> + executor de ingestão). Nenhuma fonte tem conector ainda: `pnpm ingest` e `pnpm fixtures:record` explicam em qual
+> prompt cada uma chega. Próximo: `prompts/07-conector-comexstat.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,

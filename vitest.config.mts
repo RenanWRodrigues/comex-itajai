@@ -43,6 +43,7 @@ export default defineConfig({
         'src/domain/**': { lines: 90, branches: 90 },
         'src/connectors/**': { lines: 85, branches: 85 },
         'src/lib/lite3d/**': { lines: 80, branches: 80 },
+        'src/lib/http/**': { lines: 90, branches: 90 },
       },
     },
     projects: [

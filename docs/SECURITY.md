@@ -4,7 +4,14 @@
 - **Certificado e-CNPJ do Siscomex**: armazenado como base64 em `SISCOMEX_PFX_BASE64` + `SISCOMEX_PFX_PASSWORD`;
   carregado em memória só no job; nunca no bundle do cliente, nunca em log, nunca em disco persistente.
 - **Tokens do Portal Único** (Set-Token/X-CSRF-Token) mantidos em memória do processo do job; não persistir.
-- **Logs**: redator que mascara CNPJ, CPF, números de declaração e headers `Authorization`/`X-CSRF-Token`.
+- **Logs**: só pelo logger de `src/lib/log.ts` (JSON por linha; `LOG_LEVEL`, silencioso nos testes). Todo campo passa
+  por `redact()`: chaves sensíveis (`Authorization`, `X-CSRF-Token`, `Set-Token`, cookies, senhas, tokens, certificado)
+  viram `[redacted]` e qualquer texto tem CNPJ, CPF, DUIMP/DI/DU-E, `Bearer`, JWT e senha em URL mascarados. O cliente
+  HTTP registra método, URL sem query, status, duração e tentativa — nunca headers nem corpo. Erros gravados em
+  `ingestion_runs` e `data_quality_issues` também passam pelo mascaramento.
+- **Fixtures**: `pnpm fixtures:record` anonimiza (documentos com o mesmo formato e outros dígitos, e-mails e nomes
+  trocados, credenciais removidas) e se recusa a gravar arquivo em que sobrou credencial. Siscomex exige
+  `--i-understand-real-data`. Revise sempre antes de commitar.
 - **LGPD**: dados de embarque podem conter dados de clientes/fornecedores. Guardar o mínimo; nomes de contraparte
   opcionais; política de retenção configurável (`DATA_RETENTION_MONTHS`, padrão 60 meses): `pnpm db:prune` apaga
   embarques (e, em cascata, contêineres, declarações, eventos, faturas e alertas) cuja última atividade é anterior ao

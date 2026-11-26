@@ -24,8 +24,8 @@
     "db:migrate": "tsx scripts/db-migrate.ts",
     "seed:sim": "tsx scripts/seed-sim.ts",
     "db:prune": "tsx scripts/prune.ts",
-    "ingest": "node scripts/not-yet.mjs ingest 06",
-    "fixtures:record": "node scripts/not-yet.mjs fixtures:record 06"
+    "ingest": "tsx scripts/ingest.ts",
+    "fixtures:record": "tsx scripts/record-fixtures.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.0",
