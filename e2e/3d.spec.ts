@@ -11,6 +11,22 @@ const fingerprint = (canvas: Locator) =>
 
 const globeCanvas = (page: import('@playwright/test').Page) => page.locator('[data-testid="globe"] canvas');
 
+/** Waits until the canvas stops changing (map texture applied, layout settled): fixed sleeps race under load. */
+async function waitStable(canvas: Locator) {
+  let prev = -1;
+  await expect
+    .poll(
+      async () => {
+        const cur = await fingerprint(canvas);
+        const same = cur === prev;
+        prev = cur;
+        return same;
+      },
+      { intervals: [500], timeout: 15_000 },
+    )
+    .toBe(true);
+}
+
 async function waitPainted(page: import('@playwright/test').Page) {
   await expect
     .poll(() =>
@@ -82,9 +98,9 @@ test.describe('com prefers-reduced-motion', () => {
     await page.goto('/_3d');
     await world;
     await waitPainted(page);
-    await page.waitForTimeout(300); // map texture applied
     await expect(page.getByTestId('globe').getByRole('button', { name: 'Girar' })).toBeVisible();
     const canvas = globeCanvas(page);
+    await waitStable(canvas);
     const a = await fingerprint(canvas);
     await page.waitForTimeout(5500); // longer than the 4 s "resume after interaction" window
     expect(await fingerprint(canvas)).toBe(a);

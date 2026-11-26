@@ -22,6 +22,9 @@ const data: GlobeData = {
   origin: { c: [-48.66, -26.9], label: 'Itajaí', tip: { title: 'Itajaí' } },
 };
 
+/** Tests that rasterise hundreds of 400×400 frames: slow under a loaded parallel run or coverage. */
+const HEAVY = { timeout: 20_000 };
+
 let clock: ReturnType<typeof useFrameClock>;
 beforeEach(() => {
   clock = useFrameClock();
@@ -68,7 +71,7 @@ describe('createGlobe', () => {
     g.destroy();
   });
 
-  it('gira sozinho e para quando pausado', () => {
+  it('gira sozinho e para quando pausado', HEAVY, () => {
     const host = makeHost(W, H);
     const raster = spyRaster();
     const g = createGlobe(host, { theme: testTheme, center: CENTER, reducedMotion: false })!;
@@ -167,7 +170,7 @@ describe('createGlobe', () => {
     g.destroy();
   });
 
-  it('aproxima, afasta com limites e volta ao centro animado', () => {
+  it('aproxima, afasta com limites e volta ao centro animado', HEAVY, () => {
     const host = makeHost(W, H);
     const arc = vi.spyOn(CanvasRenderingContext2D.prototype, 'arc');
     const g = createGlobe(host, { theme: testTheme, center: CENTER, reducedMotion: true })!;

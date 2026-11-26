@@ -28,7 +28,12 @@ test('filtros trocam o estado pelo teclado', async ({ page }) => {
 test('alvos de toque têm pelo menos 44 px', async ({ page }) => {
   const heights = await page
     .locator('button, select')
-    .evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+    .evaluateAll((els) =>
+      els
+        // Playwright's CSS pierces shadow roots: skip Next's dev-only tools (issues badge), absent in production.
+        .filter((e) => !(e.getRootNode() instanceof ShadowRoot))
+        .map((e) => e.getBoundingClientRect().height),
+    );
   expect(Math.min(...heights)).toBeGreaterThanOrEqual(44);
 });
 

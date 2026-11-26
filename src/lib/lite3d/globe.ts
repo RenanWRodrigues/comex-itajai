@@ -1,9 +1,9 @@
 /**
- * Orthographic 3D globe drawn on a 2D canvas (ADR 0002): per-pixel lit raster at a fixed 400 px resolution,
+ * Orthographic 3D globe drawn on a 2D canvas (ADR 0002): per-pixel lit raster at a fixed 400 px resolution
+ * (raster.ts: trigonometry cached per view latitude, so spinning is a texture shift),
  * great-circle routes with animated particles, radial columns, pulsing origin, collision-free labels.
  */
 import {
-  DEG,
   arcHeight,
   clamp,
   hexToRgb,
@@ -19,6 +19,7 @@ import {
 import { createLoop, prefersReducedMotion, type FrameStats } from './loop';
 import { createSurface, fitCanvas, localPoint, observeSize, roundRect, showTip, type Tip } from './dom';
 import { placeLabels } from './labels';
+import { createGlobeRaster } from './raster';
 import { paintTexture, type CountryShape } from './world';
 import type { Lite3DTheme } from './theme';
 
@@ -61,26 +62,6 @@ const HIT_PX = 16;
 
 type Route = { pts: LonLat[]; rgb: [number, number, number]; width: number; h: number; period: number; phase: number };
 type Hit = { x: number; y: number; tip: Tip | undefined; bar?: GlobeBar };
-
-/** Precomputed lighting for each pixel of the unit disc: [offset, x, y, z, shade, specular, rim]. */
-function buildLighting(G: number): Float64Array {
-  const L = [-0.45, 0.55, 0.7];
-  const ln = Math.hypot(L[0]!, L[1]!, L[2]!);
-  const [lx, ly, lz] = [L[0]! / ln, L[1]! / ln, L[2]! / ln];
-  const out: number[] = [];
-  for (let j = 0; j < G; j++)
-    for (let i = 0; i < G; i++) {
-      const x = (i + 0.5 - G / 2) / (G / 2);
-      const y = -(j + 0.5 - G / 2) / (G / 2);
-      const r2 = x * x + y * y;
-      if (r2 > 1) continue;
-      const z = Math.sqrt(1 - r2);
-      const dif = Math.max(0, x * lx + y * ly + z * lz);
-      const spec = Math.pow(Math.max(0, z * 0.2 + dif * 0.8), 24) * 0.35;
-      out.push((j * G + i) * 4, x, y, z, 0.32 + 0.9 * dif, spec, Math.pow(1 - z, 2.2));
-    }
-  return Float64Array.from(out);
-}
 
 export function createGlobe(host: HTMLElement, opts: GlobeOptions): GlobeHandle | null {
   const surf = createSurface(host, opts.theme);
@@ -131,31 +112,9 @@ export function createGlobe(host: HTMLElement, opts: GlobeOptions): GlobeHandle 
   const bc = buf.getContext('2d')!;
   const img = bc.createImageData(RASTER, RASTER);
   const px = img.data;
-  const pix = buildLighting(RASTER);
+  const globeRaster = createGlobeRaster(RASTER, TEX_W, TEX_H);
   const raster = () => {
-    const c = Math.cos(st.lat * DEG);
-    const s = Math.sin(st.lat * DEG);
-    const l0 = st.lon * DEG;
-    for (let k = 0; k < pix.length; k += 7) {
-      const o = pix[k]!;
-      const x = pix[k + 1]!;
-      const y = pix[k + 2]!;
-      const z = pix[k + 3]!;
-      const sh = pix[k + 4]!;
-      const sp = pix[k + 5]!;
-      const rim = pix[k + 6]!;
-      const y1 = y * c + z * s;
-      const z1 = -y * s + z * c;
-      const lat = Math.asin(y1);
-      const lon = l0 + Math.atan2(x, z1);
-      const tx = ((((lon / (2 * Math.PI) + 0.5) % 1) + 1) % 1) * TEX_W | 0;
-      const ty = Math.min(TEX_H - 1, ((0.5 - lat / Math.PI) * TEX_H) | 0);
-      const t = (ty * TEX_W + tx) * 4;
-      px[o] = Math.min(255, texData[t]! * sh + 255 * sp + 60 * rim);
-      px[o + 1] = Math.min(255, texData[t + 1]! * sh + 255 * sp + 110 * rim);
-      px[o + 2] = Math.min(255, texData[t + 2]! * sh + 255 * sp + 255 * rim);
-      px[o + 3] = 255;
-    }
+    globeRaster.render(px, texData, st.lon, st.lat);
     bc.putImageData(img, 0, 0);
   };
 

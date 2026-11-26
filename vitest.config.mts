@@ -15,6 +15,9 @@ export default defineConfig({
   test: {
     env: { TZ },
     passWithNoTests: true,
+    // Vitest's 5 s default is too tight for the first jsdom render of a worker under coverage and a full parallel
+    // run (seen on Windows: a trivial render took > 5 s). Heavy suites can still set a larger per-test timeout.
+    testTimeout: 15_000,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],

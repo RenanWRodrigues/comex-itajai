@@ -39,6 +39,10 @@ Página de demonstração: `/_3d` (só em desenvolvimento).
 
 ## Regras
 - Raster do globo em resolução fixa (400 px) escalado; overlays vetoriais em resolução real (`devicePixelRatio ≤ 2`).
+- O `asin`/`atan2` por pixel só depende da latitude da vista: `src/lib/lite3d/raster.ts` guarda esse cálculo e só o
+  refaz quando a latitude muda. Girar (só longitude) é um deslocamento horizontal da textura, sem trigonometria.
+  Não volte a calcular a trigonometria a cada frame: o frame girando passou de ~36 ms para ~8–13 ms
+  (meta do e2e: < 25 ms). `raster.test.ts` compara o resultado com o algoritmo original.
 - Frame médio < 16 ms no desktop; laço para quando o elemento não está visível.
 - `?static=1` na URL congela tempo e rotação (para screenshots).
 - Sem WebGL, sem rede (o mundo vem de `/world/countries-110m.json` servido pelo próprio app).
