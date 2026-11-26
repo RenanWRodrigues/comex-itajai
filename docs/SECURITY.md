@@ -6,7 +6,13 @@
 - **Tokens do Portal Único** (Set-Token/X-CSRF-Token) mantidos em memória do processo do job; não persistir.
 - **Logs**: redator que mascara CNPJ, CPF, números de declaração e headers `Authorization`/`X-CSRF-Token`.
 - **LGPD**: dados de embarque podem conter dados de clientes/fornecedores. Guardar o mínimo; nomes de contraparte
-  opcionais; política de retenção configurável (`DATA_RETENTION_MONTHS`).
+  opcionais; política de retenção configurável (`DATA_RETENTION_MONTHS`, padrão 60 meses): `pnpm db:prune` apaga
+  embarques (e, em cascata, contêineres, declarações, eventos, faturas e alertas) cuja última atividade é anterior ao
+  limite. Estatísticas públicas (Comex Stat, ANTAQ, PTAX) não têm dado pessoal e ficam. Use `--dry-run` para só contar.
+- **Scripts de banco** (`db:migrate`, `seed:sim`, `db:prune`) não carregam `.env*` sozinhos e nunca imprimem a
+  `DATABASE_URL`; sem ela usam o PGlite local `.data/dev` (fora do git). `seed:sim` recusa Postgres remoto sem
+  `--allow-remote`, para dados simulados não irem à produção por engano. Erros de consulta mostram só o motivo do
+  banco, nunca os valores gravados.
 - **Acesso ao app**: Auth.js com login por e-mail (link mágico) + lista de domínios permitidos (`ALLOWED_EMAIL_DOMAINS`);
   rotas `/admin/*` exigem papel `admin`.
 - **Cabeçalhos**: CSP restritiva (sem `unsafe-eval`), `frame-ancestors 'none'`, HSTS.

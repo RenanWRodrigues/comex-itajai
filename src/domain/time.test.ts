@@ -8,6 +8,7 @@ import {
   isLocalDate,
   localDate,
   shiftYears,
+  startOfLocalDay,
   toTz,
   todayLocal,
 } from './time';
@@ -70,6 +71,16 @@ describe('aritmética de datas locais', () => {
   it('reconhece data local', () => {
     expect(isLocalDate('2026-11-24')).toBe(true);
     expect(isLocalDate('2026-11-24T00:00:00Z')).toBe(false);
+  });
+});
+
+describe('startOfLocalDay', () => {
+  it('é a meia-noite de São Paulo', () => {
+    expect(startOfLocalDay('2026-11-24').toISOString()).toBe('2026-11-24T03:00:00.000Z');
+    // DST start: midnight did not exist, the day began at 01:00 (UTC−2) = 03:00Z, never in 3 Nov.
+    expect(startOfLocalDay('2018-11-04').toISOString()).toBe('2018-11-04T03:00:00.000Z');
+    expect(localDate(new Date(startOfLocalDay('2018-11-04').getTime() - 1))).toBe('2018-11-03');
+    expect(() => startOfLocalDay('24/11/2026')).toThrow(/Data local inválida/);
   });
 });
 

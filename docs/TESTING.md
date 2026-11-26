@@ -23,7 +23,11 @@
 - Aleatoriedade: geradores com semente; nada de `Math.random` em código testado (injete `rng`).
 - Fixtures: `tests/fixtures/<fonte>/<caso>.json`, gravadas com `pnpm fixtures:record`, **anonimizadas** (Siscomex:
   troque números de declaração, CNPJ e nomes). Nunca grave token, cookie ou certificado.
-- Banco: cada teste cria um PGlite novo com migrações (`createTestDb()`), sem estado compartilhado.
+- Banco: cada teste cria um PGlite novo com migrações (`createTestDb()`), sem estado compartilhado. Para ser rápido,
+  cada worker migra um banco-modelo uma vez e cada `createTestDb()` sobe um banco **novo** a partir do snapshot dele
+  (~0,3 s em vez de 1–2 s). Os testes de `src/db` e `src/jobs` rodam no projeto Vitest `db` (até 3 workers, depois de
+  `unit` e `dom`), porque o PGlite é WASM de uma thread e muitos em paralelo disputam a CPU. Teste que carrega a
+  simulação inteira usa `{ timeout: SEED_TIMEOUT }`.
 - Proibido: `.only`, `.skip` sem issue vinculada, `sleep` real (use timers falsos), rede real fora de `tests/live`.
 
 ## Como testar o 3D

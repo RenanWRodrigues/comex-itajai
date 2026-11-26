@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–04 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
-> domínio e os 25 KPIs em `src/domain`). Os scripts `db:*`, `seed:sim`,
-> `ingest` e `fixtures:record` ainda falham de propósito (`scripts/not-yet.mjs`) até os prompts 05/06.
-> Próximo: `prompts/05-banco-e-seed.md`.
+> **Estado atual:** prompts 00–05 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
+> domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`). Os scripts `ingest` e
+> `fixtures:record` ainda falham de propósito (`scripts/not-yet.mjs`) até o prompt 06.
+> Próximo: `prompts/06-http-e-fixtures.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,
@@ -38,8 +38,9 @@ pnpm playwright test e2e/demurrage.spec.ts     # um e2e
 pnpm test:e2e            # Playwright (sobe o app sozinho)
 pnpm test:visual         # screenshots em Linux: via Docker no Windows/macOS (Docker Desktop ligado), direto no CI
 pnpm test:live           # contratos contra as APIs reais (só manual ou nightly; precisa de rede)
-pnpm db:generate && pnpm db:migrate
-pnpm seed:sim            # gera dados simulados determinísticos (semente 20261124)
+pnpm db:generate && pnpm db:migrate   # migrações em drizzle/; sem DATABASE_URL usa PGlite em .data/dev
+pnpm seed:sim            # dados simulados determinísticos (semente 20261124); Postgres remoto só com --allow-remote
+pnpm db:prune --dry-run  # retenção LGPD (DATA_RETENTION_MONTHS, padrão 60); sem --dry-run apaga
 pnpm ingest --source=comexstat|antaq|bcb|siscomex|all
 pnpm fixtures:record --source=<fonte>   # grava respostas reais em tests/fixtures (revise antes de commitar)
 ```

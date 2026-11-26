@@ -80,6 +80,7 @@ erDiagram
     text flow "import|export"
     text booking_ref
     text carrier_id FK
+    text terminal_id FK
     text origin_locode FK
     text dest_locode FK
     date promised_date
@@ -130,7 +131,21 @@ erDiagram
 
 Tabelas públicas: `comex_monthly` (ano_mes, fluxo, país, NCM/SH4, UF, URF, via, município, fob_usd, kg, frete_usd),
 `port_calls` (ANTAQ: porto, terminal, chegada, atracação, desatracação, carga), `fx_rates` (data, moeda, compra, venda),
-`ingestion_runs`, `data_quality_issues`.
+`ingestion_runs`, `data_quality_issues`, `alerts_sent` (no máximo um alerta por contêiner, tipo e canal por dia) e
+`users`.
+
+Convenções do banco: instantes em `timestamptz`, datas locais em `date`, dinheiro em `bigint` de centavos com a moeda
+ao lado (o FOB do Comex Stat também vai em centavos e volta em US$), listas fechadas como `text` + `check`, e chave
+natural única em tudo que vem de fora (`booking_ref`, `container_no`, número da declaração, `invoice_no`,
+`comex_monthly(ym, fluxo, país, SH4, UF, URF, via)` com `NULLS NOT DISTINCT`, `port_calls.external_id`), para
+que toda gravação seja um upsert idempotente. Os repositórios (`src/db/repos/*`) devolvem linhas do domínio
+(instantes ISO, valores em unidades) e só somam/contam: razões, médias e índices são KPIs de `src/domain`.
+
+Dados simulados (`pnpm seed:sim`, `src/db/seed/simulate.ts`): 1.100 embarques com linha do tempo completa (atd →
+ata → atracação → descarga → registro → canal → liberação → retirada → entrega → devolução do vazio), cortada em
+"hoje"; contêineres e D&D só na importação; cada embarque tem gerador próprio (semente derivada da semente da
+execução e do índice). Com a semente 20261124 e hoje = 24/11/2026, os últimos 90 dias dão OTIF ≈ 77% e OTD ≈ 80%,
+como no protótipo.
 
 ## Páginas (rotas)
 | Rota | Página | 3D | Principais KPIs |

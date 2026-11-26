@@ -18,6 +18,8 @@ export default defineConfig({
     // Vitest's 5 s default is too tight for the first jsdom render of a worker under coverage and a full parallel
     // run (seen on Windows: a trivial render took > 5 s). Heavy suites can still set a larger per-test timeout.
     testTimeout: 15_000,
+    // beforeAll hooks that seed a PGlite database (src/db) need more than the 10 s default under a parallel run.
+    hookTimeout: 30_000,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
@@ -50,7 +52,19 @@ export default defineConfig({
           name: 'unit',
           environment: 'node',
           include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
-          exclude: ['tests/live/**', 'node_modules/**'],
+          exclude: ['tests/live/**', 'node_modules/**', 'src/db/**', 'src/jobs/**'],
+        },
+      },
+      {
+        // PGlite tests: each worker boots single-threaded WASM Postgres. Few workers, after the other projects,
+        // so they don't starve each other (or the unit tests) of CPU.
+        extends: true,
+        test: {
+          name: 'db',
+          environment: 'node',
+          include: ['src/db/**/*.test.ts', 'src/jobs/**/*.test.ts'],
+          maxWorkers: 3,
+          sequence: { groupOrder: 1 },
         },
       },
       {

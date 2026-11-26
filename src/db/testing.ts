@@ -1,0 +1,44 @@
+/**
+ * Test database (docs/TESTING.md): each test gets a fresh in-memory PGlite with all migrations applied —
+ * no shared state between tests. Server/test code only.
+ *
+ * Booting PGlite (WASM) costs 1–2 s; loading a data directory snapshot costs ~0.3 s. So each worker migrates
+ * one template database once, dumps it, and every createTestDb() starts a NEW database from that snapshot.
+ */
+import { PGlite } from '@electric-sql/pglite';
+import { drizzle, type PgliteDatabase } from 'drizzle-orm/pglite';
+import { runMigrations } from './migrate';
+import * as schema from './schema';
+import type { Db } from './client';
+
+/** Per-test timeout for tests that seed the full simulation (PGlite is single-threaded WASM; parallel files compete). */
+export const SEED_TIMEOUT = 60_000;
+
+export type TestDb = PgliteDatabase<typeof schema> & { $client: PGlite };
+
+let template: Promise<Blob> | null = null;
+
+async function migratedSnapshot(): Promise<Blob> {
+  const client = new PGlite();
+  const db = drizzle(client, { schema });
+  await runMigrations({ db: db as unknown as Db, kind: 'pglite', close: () => client.close() });
+  const dump = await client.dumpDataDir('none');
+  await client.close();
+  return dump;
+}
+
+export async function createTestDb(): Promise<TestDb> {
+  template ??= migratedSnapshot();
+  const client = new PGlite({ loadDataDir: await template });
+  return drizzle(client, { schema });
+}
+
+/** Runs `fn` with a fresh database and always closes it. */
+export async function withTestDb<T>(fn: (db: TestDb) => Promise<T>): Promise<T> {
+  const db = await createTestDb();
+  try {
+    return await fn(db);
+  } finally {
+    await db.$client.close();
+  }
+}

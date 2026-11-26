@@ -58,3 +58,6 @@ next-env.d.ts
 
 # generated on install from world-atlas (scripts/copy-world.mjs)
 /public/world/
+
+# local PGlite database (pnpm db:migrate / seed:sim)
+/.data/

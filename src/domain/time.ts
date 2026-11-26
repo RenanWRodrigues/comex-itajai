@@ -2,7 +2,7 @@
  * Time rules (CLAUDE.md rule 4): every "day" is a calendar day in America/Sao_Paulo.
  * Instants carry an offset; local dates ("yyyy-MM-dd") are calendar dates and are never shifted.
  */
-import { formatInTimeZone, toZonedTime } from 'date-fns-tz';
+import { formatInTimeZone, fromZonedTime, toZonedTime } from 'date-fns-tz';
 import type { Instant, LocalDate } from './types';
 
 export const TIME_ZONE = 'America/Sao_Paulo';
@@ -76,6 +76,17 @@ export function shiftYears(d: LocalDate, years: number): LocalDate {
   const lastDay = new Date(Date.UTC(y, month, 0)).getUTCDate();
   const day = Math.min(Number(m[3]), lastDay);
   return `${String(y).padStart(4, '0')}-${m[2]}-${String(day).padStart(2, '0')}`;
+}
+
+/**
+ * First instant of the local day in São Paulo. Used to turn a local period into a timestamp range.
+ * On the old DST start days midnight did not exist (clocks jumped 00:00 → 01:00): the day then starts at 01:00.
+ */
+export function startOfLocalDay(d: LocalDate): Date {
+  if (!isLocalDate(d)) throw new RangeError(`Data local inválida: ${d}`);
+  let t = fromZonedTime(`${d}T00:00:00`, TIME_ZONE).getTime();
+  while (localDate(new Date(t)) < d) t += MS_PER_HOUR;
+  return new Date(t);
 }
 
 /** Local date of "now" (or of the given instant). */

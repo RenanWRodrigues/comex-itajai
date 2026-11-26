@@ -17,6 +17,11 @@ const eslintConfig = [
     },
   },
   {
+    // Command-line scripts (db:migrate, seed:sim, db:prune) report their result to whoever ran them.
+    files: ['scripts/**'],
+    rules: { 'no-console': 'off' },
+  },
+  {
     ignores: [
       'node_modules/**',
       '.next/**',
