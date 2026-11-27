@@ -151,8 +151,9 @@ export const invoiceSchema = z.object({
 }) satisfies z.ZodType<InvoiceRow>;
 
 export const comexSchema = z.object({
-  year_month: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, { error: 'mês inválido (use aaaa-mm)' }),
+  ym: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, { error: 'mês inválido (use aaaa-mm)' }),
   flow: flowSchema,
+  scope: z.enum(['br_country', 'br_state', 'br_urf', 'sc_country', 'urf_detail', 'city_detail']).exactOptional(),
   country_iso3: optText,
   ncm: optText,
   sh4: optText,

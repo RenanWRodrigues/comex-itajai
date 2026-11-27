@@ -9,7 +9,7 @@ export const meta = {
   unit: 'pct_change',
   better: 'higher',
   target: null,
-  refDate: 'year_month',
+  refDate: 'ym',
   input: 'comex',
 } as const satisfies KpiMeta;
 

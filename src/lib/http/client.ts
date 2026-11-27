@@ -92,7 +92,11 @@ export function createClient(opts: ClientOpts) {
     }
 
     for (let attempt = 1; ; attempt++) {
-      if (bucket) await bucket.take(sleep);
+      if (bucket) {
+        const wait = bucket.waitMs();
+        if (wait > 0) log.info('http.ratelimit', { method, url: safeUrl(url), wait_ms: wait });
+        await bucket.take(sleep);
+      }
       const canRetry = (what: RetryOn) => attempt <= retry.max && retry.on.includes(what);
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), opts.timeoutMs);

@@ -1,0 +1,960 @@
+{
+  "data": {
+    "list": [
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Arábia Saudita",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "51081767",
+        "metricKG": "21779020"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Emirados Árabes Unidos",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "45416791",
+        "metricKG": "19632075"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Japão",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "43185645",
+        "metricKG": "19276183"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "China",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "42235306",
+        "metricKG": "18089189"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Coreia do Sul",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "21420200",
+        "metricKG": "9895526"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "México",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "18464534",
+        "metricKG": "7054022"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Singapura",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "15018027",
+        "metricKG": "7665715"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Egito",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "13416937",
+        "metricKG": "7221371"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Catar",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "10138289",
+        "metricKG": "5176509"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Iraque",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "9571277",
+        "metricKG": "4783745"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Peru",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "8650595",
+        "metricKG": "3759412"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Filipinas",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "7751485",
+        "metricKG": "8354678"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "África do Sul",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "7450156",
+        "metricKG": "9366013"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Coveite (Kuweit)",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "7210765",
+        "metricKG": "3604837"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Angola",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "4922543",
+        "metricKG": "4172867"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Chile",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "4416502",
+        "metricKG": "2199380"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Jordânia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "3909917",
+        "metricKG": "1479930"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Malásia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "3507166",
+        "metricKG": "2512997"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Omã",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "3383462",
+        "metricKG": "1646117"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Argentina",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "3140146",
+        "metricKG": "1293905"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Gana",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "3131850",
+        "metricKG": "1995594"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Rússia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "3105829",
+        "metricKG": "1561730"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Líbia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "2943397",
+        "metricKG": "1694123"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Benin",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "2588119",
+        "metricKG": "1427851"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Congo, República Democrática",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "2474241",
+        "metricKG": "2457417"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Barein",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "2278739",
+        "metricKG": "1087070"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Reino Unido",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "2226637",
+        "metricKG": "415473"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Congo",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1837056",
+        "metricKG": "1730752"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Gâmbia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1737072",
+        "metricKG": "1070659"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Iêmen",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1707092",
+        "metricKG": "946790"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Hong Kong",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1494275",
+        "metricKG": "940275"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guiné Equatorial",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1445244",
+        "metricKG": "954925"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Timor Leste",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1411721",
+        "metricKG": "752668"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Chade",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1382985",
+        "metricKG": "739947"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guiné",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1377079",
+        "metricKG": "1256136"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Gabão",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1174431",
+        "metricKG": "814825"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Geórgia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1159311",
+        "metricKG": "606598"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Vietnã",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1084512",
+        "metricKG": "1119476"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Curaçao",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "1027778",
+        "metricKG": "573911"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Moçambique",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "993867",
+        "metricKG": "1150410"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Cuba",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "984391",
+        "metricKG": "2006613"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Líbano",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "974718",
+        "metricKG": "359688"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bahamas",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "909381",
+        "metricKG": "457245"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Mauritânia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "817384",
+        "metricKG": "468195"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Granada",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "799493",
+        "metricKG": "443763"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Suriname",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "701483",
+        "metricKG": "376648"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Nova Caledônia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "645432",
+        "metricKG": "312732"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Maldivas",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "641780",
+        "metricKG": "366014"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "República Centro-Africana",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "548489",
+        "metricKG": "475642"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Serra Leoa",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "472808",
+        "metricKG": "625778"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Cabo Verde",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "464184",
+        "metricKG": "262803"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Antígua e Barbuda",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "443027",
+        "metricKG": "273468"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Sint Maarten",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "436694",
+        "metricKG": "222684"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Belarus",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "387804",
+        "metricKG": "162540"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "São Cristóvão e Névis",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "365712",
+        "metricKG": "192067"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Somália",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "364334",
+        "metricKG": "165276"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Canadá",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "362585",
+        "metricKG": "98265"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Santa Lúcia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "361650",
+        "metricKG": "167920"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Dominica",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "348719",
+        "metricKG": "177770"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Libéria",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "314437",
+        "metricKG": "524188"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Samoa",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "314190",
+        "metricKG": "212410"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Aruba",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "278004",
+        "metricKG": "131581"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Tanzânia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "225388",
+        "metricKG": "109827"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Djibuti",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "216829",
+        "metricKG": "113922"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Salomão, Ilhas",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "199407",
+        "metricKG": "104550"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Níger",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "196740",
+        "metricKG": "121652"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Seicheles",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "196385",
+        "metricKG": "82272"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Tunísia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "192164",
+        "metricKG": "81948"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Camboja",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "189727",
+        "metricKG": "290349"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "República Dominicana",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "187370",
+        "metricKG": "134988"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Azerbaijão",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "181401",
+        "metricKG": "203468"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Vanuatu",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "161559",
+        "metricKG": "74970"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Tonga",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "140386",
+        "metricKG": "106487"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Lituânia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "139305",
+        "metricKG": "53220"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Uruguai",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "119321",
+        "metricKG": "46470"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "El Salvador",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "116339",
+        "metricKG": "45756"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Virgens, Ilhas (Britânicas)",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "93279",
+        "metricKG": "46834"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Togo",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "91660",
+        "metricKG": "54090"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Sudão do Sul",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "90371",
+        "metricKG": "74113"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Haiti",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "78914",
+        "metricKG": "130710"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Países Baixos (Holanda)",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "77859",
+        "metricKG": "25800"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Israel",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "70184",
+        "metricKG": "25995"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Maurício",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "69668",
+        "metricKG": "27500"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "São Tomé e Príncipe",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "67675",
+        "metricKG": "64526"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Laos",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "64098",
+        "metricKG": "81000"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Sérvia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "58619",
+        "metricKG": "23940"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bonaire, Saint Eustatius e Saba",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "55649",
+        "metricKG": "45161"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bermudas",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "52251",
+        "metricKG": "37854"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guiné-Bissau",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "46185",
+        "metricKG": "27709"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Quênia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "38346",
+        "metricKG": "26000"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Cazaquistão",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "36835",
+        "metricKG": "27870"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "São Vicente e Granadinas",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "35357",
+        "metricKG": "16596"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Zâmbia",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "26349",
+        "metricKG": "84015"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Costa do Marfim",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "25273",
+        "metricKG": "17008"
+      },
+      {
+        "noMunMinsgUf": "Itajaí - SC",
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Montserrat",
+        "headingCode": "0207",
+        "heading": "Carnes e miudezas comestíveis, frescas, refrigeradas ou congeladas, das aves da posição 0105",
+        "metricFOB": "15603",
+        "metricKG": "10824"
+      }
+    ]
+  },
+  "success": true,
+  "message": null,
+  "processo_info": null,
+  "language": "pt"
+}

@@ -105,10 +105,17 @@ export type InvoiceRow = {
   status: InvoiceStatus;
 };
 
+/**
+ * Slice of the Comex Stat base a row belongs to (docs/DATA_SOURCES.md §1). Rows of different scopes overlap
+ * (Brazil by country vs. Brazil by URF are the same trade), so a KPI must receive rows of ONE scope.
+ */
+export type ComexScope = 'br_country' | 'br_state' | 'br_urf' | 'sc_country' | 'urf_detail' | 'city_detail';
+
 /** One line of the Comex Stat monthly base (US$ and kg as published). */
 export type ComexRow = {
-  year_month: YearMonth;
+  ym: YearMonth;
   flow: Flow;
+  scope?: ComexScope;
   country_iso3?: string | null;
   ncm?: string | null;
   sh4?: string | null;

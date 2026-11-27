@@ -61,7 +61,7 @@ describe('prune', () => {
     await declarationsRepo(db).upsert([
       { number: 'D-OLD', kind: 'DUIMP', shipment_id: null, registered_at: '2019-02-02T10:00:00-03:00', channel: 'verde', channel_at: null, released_at: null, source: 'sim' },
     ]);
-    await comexRepo(db).upsert([{ year_month: '2018-01', flow: 'import', fob_usd: 1, kg: 1 }]);
+    await comexRepo(db).upsert([{ scope: 'br_country', ym: '2018-01', flow: 'import', fob_usd: 1, kg: 1 }]);
     await db.execute(`insert into ingestion_runs (source, started_at) values ('csv', '2019-01-01T00:00:00Z'), ('csv', now())`);
   }
 
@@ -79,7 +79,7 @@ describe('prune', () => {
     expect((await shipmentsRepo(db).list({})).map((s) => s.booking_ref).sort()).toEqual(['LATE', 'NEW']); // LATE delivered in 2026
     expect((await containersRepo(db).open()).map((c) => c.container_no)).toEqual(['YLMU1000027']);
     expect(await invoicesRepo(db).list()).toEqual([]); // cascaded with its container
-    expect(await comexRepo(db).rows()).toHaveLength(1);
+    expect(await comexRepo(db).rows({ scope: 'br_country' })).toHaveLength(1);
     const again = await prune(db, { today: '2026-11-24', months: 60 });
     expect(again).toMatchObject({ shipments: 0, orphan_containers: 0, orphan_declarations: 0, ingestion_runs: 0 });
   });

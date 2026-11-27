@@ -23,7 +23,19 @@ import {
   unique,
   uuid,
 } from 'drizzle-orm/pg-core';
-import type { Channel, ContainerType, Currency, DataSource, DeclarationKind, Flow, FreeMode, InvoiceKind, InvoiceStatus, TariffTier } from '@/domain/types';
+import type {
+  Channel,
+  ComexScope,
+  ContainerType,
+  Currency,
+  DataSource,
+  DeclarationKind,
+  Flow,
+  FreeMode,
+  InvoiceKind,
+  InvoiceStatus,
+  TariffTier,
+} from '@/domain/types';
 
 const ts = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 const createdAt = () => ts('created_at').notNull().defaultNow();
@@ -34,6 +46,7 @@ const inList = (col: string, values: readonly string[]) => sql.raw(`${col} in ($
 export const FLOWS = ['import', 'export'] as const satisfies readonly Flow[];
 export const CURRENCIES = ['USD', 'BRL', 'EUR'] as const satisfies readonly Currency[];
 export const SOURCES = ['erp', 'csv', 'sim', 'api'] as const satisfies readonly DataSource[];
+export const COMEX_SCOPES = ['br_country', 'br_state', 'br_urf', 'sc_country', 'urf_detail', 'city_detail'] as const satisfies readonly ComexScope[];
 
 /* ---------- reference data ---------- */
 
@@ -225,6 +238,8 @@ export const comex_monthly = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     ym: text('ym').notNull(), // "yyyy-MM"
     flow: text('flow').$type<Flow>().notNull(),
+    /** Slice of the base (br_country, urf_detail…): rows of different scopes overlap and are never summed together. */
+    scope: text('scope').$type<ComexScope>().notNull(),
     country_iso3: text('country_iso3'),
     sh4: text('sh4'),
     ncm: text('ncm'),
@@ -238,9 +253,12 @@ export const comex_monthly = pgTable(
     updated_at: updatedAt(),
   },
   (t) => [
-    unique('comex_monthly_natural').on(t.ym, t.flow, t.country_iso3, t.sh4, t.uf, t.urf, t.via).nullsNotDistinct(),
+    unique('comex_monthly_natural')
+      .on(t.scope, t.ym, t.flow, t.country_iso3, t.sh4, t.uf, t.urf, t.via, t.municipality)
+      .nullsNotDistinct(),
     check('comex_flow', inList('flow', FLOWS)),
-    index('comex_ym_idx').on(t.ym),
+    check('comex_scope', inList('scope', COMEX_SCOPES)),
+    index('comex_scope_ym_idx').on(t.scope, t.flow, t.ym),
   ],
 );
 
@@ -270,6 +288,23 @@ export const fx_rates = pgTable(
     source: text('source').notNull().default('bcb-ptax'),
   },
   (t) => [primaryKey({ columns: [t.date, t.currency] })],
+);
+
+/**
+ * Codes discovered from the sources (never hard-coded): e.g. kind 'urf' key 'itajai' → '0927800',
+ * kind 'country' key '160' (Receita) → 'CHN'. Refreshed by the ingestion when stale.
+ */
+export const ref_codes = pgTable(
+  'ref_codes',
+  {
+    source: text('source').notNull(), // comexstat
+    kind: text('kind').notNull(),
+    key: text('key').notNull(),
+    code: text('code').notNull(),
+    label: text('label'),
+    updated_at: updatedAt(),
+  },
+  (t) => [primaryKey({ columns: [t.source, t.kind, t.key] })],
 );
 
 /* ---------- operations ---------- */

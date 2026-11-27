@@ -140,7 +140,7 @@ describe('declaração, fatura, Comex Stat, escala e opções', () => {
     expect(messages(invoiceSchema.safeParse({ ...ok, currency: 'GBP' }))[0]).toMatch(/USD, BRL ou EUR/);
   });
   it('Comex Stat: mês aaaa-mm', () => {
-    expect(messages(comexSchema.safeParse({ year_month: '2026-13', flow: 'import', fob_usd: 1, kg: 1 }))[0]).toMatch(/aaaa-mm/);
+    expect(messages(comexSchema.safeParse({ ym: '2026-13', flow: 'import', fob_usd: 1, kg: 1 }))[0]).toMatch(/aaaa-mm/);
   });
   it('escala: atracação depois da chegada e desatracação depois da atracação', () => {
     expect(

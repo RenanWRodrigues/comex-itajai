@@ -132,10 +132,12 @@ describe('novas tentativas', () => {
     let t = 0;
     server.use(http.get('https://api.test/x', () => HttpResponse.json(1)));
     const waits: number[] = [];
+    const lines: string[] = [];
     const client = createClient({
       baseUrl: 'https://api.test',
       timeoutMs: 500,
       rateLimit: { requestsPerMinute: 2 },
+      log: createLogger({ level: 'info', sink: (l) => lines.push(l) }),
       now: () => t,
       sleep: async (ms) => {
         waits.push(ms);
@@ -146,6 +148,7 @@ describe('novas tentativas', () => {
     await client.get('/x');
     await client.get('/x'); // third in the same minute waits for a token (30 s)
     expect(waits).toEqual([30_000]);
+    expect(lines.map((l) => JSON.parse(l))).toEqual([expect.objectContaining({ msg: 'http.ratelimit', wait_ms: 30_000, url: 'https://api.test/x' })]);
   });
 });
 

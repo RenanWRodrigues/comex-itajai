@@ -1,0 +1,76 @@
+{
+  "data": [
+    {
+      "id": "00",
+      "text": "VIA NAO DECLARADA"
+    },
+    {
+      "id": "01",
+      "text": "MARITIMA"
+    },
+    {
+      "id": "02",
+      "text": "FLUVIAL"
+    },
+    {
+      "id": "03",
+      "text": "LACUSTRE"
+    },
+    {
+      "id": "04",
+      "text": "AEREA"
+    },
+    {
+      "id": "05",
+      "text": "POSTAL"
+    },
+    {
+      "id": "06",
+      "text": "FERROVIARIA"
+    },
+    {
+      "id": "07",
+      "text": "RODOVIARIA"
+    },
+    {
+      "id": "08",
+      "text": "CONDUTO/REDE DE TRANSMISSAO"
+    },
+    {
+      "id": "09",
+      "text": "MEIOS PROPRIOS"
+    },
+    {
+      "id": "99",
+      "text": "VIA DESCONHECIDA"
+    },
+    {
+      "id": "13",
+      "text": "POR REBOQUE"
+    },
+    {
+      "id": "11",
+      "text": "COURIER"
+    },
+    {
+      "id": "15",
+      "text": "VICINAL FRONTEIRICO"
+    },
+    {
+      "id": "14",
+      "text": "DUTOS"
+    },
+    {
+      "id": "12",
+      "text": "EM MAOS"
+    },
+    {
+      "id": "10",
+      "text": "ENTRADA/SAIDA FICTA"
+    }
+  ],
+  "success": true,
+  "message": null,
+  "processo_info": null,
+  "language": "pt"
+}

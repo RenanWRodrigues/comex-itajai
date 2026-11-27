@@ -1,0 +1,1122 @@
+{
+  "data": [
+    [
+      {
+        "id": "0000000",
+        "text": "0000000 - NAO INFORMADO"
+      },
+      {
+        "id": "0000910",
+        "text": "0000910 - SEFAZ-SC - CONVENIO CONSULTA SISTEMA CARGA"
+      },
+      {
+        "id": "0110100",
+        "text": "0110100 - BRASILIA"
+      },
+      {
+        "id": "0117600",
+        "text": "0117600 - AEROPORTO INTERNACIONAL DE BRASILIA"
+      },
+      {
+        "id": "0120100",
+        "text": "0120100 - GOIANIA"
+      },
+      {
+        "id": "0120102",
+        "text": "0120102 - CATALAO"
+      },
+      {
+        "id": "0120200",
+        "text": "0120200 - ANAPOLIS"
+      },
+      {
+        "id": "0130100",
+        "text": "0130100 - CUIABA"
+      },
+      {
+        "id": "0130101",
+        "text": "0130101 - ALTO ARAGUAIA"
+      },
+      {
+        "id": "0130151",
+        "text": "0130151 - CACERES"
+      },
+      {
+        "id": "0140100",
+        "text": "0140100 - CAMPO GRANDE"
+      },
+      {
+        "id": "0140151",
+        "text": "0140151 - BELA VISTA"
+      },
+      {
+        "id": "0140152",
+        "text": "0140152 - PORTO MURTINHO"
+      },
+      {
+        "id": "0140251",
+        "text": "0140251 - BELA VISTA"
+      },
+      {
+        "id": "0140252",
+        "text": "0140252 - PORTO MURTINHO"
+      },
+      {
+        "id": "0145100",
+        "text": "0145100 - MUNDO NOVO"
+      },
+      {
+        "id": "0145200",
+        "text": "0145200 - CORUMBA"
+      },
+      {
+        "id": "0145300",
+        "text": "0145300 - PONTA PORA"
+      },
+      {
+        "id": "0145351",
+        "text": "0145351 - BELA VISTA"
+      },
+      {
+        "id": "0145352",
+        "text": "0145352 - PORTO MURTINHO"
+      },
+      {
+        "id": "0147600",
+        "text": "0147600 - ALF - CORUMBÁ"
+      },
+      {
+        "id": "0147700",
+        "text": "0147700 - ALF - MUNDO NOVO"
+      },
+      {
+        "id": "0147800",
+        "text": "0147800 - ALF - PONTA PORÃ"
+      },
+      {
+        "id": "0147851",
+        "text": "0147851 - ARF - BELA VISTA"
+      },
+      {
+        "id": "0147852",
+        "text": "0147852 - ARF - PORTO MURTINHO"
+      },
+      {
+        "id": "0210100",
+        "text": "0210100 - BELEM"
+      },
+      {
+        "id": "0210106",
+        "text": "0210106 - BREVES"
+      },
+      {
+        "id": "0210151",
+        "text": "0210151 - BARCARENA"
+      },
+      {
+        "id": "0210200",
+        "text": "0210200 - SANTAREM"
+      },
+      {
+        "id": "0210251",
+        "text": "0210251 - OBIDOS"
+      },
+      {
+        "id": "0210252",
+        "text": "0210252 - ALMEIRIM"
+      },
+      {
+        "id": "0210300",
+        "text": "0210300 - MARABA"
+      },
+      {
+        "id": "0210400",
+        "text": "0210400 - MONTE DOURADO"
+      },
+      {
+        "id": "0215200",
+        "text": "0215200 - MONTE DOURADO"
+      },
+      {
+        "id": "0217600",
+        "text": "0217600 - PORTO DE BELEM"
+      },
+      {
+        "id": "0217601",
+        "text": "0217601 - AEROPORTO INTERNAC. DE BELEM (PA)"
+      },
+      {
+        "id": "0217602",
+        "text": "0217602 - BARCARENA"
+      },
+      {
+        "id": "0217700",
+        "text": "0217700 - AEROPORTO INTERNACIONAL DE BELEM"
+      },
+      {
+        "id": "0217800",
+        "text": "0217800 - ALF - BELÉM"
+      },
+      {
+        "id": "0217801",
+        "text": "0217801 - IRF - AEROPORTO INTERNACIONAL DE BELÉM"
+      },
+      {
+        "id": "0217802",
+        "text": "0217802 - IRF - BARCARENA"
+      },
+      {
+        "id": "0220100",
+        "text": "0220100 - DRF MANAUS"
+      },
+      {
+        "id": "0220101",
+        "text": "0220101 - ITACOATIARA"
+      },
+      {
+        "id": "0220152",
+        "text": "0220152 - TABATINGA"
+      },
+      {
+        "id": "0227600",
+        "text": "0227600 - PORTO DE MANAUS"
+      },
+      {
+        "id": "0227603",
+        "text": "0227603 - TABATINGA"
+      },
+      {
+        "id": "0227700",
+        "text": "0227700 - AEROPORTO EDUARDO GOMES"
+      },
+      {
+        "id": "0230100",
+        "text": "0230100 - RIO BRANCO"
+      },
+      {
+        "id": "0230151",
+        "text": "0230151 - BRASILEIA"
+      },
+      {
+        "id": "0230152",
+        "text": "0230152 - CRUZEIRO DO SUL"
+      },
+      {
+        "id": "0230154",
+        "text": "0230154 - Assis Brasil"
+      },
+      {
+        "id": "0230155",
+        "text": "0230155 - IRF - EPITACIOLâNDIA"
+      },
+      {
+        "id": "0240100",
+        "text": "0240100 - MACAPA"
+      },
+      {
+        "id": "0240151",
+        "text": "0240151 - OIAPOQUE"
+      },
+      {
+        "id": "0240152",
+        "text": "0240152 - SANTANA"
+      },
+      {
+        "id": "0250100",
+        "text": "0250100 - PORTO VELHO"
+      },
+      {
+        "id": "0250151",
+        "text": "0250151 - GUAJARA-MIRIM"
+      },
+      {
+        "id": "0250152",
+        "text": "0250152 - VILHENA"
+      },
+      {
+        "id": "0260100",
+        "text": "0260100 - BOA VISTA"
+      },
+      {
+        "id": "0260151",
+        "text": "0260151 - PACARAIMA"
+      },
+      {
+        "id": "0260152",
+        "text": "0260152 - BONFIM"
+      },
+      {
+        "id": "0310100",
+        "text": "0310100 - FORTALEZA"
+      },
+      {
+        "id": "0317600",
+        "text": "0317600 - PORTO DE FORTALEZA"
+      },
+      {
+        "id": "0317601",
+        "text": "0317601 - AEROP. INTERN. PINTO MARTINS (CE)"
+      },
+      {
+        "id": "0317602",
+        "text": "0317602 - PECEM"
+      },
+      {
+        "id": "0317700",
+        "text": "0317700 - AEROPORTO INTERNACIONAL PINTO MARTINS"
+      },
+      {
+        "id": "0317800",
+        "text": "0317800 - PORTO DE PECEM"
+      },
+      {
+        "id": "0317900",
+        "text": "0317900 - ALF - FORTALEZA"
+      },
+      {
+        "id": "0317901",
+        "text": "0317901 - IRF - AEROPORTO INTERNACIONAL PINTO MARTINS"
+      },
+      {
+        "id": "0317902",
+        "text": "0317902 - IRF - PORTO DE PECÉM"
+      },
+      {
+        "id": "0317903",
+        "text": "0317903 - IRF SAO LUIS"
+      },
+      {
+        "id": "0320100",
+        "text": "0320100 - SAO LUIS"
+      },
+      {
+        "id": "0320151",
+        "text": "0320151 - IRF - PORTO DE SÃO LUÍS"
+      },
+      {
+        "id": "0325100",
+        "text": "0325100 - PORTO DE SAO LUIS"
+      },
+      {
+        "id": "0327600",
+        "text": "0327600 - PORTO DE SAO LUIS"
+      },
+      {
+        "id": "0330100",
+        "text": "0330100 - TERESINA"
+      },
+      {
+        "id": "0410100",
+        "text": "0410100 - RECIFE"
+      },
+      {
+        "id": "0410102",
+        "text": "0410102 - GOIANA"
+      },
+      {
+        "id": "0410251",
+        "text": "0410251 - PETROLINA"
+      },
+      {
+        "id": "0410300",
+        "text": "0410300 - PETROLINA"
+      },
+      {
+        "id": "0415100",
+        "text": "0415100 - IRF/RECIFE"
+      },
+      {
+        "id": "0417600",
+        "text": "0417600 - PORTO DO RECIFE"
+      },
+      {
+        "id": "0417700",
+        "text": "0417700 - AEROPORTO GUARARAPES"
+      },
+      {
+        "id": "0417800",
+        "text": "0417800 - PORTO DE SUAPE"
+      },
+      {
+        "id": "0417900",
+        "text": "0417900 - ALF - RECIFE"
+      },
+      {
+        "id": "0417901",
+        "text": "0417901 - IRF - AEROPORTO INTERNACIONAL DOS GUARARAPES"
+      },
+      {
+        "id": "0417902",
+        "text": "0417902 - IRF - PORTO DE SUAPE"
+      },
+      {
+        "id": "0420100",
+        "text": "0420100 - NATAL"
+      },
+      {
+        "id": "0420151",
+        "text": "0420151 - AREIA BRANCA"
+      },
+      {
+        "id": "0420152",
+        "text": "0420152 - PARNAMIRIM"
+      },
+      {
+        "id": "0420153",
+        "text": "0420153 - AREIA BRANCA"
+      },
+      {
+        "id": "0420154",
+        "text": "0420154 - IRF NATAL"
+      },
+      {
+        "id": "0420200",
+        "text": "0420200 - MOSSORO"
+      },
+      {
+        "id": "0420252",
+        "text": "0420252 - AREIA BRANCA"
+      },
+      {
+        "id": "0430100",
+        "text": "0430100 - JOAO PESSOA"
+      },
+      {
+        "id": "0430151",
+        "text": "0430151 - CABEDELO"
+      },
+      {
+        "id": "0440100",
+        "text": "0440100 - MACEIO"
+      },
+      {
+        "id": "0440151",
+        "text": "0440151 - MACEIO"
+      },
+      {
+        "id": "0510100",
+        "text": "0510100 - SALVADOR"
+      },
+      {
+        "id": "0510102",
+        "text": "0510102 - CAMACARI"
+      },
+      {
+        "id": "0510300",
+        "text": "0510300 - VITORIA DA CONQUISTA"
+      },
+      {
+        "id": "0510352",
+        "text": "0510352 - IRF PORTO SEGURO"
+      },
+      {
+        "id": "0510353",
+        "text": "0510353 - IRF ILHEUS"
+      },
+      {
+        "id": "0510500",
+        "text": "0510500 - ITABUNA"
+      },
+      {
+        "id": "0510551",
+        "text": "0510551 - PORTO SEGURO"
+      },
+      {
+        "id": "0510552",
+        "text": "0510552 - ILHEUS"
+      },
+      {
+        "id": "0510600",
+        "text": "0510600 - ILHEUS"
+      },
+      {
+        "id": "0515100",
+        "text": "0515100 - ILHEUS"
+      },
+      {
+        "id": "0517600",
+        "text": "0517600 - PORTO DE SALVADOR"
+      },
+      {
+        "id": "0517601",
+        "text": "0517601 - AEROP. INTERN. DOIS DE JULHO (BA)"
+      },
+      {
+        "id": "0517602",
+        "text": "0517602 - PORTO DE ARATU"
+      },
+      {
+        "id": "0517700",
+        "text": "0517700 - AEROPORTO INTERNACIONAL DE SALVADOR DEP. LUIS EDUARDO"
+      },
+      {
+        "id": "0517800",
+        "text": "0517800 - ALF - SALVADOR"
+      },
+      {
+        "id": "0517801",
+        "text": "0517801 - IRF - AEROPORTO INTERNACIONAL DE SALVADOR"
+      },
+      {
+        "id": "0520100",
+        "text": "0520100 - ARACAJU"
+      },
+      {
+        "id": "0520105",
+        "text": "0520105 - PROPRIA"
+      },
+      {
+        "id": "0610100",
+        "text": "0610100 - BELO HORIZONTE"
+      },
+      {
+        "id": "0610300",
+        "text": "0610300 - GOVERNADOR VALADARES"
+      },
+      {
+        "id": "0610301",
+        "text": "0610301 - TEOFILO OTONI"
+      },
+      {
+        "id": "0610400",
+        "text": "0610400 - JUIZ DE FORA"
+      },
+      {
+        "id": "0610500",
+        "text": "0610500 - UBERABA"
+      },
+      {
+        "id": "0610600",
+        "text": "0610600 - VARGINHA"
+      },
+      {
+        "id": "0610900",
+        "text": "0610900 - UBERLANDIA"
+      },
+      {
+        "id": "0611000",
+        "text": "0611000 - CONTAGEM"
+      },
+      {
+        "id": "0615100",
+        "text": "0615100 - IRF/BELO HORIZONTE - MG"
+      },
+      {
+        "id": "0617600",
+        "text": "0617600 - AEROPORTO TANCREDO NEVES"
+      },
+      {
+        "id": "0617700",
+        "text": "0617700 - ALF - BELO HORIZONTE"
+      },
+      {
+        "id": "0617701",
+        "text": "0617701 - IRF - AEROPORTO INTERNACIONAL DE CONFINS"
+      },
+      {
+        "id": "0710100",
+        "text": "0710100 - RIO DE JANEIRO/CENTRO-SUL"
+      },
+      {
+        "id": "0710200",
+        "text": "0710200 - NITEROI"
+      },
+      {
+        "id": "0710203",
+        "text": "0710203 - CABO FRIO"
+      },
+      {
+        "id": "0710251",
+        "text": "0710251 - IRF CAMPOS DOS GOYTACAZES"
+      },
+      {
+        "id": "0710252",
+        "text": "0710252 - IRF MACAE"
+      },
+      {
+        "id": "0710300",
+        "text": "0710300 - NOVA IGUACU"
+      },
+      {
+        "id": "0710301",
+        "text": "0710301 - DUQUE DE CAXIAS"
+      },
+      {
+        "id": "0710304",
+        "text": "0710304 - ITAGUAI"
+      },
+      {
+        "id": "0710400",
+        "text": "0710400 - CAMPOS DOS GOITACAZES"
+      },
+      {
+        "id": "0710451",
+        "text": "0710451 - MACAE"
+      },
+      {
+        "id": "0710500",
+        "text": "0710500 - VOLTA REDONDA"
+      },
+      {
+        "id": "0710504",
+        "text": "0710504 - ANGRA DOS REIS"
+      },
+      {
+        "id": "0710600",
+        "text": "0710600 - RIO DE JANEIRO/CENTRO-NORTE"
+      },
+      {
+        "id": "0711000",
+        "text": "0711000 - MACAE"
+      },
+      {
+        "id": "0715300",
+        "text": "0715300 - ANGRA DOS REIS"
+      },
+      {
+        "id": "0715400",
+        "text": "0715400 - RIO DE JANEIRO"
+      },
+      {
+        "id": "0715500",
+        "text": "0715500 - MACAE"
+      },
+      {
+        "id": "0717600",
+        "text": "0717600 - PORTO DO RIO DE JANEIRO"
+      },
+      {
+        "id": "0717700",
+        "text": "0717700 - AEROPORTO INTERNACIONAL DO RIO DE JANEIRO"
+      },
+      {
+        "id": "0717800",
+        "text": "0717800 - PORTO DE ITAGUAI"
+      },
+      {
+        "id": "0720100",
+        "text": "0720100 - VITORIA"
+      },
+      {
+        "id": "0727600",
+        "text": "0727600 - PORTO DE VITORIA"
+      },
+      {
+        "id": "0810100",
+        "text": "0810100 - SAO PAULO/CENTRO NORTE"
+      },
+      {
+        "id": "0810300",
+        "text": "0810300 - BAURU"
+      },
+      {
+        "id": "0810303",
+        "text": "0810303 - JAU"
+      },
+      {
+        "id": "0810400",
+        "text": "0810400 - CAMPINAS"
+      },
+      {
+        "id": "0810500",
+        "text": "0810500 - PRESIDENTE PRUDENTE"
+      },
+      {
+        "id": "0810600",
+        "text": "0810600 - SANTOS"
+      },
+      {
+        "id": "0810603",
+        "text": "0810603 - CUBATAO"
+      },
+      {
+        "id": "0810700",
+        "text": "0810700 - SAO JOSE DO RIO PRETO"
+      },
+      {
+        "id": "0810800",
+        "text": "0810800 - TAUBATE"
+      },
+      {
+        "id": "0810803",
+        "text": "0810803 - GUARATINGUETA"
+      },
+      {
+        "id": "0810900",
+        "text": "0810900 - RIBEIRAO PRETO"
+      },
+      {
+        "id": "0810904",
+        "text": "0810904 - BEBEDOURO"
+      },
+      {
+        "id": "0811000",
+        "text": "0811000 - SOROCABA"
+      },
+      {
+        "id": "0811100",
+        "text": "0811100 - GUARULHOS"
+      },
+      {
+        "id": "0811200",
+        "text": "0811200 - LIMEIRA"
+      },
+      {
+        "id": "0811201",
+        "text": "0811201 - AMERICANA"
+      },
+      {
+        "id": "0811300",
+        "text": "0811300 - OSASCO"
+      },
+      {
+        "id": "0811400",
+        "text": "0811400 - SANTO ANDRE"
+      },
+      {
+        "id": "0811401",
+        "text": "0811401 - DIADEMA"
+      },
+      {
+        "id": "0811404",
+        "text": "0811404 - SAO BERNARDO DO CAMPO"
+      },
+      {
+        "id": "0812000",
+        "text": "0812000 - SAO JOSE DOS CAMPOS"
+      },
+      {
+        "id": "0812051",
+        "text": "0812051 - SAO SEBASTIAO"
+      },
+      {
+        "id": "0812200",
+        "text": "0812200 - ARARAQUARA"
+      },
+      {
+        "id": "0812300",
+        "text": "0812300 - FRANCA"
+      },
+      {
+        "id": "0812400",
+        "text": "0812400 - JUNDIAI"
+      },
+      {
+        "id": "0812500",
+        "text": "0812500 - PIRACICABA"
+      },
+      {
+        "id": "0812700",
+        "text": "0812700 - SAO SEBASTIAO"
+      },
+      {
+        "id": "0815300",
+        "text": "0815300 - SAO SEBASTIAO"
+      },
+      {
+        "id": "0815400",
+        "text": "0815400 - NAO INFORMADO"
+      },
+      {
+        "id": "0815500",
+        "text": "0815500 - SAO PAULO"
+      },
+      {
+        "id": "0817600",
+        "text": "0817600 - AEROPORTO INTERNACIONAL DE SAO PAULO/GUARULHOS"
+      },
+      {
+        "id": "0817700",
+        "text": "0817700 - AEROPORTO INTERNACIONAL DE VIRACOPOS"
+      },
+      {
+        "id": "0817800",
+        "text": "0817800 - PORTO DE SANTOS"
+      },
+      {
+        "id": "0817900",
+        "text": "0817900 - SAO PAULO"
+      },
+      {
+        "id": "0910100",
+        "text": "0910100 - CURITIBA"
+      },
+      {
+        "id": "0910151",
+        "text": "0910151 - SAO JOSE DOS PINHAIS"
+      },
+      {
+        "id": "0910152",
+        "text": "0910152 - ANTONINA"
+      },
+      {
+        "id": "0910200",
+        "text": "0910200 - LONDRINA"
+      },
+      {
+        "id": "0910300",
+        "text": "0910300 - CASCAVEL"
+      },
+      {
+        "id": "0910351",
+        "text": "0910351 - SANTO ANTONIO DO SUDOESTE"
+      },
+      {
+        "id": "0910400",
+        "text": "0910400 - PONTA GROSSA"
+      },
+      {
+        "id": "0910500",
+        "text": "0910500 - MARINGA"
+      },
+      {
+        "id": "0910506",
+        "text": "0910506 - UMUARAMA"
+      },
+      {
+        "id": "0910600",
+        "text": "0910600 - FOZ DO IGUACU"
+      },
+      {
+        "id": "0910601",
+        "text": "0910601 - MEDIANEIRA"
+      },
+      {
+        "id": "0910602",
+        "text": "0910602 - MARECHAL CANDIDO RONDON"
+      },
+      {
+        "id": "0910651",
+        "text": "0910651 - GUAIRA"
+      },
+      {
+        "id": "0910652",
+        "text": "0910652 - SANTA HELENA"
+      },
+      {
+        "id": "0910700",
+        "text": "0910700 - PARANAGUA"
+      },
+      {
+        "id": "0910751",
+        "text": "0910751 - ANTONINA"
+      },
+      {
+        "id": "0915100",
+        "text": "0915100 - ANTONINA"
+      },
+      {
+        "id": "0915200",
+        "text": "0915200 - CURITIBA"
+      },
+      {
+        "id": "0917500",
+        "text": "0917500 - ALF - FOZ DO IGUAÇU"
+      },
+      {
+        "id": "0917501",
+        "text": "0917501 - IRF - GUAÍRA"
+      },
+      {
+        "id": "0917502",
+        "text": "0917502 - IRF - SANTA HELENA"
+      },
+      {
+        "id": "0917600",
+        "text": "0917600 - PORTO DE PARANAGUA"
+      },
+      {
+        "id": "0917601",
+        "text": "0917601 - ANTONINA"
+      },
+      {
+        "id": "0917700",
+        "text": "0917700 - AEROPORTO INTERN. AFONSO PENA (PR)"
+      },
+      {
+        "id": "0917800",
+        "text": "0917800 - PORTO DE PARANAGUA"
+      },
+      {
+        "id": "0917801",
+        "text": "0917801 - ANTONINA"
+      },
+      {
+        "id": "0917900",
+        "text": "0917900 - ALF - CURITIBA"
+      },
+      {
+        "id": "0917901",
+        "text": "0917901 - IRF - AEROPORTO INTERNACIONAL AFONSO PENA"
+      },
+      {
+        "id": "0920100",
+        "text": "0920100 - FLORIANOPOLIS"
+      },
+      {
+        "id": "0920102",
+        "text": "0920102 - CRICIUMA"
+      },
+      {
+        "id": "0920151",
+        "text": "0920151 - IMBITUBA"
+      },
+      {
+        "id": "0920153",
+        "text": "0920153 - AEROP. INTERNAC. HERCILIO LUZ (SC)"
+      },
+      {
+        "id": "0920200",
+        "text": "0920200 - JOINVILLE"
+      },
+      {
+        "id": "0920203",
+        "text": "0920203 - JARAGUA DO SUL"
+      },
+      {
+        "id": "0920205",
+        "text": "0920205 - RIO DO SUL"
+      },
+      {
+        "id": "0920251",
+        "text": "0920251 - SAO FRANCISCO DO SUL"
+      },
+      {
+        "id": "0920351",
+        "text": "0920351 - DIONISIO CERQUEIRA"
+      },
+      {
+        "id": "0920600",
+        "text": "0920600 - ITAJAI"
+      },
+      {
+        "id": "0925100",
+        "text": "0925100 - ITAJAI"
+      },
+      {
+        "id": "0925200",
+        "text": "0925200 - FLORIANOPOLIS"
+      },
+      {
+        "id": "0925251",
+        "text": "0925251 - IMBITUBA"
+      },
+      {
+        "id": "0927500",
+        "text": "0927500 - ALF - FLORIANÓPOLIS"
+      },
+      {
+        "id": "0927501",
+        "text": "0927501 - IRF - AEROPORTO INTERNACIONAL DE FLORIANÓPOLIS"
+      },
+      {
+        "id": "0927502",
+        "text": "0927502 - IRF - IMBITUBA"
+      },
+      {
+        "id": "0927600",
+        "text": "0927600 - AEROPORTO DE FLORIANOPOLIS"
+      },
+      {
+        "id": "0927601",
+        "text": "0927601 - IMBITUBA"
+      },
+      {
+        "id": "0927700",
+        "text": "0927700 - PORTO DE SAO FRANCISCO DO SUL"
+      },
+      {
+        "id": "0927800",
+        "text": "0927800 - ITAJAI"
+      },
+      {
+        "id": "0927900",
+        "text": "0927900 - ALF - DIONÍSIO CERQUEIRA"
+      },
+      {
+        "id": "1010103",
+        "text": "1010103 - GUAIBA"
+      },
+      {
+        "id": "1010104",
+        "text": "1010104 - SANTA CRUZ DO SUL"
+      },
+      {
+        "id": "1010109",
+        "text": "1010109 - NAO INFORMADO"
+      },
+      {
+        "id": "1010151",
+        "text": "1010151 - TRAMANDAI"
+      },
+      {
+        "id": "1010200",
+        "text": "1010200 - PELOTAS"
+      },
+      {
+        "id": "1010252",
+        "text": "1010252 - JAGUARAO"
+      },
+      {
+        "id": "1010253",
+        "text": "1010253 - BAGE"
+      },
+      {
+        "id": "1010300",
+        "text": "1010300 - SANTA MARIA"
+      },
+      {
+        "id": "1010351",
+        "text": "1010351 - IRF SANTANA DO LIVRAMENTO"
+      },
+      {
+        "id": "1010500",
+        "text": "1010500 - RIO GRANDE"
+      },
+      {
+        "id": "1010600",
+        "text": "1010600 - CAXIAS DO SUL"
+      },
+      {
+        "id": "1010700",
+        "text": "1010700 - NOVO HAMBURGO"
+      },
+      {
+        "id": "1010703",
+        "text": "1010703 - MONTENEGRO"
+      },
+      {
+        "id": "1010851",
+        "text": "1010851 - PORTO MAUA"
+      },
+      {
+        "id": "1010852",
+        "text": "1010852 - PORTO XAVIER"
+      },
+      {
+        "id": "1010900",
+        "text": "1010900 - URUGUAIANA"
+      },
+      {
+        "id": "1010951",
+        "text": "1010951 - ITAQUI"
+      },
+      {
+        "id": "1010953",
+        "text": "1010953 - SAO BORJA"
+      },
+      {
+        "id": "1010954",
+        "text": "1010954 - BARRA DO QUARAI"
+      },
+      {
+        "id": "1010955",
+        "text": "1010955 - QUARAI"
+      },
+      {
+        "id": "1011000",
+        "text": "1011000 - SANTANA DO LIVRAMENTO"
+      },
+      {
+        "id": "1011001",
+        "text": "1011001 - DOM PEDRITO"
+      },
+      {
+        "id": "1011051",
+        "text": "1011051 - BAGE"
+      },
+      {
+        "id": "1011052",
+        "text": "1011052 - QUARAI"
+      },
+      {
+        "id": "1011100",
+        "text": "1011100 - SANTA CRUZ DO SUL"
+      },
+      {
+        "id": "1011200",
+        "text": "1011200 - CHUI"
+      },
+      {
+        "id": "1015300",
+        "text": "1015300 - CHUI"
+      },
+      {
+        "id": "1015400",
+        "text": "1015400 - PORTO ALEGRE"
+      },
+      {
+        "id": "1015500",
+        "text": "1015500 - CHUI"
+      },
+      {
+        "id": "1015600",
+        "text": "1015600 - SANTANA DO LIVRAMENTO"
+      },
+      {
+        "id": "1017500",
+        "text": "1017500 - ALF - URUGUAIANA"
+      },
+      {
+        "id": "1017501",
+        "text": "1017501 - IRF - ITAQUI"
+      },
+      {
+        "id": "1017502",
+        "text": "1017502 - IRF - QUARAÍ"
+      },
+      {
+        "id": "1017503",
+        "text": "1017503 - IRF - SÃO BORJA"
+      },
+      {
+        "id": "1017504",
+        "text": "1017504 - IRF PORTO MAUA"
+      },
+      {
+        "id": "1017505",
+        "text": "1017505 - IRF PORTO XAVIER"
+      },
+      {
+        "id": "1017551",
+        "text": "1017551 - ARF - BARRA DO QUARAÍ"
+      },
+      {
+        "id": "1017600",
+        "text": "1017600 - AEROPORTO SALGADO FILHO - PORTO ALEGRE"
+      },
+      {
+        "id": "1017700",
+        "text": "1017700 - PORTO DE RIO GRANDE"
+      },
+      {
+        "id": "1017701",
+        "text": "1017701 - IRF - CHUÍ"
+      },
+      {
+        "id": "1017800",
+        "text": "1017800 - ALF - PORTO ALEGRE"
+      },
+      {
+        "id": "1017801",
+        "text": "1017801 - IRF - AEROPORTO INTERNACIONAL SALGADO FILHO"
+      },
+      {
+        "id": "1017900",
+        "text": "1017900 - ALF - SANTANA DO LIVRAMENTO"
+      },
+      {
+        "id": "8110000",
+        "text": "8110000 - NAO INFORMADO"
+      },
+      {
+        "id": "9999999",
+        "text": "9999999 - NAO INFORMADO"
+      }
+    ]
+  ],
+  "success": true,
+  "message": null,
+  "processo_info": null,
+  "language": "pt"
+}

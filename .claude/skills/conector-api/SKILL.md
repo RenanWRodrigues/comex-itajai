@@ -10,12 +10,15 @@ Estrutura obrigatória em `src/connectors/<fonte>/`:
 client.ts         chamadas HTTP (usa src/lib/http/createClient) — nenhuma regra de negócio
 schema.ts         schemas Zod das respostas cruas (.passthrough() só onde a fonte adiciona campos)
 map.ts            converte resposta crua → tipos de domínio (puro, testável)
-ingest.ts         orquestra: busca janela incremental → valida → mapeia → upsert → ingestion_runs
 client.test.ts    MSW: sucesso, 429 com espera, 5xx com retry, timeout, resposta inválida
 map.test.ts       fixtures → linhas de domínio esperadas
 contract.test.ts  fixture gravada passa no schema (pega mudanças de formato)
-ingest.test.ts    PGlite: ingestão idempotente (rodar 2× não duplica)
+testing/msw.ts    servidor MSW da fonte para os testes de ingestão
+record.ts         casos de `pnpm fixtures:record` (export `plan: RecordPlan`)
 ```
+A **ingestão** (janela incremental → valida → mapeia → upsert) fica em `src/jobs/<fonte>.ts` (+ `.test.ts` com PGlite,
+rodar 2× não duplica), porque `src/connectors` não pode acessar o banco (regra verificada pelo teste de arquitetura).
+Códigos descobertos vão para `ref_codes` (`src/db/repos/refCodes.ts`).
 
 Passos
 1. Descubra o formato real: `pnpm fixtures:record --source=<fonte>` → revise e anonimize `tests/fixtures/<fonte>/*.json`.
@@ -25,7 +28,8 @@ Passos
    e passe o schema Zod na chamada (`http.get(path, { schema })`). `max` = tentativas além da primeira; `Retry-After`
    é respeitado à risca; timeout e erro de rede só são repetidos se estiverem em `on`. Para gravar fixtures, crie
    `record.ts` exportando `plan: RecordPlan` (`src/lib/fixtures/recorder.ts`). Logs só via `src/lib/log.ts`.
-5. Escreva `ingest.ts` com janela incremental (última data em banco − margem de segurança) e `upsert` por chave natural.
+5. Escreva `src/jobs/<fonte>.ts` com janela incremental (última data em banco − margem de segurança) e `upsert` por
+   chave natural (ou substituição dos meses relidos, como no Comex Stat).
 6. Registre a fonte em `src/jobs/registry.ts` e em `docs/DATA_SOURCES.md`; adicione teste ao vivo em `tests/live/<fonte>.test.ts`.
 
 Modelos prontos: `templates/connector.client.ts.tpl`, `templates/connector.test.ts.tpl`.

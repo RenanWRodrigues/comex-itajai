@@ -57,10 +57,13 @@ describe('restrições do schema', () => {
   });
 
   it('comex_monthly não duplica linhas com colunas vazias (NULLS NOT DISTINCT)', async () => {
-    const row = `('2026-10','import','CHN','8517',null,null,'01',100,10)`;
-    const cols = '(ym, flow, country_iso3, sh4, uf, urf, via, fob_cents, kg)';
+    const row = `('urf_detail','2026-10','import','CHN','8517',null,null,'01',100,10)`;
+    const cols = '(scope, ym, flow, country_iso3, sh4, uf, urf, via, fob_cents, kg)';
     await db.execute(`insert into comex_monthly ${cols} values ${row}`);
     await expect(db.execute(`insert into comex_monthly ${cols} values ${row}`)).rejects.toThrow();
+    // Same line in another scope is a different row; an unknown scope is refused.
+    await db.execute(`insert into comex_monthly ${cols} values ${row.replace("'urf_detail'", "'br_country'")}`);
+    await expect(db.execute(`insert into comex_monthly ${cols} values ${row.replace("'urf_detail'", "'mundo'")}`)).rejects.toThrow();
   });
 
   it('guarda dinheiro em centavos inteiros e instantes com fuso', async () => {

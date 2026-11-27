@@ -77,6 +77,14 @@ describe('recordFixtures', () => {
     await expect(recordFixtures(plan(), { outDir: dir, only: ['nada'] })).rejects.toThrow(/Nenhum caso/);
   });
 
+  it('fonte pública pode gravar sem anonimizar, mas a checagem de credenciais continua', async () => {
+    const pub = plan({ anonymize: false, cases: [{ name: 'fob', fetch: async () => ({ fob: '13372940061' }) }] });
+    await recordFixtures(pub, { outDir: dir });
+    expect(JSON.parse(await readFile(join(dir, 'fob.json'), 'utf8'))).toEqual({ fob: '13372940061' });
+    const leaky = plan({ anonymize: false, cases: [{ name: 'x', fetch: async () => ({ token: 'abc' }) }] });
+    await expect(recordFixtures(leaky, { outDir: dir })).rejects.toThrow(/campo token/);
+  });
+
   it('recusa dados reais da empresa sem a confirmação explícita', async () => {
     const real = plan({ source: 'siscomex', realData: true });
     await expect(recordFixtures(real, { outDir: dir })).rejects.toThrow(REAL_DATA_FLAG);

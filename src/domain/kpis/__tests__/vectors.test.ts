@@ -111,8 +111,8 @@ describe('vetores de prazo e comércio exterior', () => {
   });
   it('P1: Δvalor 100.000 = volume 40.000 + preço 60.000', () => {
     const rows = [
-      comex({ year_month: '2025-11', kg: 100_000, fob_usd: 200_000 }),
-      comex({ year_month: '2026-11', kg: 120_000, fob_usd: 300_000 }),
+      comex({ ym: '2025-11', kg: 100_000, fob_usd: 200_000 }),
+      comex({ ym: '2026-11', kg: 120_000, fob_usd: 300_000 }),
     ];
     const r = split(rows, NOV);
     expect(r.value).toBe(100_000);

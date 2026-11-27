@@ -1,0 +1,178 @@
+{
+  "data": [
+    {
+      "text": "Acre",
+      "id": "12",
+      "uf": "AC"
+    },
+    {
+      "text": "Alagoas",
+      "id": "27",
+      "uf": "AL"
+    },
+    {
+      "text": "Amapá",
+      "id": "16",
+      "uf": "AP"
+    },
+    {
+      "text": "Amazonas",
+      "id": "13",
+      "uf": "AM"
+    },
+    {
+      "text": "Bahia",
+      "id": "32",
+      "uf": "BA"
+    },
+    {
+      "text": "Ceará",
+      "id": "23",
+      "uf": "CE"
+    },
+    {
+      "text": "Consumo de Bordo",
+      "id": "94",
+      "uf": "CB"
+    },
+    {
+      "text": "Distrito Federal",
+      "id": "54",
+      "uf": "DF"
+    },
+    {
+      "text": "Espírito Santo",
+      "id": "34",
+      "uf": "ES"
+    },
+    {
+      "text": "Estados Diversos - Café",
+      "id": "98",
+      "uf": "ED"
+    },
+    {
+      "text": "Exterior",
+      "id": "93",
+      "uf": "EX"
+    },
+    {
+      "text": "Goiás",
+      "id": "53",
+      "uf": "GO"
+    },
+    {
+      "text": "Maranhão",
+      "id": "21",
+      "uf": "MA"
+    },
+    {
+      "text": "Mato Grosso",
+      "id": "52",
+      "uf": "MT"
+    },
+    {
+      "text": "Mato Grosso do Sul",
+      "id": "55",
+      "uf": "MS"
+    },
+    {
+      "text": "Mercadoria Nacionalizada",
+      "id": "96",
+      "uf": "MN"
+    },
+    {
+      "text": "Minas Gerais",
+      "id": "33",
+      "uf": "MG"
+    },
+    {
+      "text": "Não Declarada",
+      "id": "95",
+      "uf": "ND"
+    },
+    {
+      "text": "Paraná",
+      "id": "42",
+      "uf": "PR"
+    },
+    {
+      "text": "Paraíba",
+      "id": "25",
+      "uf": "PB"
+    },
+    {
+      "text": "Pará",
+      "id": "15",
+      "uf": "PA"
+    },
+    {
+      "text": "Pernambuco",
+      "id": "26",
+      "uf": "PE"
+    },
+    {
+      "text": "Piauí",
+      "id": "22",
+      "uf": "PI"
+    },
+    {
+      "text": "Reexportação",
+      "id": "97",
+      "uf": "RE"
+    },
+    {
+      "text": "Rio Grande do Norte",
+      "id": "24",
+      "uf": "RN"
+    },
+    {
+      "text": "Rio Grande do Sul",
+      "id": "45",
+      "uf": "RS"
+    },
+    {
+      "text": "Rio de Janeiro",
+      "id": "36",
+      "uf": "RJ"
+    },
+    {
+      "text": "Rondônia",
+      "id": "11",
+      "uf": "RO"
+    },
+    {
+      "text": "Roraima",
+      "id": "14",
+      "uf": "RR"
+    },
+    {
+      "text": "Santa Catarina",
+      "id": "44",
+      "uf": "SC"
+    },
+    {
+      "text": "Sergipe",
+      "id": "31",
+      "uf": "SE"
+    },
+    {
+      "text": "São Paulo",
+      "id": "41",
+      "uf": "SP"
+    },
+    {
+      "text": "Tocantins",
+      "id": "17",
+      "uf": "TO"
+    },
+    {
+      "text": "Zona Não Declarada",
+      "id": "99",
+      "uf": "ZN"
+    }
+  ],
+  "success": true,
+  "message": null,
+  "processo_info": null,
+  "language": "pt"
+}

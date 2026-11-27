@@ -1,0 +1,1543 @@
+{
+  "data": {
+    "list": [
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "China",
+        "metricFOB": "8585933742",
+        "metricKG": "37035726577"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Estados Unidos",
+        "metricFOB": "4316036862",
+        "metricKG": "4537131399"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Países Baixos (Holanda)",
+        "metricFOB": "1811099349",
+        "metricKG": "3280551195"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Argentina",
+        "metricFOB": "1530195255",
+        "metricKG": "676526048"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Índia",
+        "metricFOB": "1500651809",
+        "metricKG": "2842647867"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Espanha",
+        "metricFOB": "1095074341",
+        "metricKG": "1982378008"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Chile",
+        "metricFOB": "827457063",
+        "metricKG": "644988598"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Singapura",
+        "metricFOB": "777231044",
+        "metricKG": "1114619074"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Indonésia",
+        "metricFOB": "758721363",
+        "metricKG": "1219788037"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Japão",
+        "metricFOB": "710083180",
+        "metricKG": "2440951473"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Canadá",
+        "metricFOB": "677861732",
+        "metricKG": "707890178"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "México",
+        "metricFOB": "670363806",
+        "metricKG": "680798653"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Itália",
+        "metricFOB": "613385835",
+        "metricKG": "668049036"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Tailândia",
+        "metricFOB": "589949036",
+        "metricKG": "1123919326"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "França",
+        "metricFOB": "551661592",
+        "metricKG": "881513967"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Turquia",
+        "metricFOB": "546630212",
+        "metricKG": "829298348"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Alemanha",
+        "metricFOB": "501389301",
+        "metricKG": "338616995"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Peru",
+        "metricFOB": "497017099",
+        "metricKG": "397501213"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Uruguai",
+        "metricFOB": "466143630",
+        "metricKG": "1272725816"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Emirados Árabes Unidos",
+        "metricFOB": "457349732",
+        "metricKG": "338244882"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bélgica",
+        "metricFOB": "442687260",
+        "metricKG": "412741716"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Reino Unido",
+        "metricFOB": "440523546",
+        "metricKG": "520256246"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Paraguai",
+        "metricFOB": "440107780",
+        "metricKG": "232708486"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Coreia do Sul",
+        "metricFOB": "428130883",
+        "metricKG": "1371072958"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Irã",
+        "metricFOB": "423655418",
+        "metricKG": "1411084073"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Arábia Saudita",
+        "metricFOB": "414499857",
+        "metricKG": "575602246"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Egito",
+        "metricFOB": "410618624",
+        "metricKG": "1347570253"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Vietnã",
+        "metricFOB": "406785936",
+        "metricKG": "717452474"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Malásia",
+        "metricFOB": "393096415",
+        "metricKG": "2526178112"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Colômbia",
+        "metricFOB": "381911477",
+        "metricKG": "174118297"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Portugal",
+        "metricFOB": "360105532",
+        "metricKG": "571328401"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Filipinas",
+        "metricFOB": "327416153",
+        "metricKG": "922442156"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Suíça",
+        "metricFOB": "310187373",
+        "metricKG": "74254348"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Polônia",
+        "metricFOB": "302645756",
+        "metricKG": "494734240"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bangladesh",
+        "metricFOB": "281145327",
+        "metricKG": "489400318"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Paquistão",
+        "metricFOB": "260411165",
+        "metricKG": "394663317"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Noruega",
+        "metricFOB": "249543717",
+        "metricKG": "466417632"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Argélia",
+        "metricFOB": "209595210",
+        "metricKG": "934579049"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Panamá",
+        "metricFOB": "200806428",
+        "metricKG": "239269227"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "África do Sul",
+        "metricFOB": "174585154",
+        "metricKG": "246290970"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Marrocos",
+        "metricFOB": "172398866",
+        "metricKG": "309427705"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bolívia",
+        "metricFOB": "163414103",
+        "metricKG": "85612044"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Taiwan (Formosa)",
+        "metricFOB": "145870513",
+        "metricKG": "364746963"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Nigéria",
+        "metricFOB": "145236174",
+        "metricKG": "371042700"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Omã",
+        "metricFOB": "143242355",
+        "metricKG": "1141992207"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Equador",
+        "metricFOB": "138318325",
+        "metricKG": "54945179"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Rússia",
+        "metricFOB": "129184617",
+        "metricKG": "35028662"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Hong Kong",
+        "metricFOB": "112422394",
+        "metricKG": "41465774"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Jordânia",
+        "metricFOB": "100947293",
+        "metricKG": "206786092"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Venezuela",
+        "metricFOB": "99816722",
+        "metricKG": "115279545"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Iraque",
+        "metricFOB": "93435159",
+        "metricKG": "84040890"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "República Dominicana",
+        "metricFOB": "84954067",
+        "metricKG": "152685320"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Brasil",
+        "metricFOB": "82113759",
+        "metricKG": "56594201"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Jamaica",
+        "metricFOB": "82016443",
+        "metricKG": "135805523"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Mianmar",
+        "metricFOB": "74484464",
+        "metricKG": "137540947"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Libéria",
+        "metricFOB": "66081425",
+        "metricKG": "71964433"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Israel",
+        "metricFOB": "64838316",
+        "metricKG": "170177052"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Austrália",
+        "metricFOB": "57422569",
+        "metricKG": "16884509"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Costa Rica",
+        "metricFOB": "56677669",
+        "metricKG": "109197364"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Eslovênia",
+        "metricFOB": "56393761",
+        "metricKG": "123342297"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Líbia",
+        "metricFOB": "53732084",
+        "metricKG": "162506202"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Grécia",
+        "metricFOB": "53039088",
+        "metricKG": "62657641"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Angola",
+        "metricFOB": "51076459",
+        "metricKG": "40281688"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Gana",
+        "metricFOB": "50929957",
+        "metricKG": "76225276"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guatemala",
+        "metricFOB": "46762754",
+        "metricKG": "50399646"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Marshall, Ilhas",
+        "metricFOB": "42420984",
+        "metricKG": "46117148"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Dinamarca",
+        "metricFOB": "40778208",
+        "metricKG": "52959714"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Líbano",
+        "metricFOB": "40684312",
+        "metricKG": "9000983"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Benin",
+        "metricFOB": "40203811",
+        "metricKG": "78820732"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Suécia",
+        "metricFOB": "39270733",
+        "metricKG": "9449058"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Catar",
+        "metricFOB": "38209224",
+        "metricKG": "18832363"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Iêmen",
+        "metricFOB": "37560936",
+        "metricKG": "80748838"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Irlanda",
+        "metricFOB": "37223169",
+        "metricKG": "284666744"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guiana",
+        "metricFOB": "35278983",
+        "metricKG": "8273569"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Tunísia",
+        "metricFOB": "29215333",
+        "metricKG": "62109260"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Somália",
+        "metricFOB": "26312803",
+        "metricKG": "69999060"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "El Salvador",
+        "metricFOB": "25983052",
+        "metricKG": "30579895"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Senegal",
+        "metricFOB": "25700134",
+        "metricKG": "42584450"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Trinidad e Tobago",
+        "metricFOB": "24975387",
+        "metricKG": "181886869"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Cuba",
+        "metricFOB": "23951672",
+        "metricKG": "26481896"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Burkina Faso",
+        "metricFOB": "23733158",
+        "metricKG": "431242"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Togo",
+        "metricFOB": "22315910",
+        "metricKG": "44597136"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Honduras",
+        "metricFOB": "21838754",
+        "metricKG": "9601470"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Finlândia",
+        "metricFOB": "21695819",
+        "metricKG": "5721830"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Costa do Marfim",
+        "metricFOB": "21266951",
+        "metricKG": "25776686"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Camarões",
+        "metricFOB": "20560212",
+        "metricKG": "42955362"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Malta",
+        "metricFOB": "20279309",
+        "metricKG": "21648774"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Coveite (Kuweit)",
+        "metricFOB": "19424563",
+        "metricKG": "7868669"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Croácia",
+        "metricFOB": "19083266",
+        "metricKG": "31190629"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Congo, República Democrática",
+        "metricFOB": "18756567",
+        "metricKG": "12080073"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Gâmbia",
+        "metricFOB": "17984312",
+        "metricKG": "40051301"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Islândia",
+        "metricFOB": "15580773",
+        "metricKG": "48000021"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Nicarágua",
+        "metricFOB": "15506342",
+        "metricKG": "37781303"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Romênia",
+        "metricFOB": "14314047",
+        "metricKG": "1796473"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bahamas",
+        "metricFOB": "13564854",
+        "metricKG": "12695837"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Porto Rico",
+        "metricFOB": "13297625",
+        "metricKG": "6704398"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Congo",
+        "metricFOB": "13078239",
+        "metricKG": "10359331"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Uzbequistão",
+        "metricFOB": "12094218",
+        "metricKG": "482520"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guiné",
+        "metricFOB": "11772754",
+        "metricKG": "12530263"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Áustria",
+        "metricFOB": "11047824",
+        "metricKG": "2338637"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Sri Lanka",
+        "metricFOB": "10265890",
+        "metricKG": "23223240"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Tanzânia",
+        "metricFOB": "10190505",
+        "metricKG": "18596962"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Albânia",
+        "metricFOB": "10109105",
+        "metricKG": "2772230"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Gabão",
+        "metricFOB": "9514064",
+        "metricKG": "5846343"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Nova Zelândia",
+        "metricFOB": "9212449",
+        "metricKG": "4863693"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Tcheca, República",
+        "metricFOB": "8899482",
+        "metricKG": "959406"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Geórgia",
+        "metricFOB": "8673953",
+        "metricKG": "4176445"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Moçambique",
+        "metricFOB": "8156037",
+        "metricKG": "7153866"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Serra Leoa",
+        "metricFOB": "8138723",
+        "metricKG": "12595465"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Haiti",
+        "metricFOB": "7462377",
+        "metricKG": "10168072"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Chipre",
+        "metricFOB": "7451591",
+        "metricKG": "7268693"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Estônia",
+        "metricFOB": "7311568",
+        "metricKG": "1051056"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Palestina",
+        "metricFOB": "7134355",
+        "metricKG": "1000448"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Síria",
+        "metricFOB": "7119646",
+        "metricKG": "2133873"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Barein",
+        "metricFOB": "7017771",
+        "metricKG": "2537565"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bulgária",
+        "metricFOB": "6744649",
+        "metricKG": "1384038"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Lituânia",
+        "metricFOB": "6581097",
+        "metricKG": "3013746"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Suriname",
+        "metricFOB": "6266063",
+        "metricKG": "3612442"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Aruba",
+        "metricFOB": "5634886",
+        "metricKG": "1324022"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Mauritânia",
+        "metricFOB": "5585989",
+        "metricKG": "9491649"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Cazaquistão",
+        "metricFOB": "5318789",
+        "metricKG": "984006"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Luxemburgo",
+        "metricFOB": "5160116",
+        "metricKG": "2260318"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Curaçao",
+        "metricFOB": "5106918",
+        "metricKG": "2234274"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Quênia",
+        "metricFOB": "4886870",
+        "metricKG": "2535309"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Antígua e Barbuda",
+        "metricFOB": "4435165",
+        "metricKG": "4327782"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Ucrânia",
+        "metricFOB": "4399689",
+        "metricKG": "1372197"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Letônia",
+        "metricFOB": "4204154",
+        "metricKG": "1142631"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Barbados",
+        "metricFOB": "4060117",
+        "metricKG": "2631963"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Maurício",
+        "metricFOB": "4022280",
+        "metricKG": "2125863"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Camboja",
+        "metricFOB": "3941641",
+        "metricKG": "10844353"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Cabo Verde",
+        "metricFOB": "3740333",
+        "metricKG": "3015414"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Timor Leste",
+        "metricFOB": "3487979",
+        "metricKG": "1944779"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Etiópia",
+        "metricFOB": "3428366",
+        "metricKG": "2153248"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Madagascar",
+        "metricFOB": "3272802",
+        "metricKG": "7384955"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Laos",
+        "metricFOB": "3237840",
+        "metricKG": "450518"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guiné Equatorial",
+        "metricFOB": "3171696",
+        "metricKG": "2194818"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Sérvia",
+        "metricFOB": "3060845",
+        "metricKG": "551369"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Eslováquia",
+        "metricFOB": "2895675",
+        "metricKG": "335731"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Azerbaijão",
+        "metricFOB": "2840716",
+        "metricKG": "776322"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Hungria",
+        "metricFOB": "2837045",
+        "metricKG": "275844"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Montenegro",
+        "metricFOB": "2642140",
+        "metricKG": "703538"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Chade",
+        "metricFOB": "2513339",
+        "metricKG": "1344648"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Cayman, Ilhas",
+        "metricFOB": "2470588",
+        "metricKG": "2333860"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Turcomenistão",
+        "metricFOB": "2371442",
+        "metricKG": "310334"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Maldivas",
+        "metricFOB": "2134377",
+        "metricKG": "928765"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Armênia",
+        "metricFOB": "1657589",
+        "metricKG": "1191530"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Ilha de Man",
+        "metricFOB": "1517212",
+        "metricKG": "1750924"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Granada",
+        "metricFOB": "1494664",
+        "metricKG": "991938"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Belarus",
+        "metricFOB": "1460581",
+        "metricKG": "768431"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Seicheles",
+        "metricFOB": "1442830",
+        "metricKG": "676985"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Namíbia",
+        "metricFOB": "1418859",
+        "metricKG": "1966543"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Uganda",
+        "metricFOB": "1388498",
+        "metricKG": "1193833"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Nova Caledônia",
+        "metricFOB": "1377503",
+        "metricKG": "692328"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Belize",
+        "metricFOB": "1340126",
+        "metricKG": "606153"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Djibuti",
+        "metricFOB": "1314281",
+        "metricKG": "1701638"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Sint Maarten",
+        "metricFOB": "1294774",
+        "metricKG": "606558"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bermudas",
+        "metricFOB": "1126628",
+        "metricKG": "935436"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guiana Francesa",
+        "metricFOB": "1083421",
+        "metricKG": "219630"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Zâmbia",
+        "metricFOB": "1069007",
+        "metricKG": "272946"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guadalupe",
+        "metricFOB": "1045614",
+        "metricKG": "221377"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Santa Lúcia",
+        "metricFOB": "886935",
+        "metricKG": "851692"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "República Centro-Africana",
+        "metricFOB": "886739",
+        "metricKG": "831124"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bonaire, Saint Eustatius e Saba",
+        "metricFOB": "857521",
+        "metricKG": "896859"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Macau",
+        "metricFOB": "826932",
+        "metricKG": "185979"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Macedônia",
+        "metricFOB": "824333",
+        "metricKG": "283244"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Burundi",
+        "metricFOB": "803197",
+        "metricKG": "21780"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Polinésia Francesa",
+        "metricFOB": "740154",
+        "metricKG": "209642"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "São Cristóvão e Névis",
+        "metricFOB": "631773",
+        "metricKG": "588201"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "São Martinho, Ilha de (parte francesa)",
+        "metricFOB": "585473",
+        "metricKG": "62362"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Samoa",
+        "metricFOB": "580264",
+        "metricKG": "427873"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Zimbábue",
+        "metricFOB": "572969",
+        "metricKG": "115351"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "São Vicente e Granadinas",
+        "metricFOB": "545377",
+        "metricKG": "694049"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Sudão do Sul",
+        "metricFOB": "517744",
+        "metricKG": "296703"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Liechtenstein",
+        "metricFOB": "509785",
+        "metricKG": "431312"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guiné-Bissau",
+        "metricFOB": "508054",
+        "metricKG": "335153"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Níger",
+        "metricFOB": "494330",
+        "metricKG": "243401"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Mali",
+        "metricFOB": "445429",
+        "metricKG": "283790"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Tonga",
+        "metricFOB": "445160",
+        "metricKG": "371507"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Dominica",
+        "metricFOB": "420624",
+        "metricKG": "264288"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Martinica",
+        "metricFOB": "414893",
+        "metricKG": "275728"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "São Bartolomeu",
+        "metricFOB": "372458",
+        "metricKG": "94387"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Papua Nova Guiné",
+        "metricFOB": "351038",
+        "metricKG": "84190"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Turcas e Caicos, Ilhas",
+        "metricFOB": "341736",
+        "metricKG": "539159"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Virgens, Ilhas (Britânicas)",
+        "metricFOB": "339828",
+        "metricKG": "102544"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Afeganistão",
+        "metricFOB": "311284",
+        "metricKG": "30715"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Reunião",
+        "metricFOB": "304653",
+        "metricKG": "144762"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Vanuatu",
+        "metricFOB": "299991",
+        "metricKG": "143152"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Sudão",
+        "metricFOB": "294158",
+        "metricKG": "38953"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "São Tomé e Príncipe",
+        "metricFOB": "293381",
+        "metricKG": "136441"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Nepal",
+        "metricFOB": "278606",
+        "metricKG": "397861"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Salomão, Ilhas",
+        "metricFOB": "249818",
+        "metricKG": "122550"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Mongólia",
+        "metricFOB": "204753",
+        "metricKG": "22842"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Bósnia-Herzegovina",
+        "metricFOB": "173587",
+        "metricKG": "7661"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Malavi",
+        "metricFOB": "169350",
+        "metricKG": "78505"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Comores",
+        "metricFOB": "140957",
+        "metricKG": "81575"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Gibraltar",
+        "metricFOB": "139652",
+        "metricKG": "88782"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Moldávia",
+        "metricFOB": "134067",
+        "metricKG": "2595"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Quirguistão",
+        "metricFOB": "72714",
+        "metricKG": "2919"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Mônaco",
+        "metricFOB": "71189",
+        "metricKG": "2"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Micronésia",
+        "metricFOB": "67516",
+        "metricKG": "255"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "San Marino",
+        "metricFOB": "67362",
+        "metricKG": "25573"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Guam",
+        "metricFOB": "59809",
+        "metricKG": "19595"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Butão",
+        "metricFOB": "49991",
+        "metricKG": "19824"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Virgens, Ilhas (Americanas)",
+        "metricFOB": "45139",
+        "metricKG": "10666"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Pacífico, Ilhas do (EUA)",
+        "metricFOB": "44981",
+        "metricKG": "2778"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Geórgia do Sul e Sandwich do Sul, Ilhas",
+        "metricFOB": "44441",
+        "metricKG": "10739"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Território Britânico do Oceano Índico",
+        "metricFOB": "41211",
+        "metricKG": "152364"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Lesoto",
+        "metricFOB": "35800",
+        "metricKG": "173"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Brunei",
+        "metricFOB": "25099",
+        "metricKG": "334"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Palau",
+        "metricFOB": "16520",
+        "metricKG": "3012"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Toquelau",
+        "metricFOB": "16187",
+        "metricKG": "80050"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Montserrat",
+        "metricFOB": "15881",
+        "metricKG": "11142"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Botsuana",
+        "metricFOB": "12206",
+        "metricKG": "27176"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Anguilla",
+        "metricFOB": "11167",
+        "metricKG": "103"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Pitcairn",
+        "metricFOB": "10650",
+        "metricKG": "3355"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Ruanda",
+        "metricFOB": "9392",
+        "metricKG": "89"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Terras Austrais Francesas",
+        "metricFOB": "8482",
+        "metricKG": "4860"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Cocos (Keeling), Ilhas",
+        "metricFOB": "5641",
+        "metricKG": "26339"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "country": "Tuvalu",
+        "metricFOB": "1603",
+        "metricKG": "42"
+      }
+    ]
+  },
+  "success": true,
+  "message": null,
+  "processo_info": null,
+  "language": "pt"
+}

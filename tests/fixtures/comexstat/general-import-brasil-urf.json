@@ -1,0 +1,642 @@
+{
+  "data": {
+    "list": [
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0817800 - PORTO DE SANTOS",
+        "metricFOB": "6151238979",
+        "metricFreight": "348894628",
+        "metricKG": "2726758177"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0917800 - PORTO DE PARANAGUA",
+        "metricFOB": "2344083248",
+        "metricFreight": "181441909",
+        "metricKG": "1540206179"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0927700 - PORTO DE SAO FRANCISCO DO SUL",
+        "metricFOB": "1752710204",
+        "metricFreight": "129091504",
+        "metricKG": "1000807191"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0927800 - ITAJAI",
+        "metricFOB": "1751959014",
+        "metricFreight": "198463541",
+        "metricKG": "615726433"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0817700 - AEROPORTO INTERNACIONAL DE VIRACOPOS",
+        "metricFOB": "1463745212",
+        "metricFreight": "65025764",
+        "metricKG": "13376524"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0727600 - PORTO DE VITORIA",
+        "metricFOB": "1318437529",
+        "metricFreight": "97134133",
+        "metricKG": "1410452451"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0517800 - ALF - SALVADOR",
+        "metricFOB": "1190213315",
+        "metricFreight": "83780178",
+        "metricKG": "1000870658"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0717600 - PORTO DO RIO DE JANEIRO",
+        "metricFOB": "1083189119",
+        "metricFreight": "61586726",
+        "metricKG": "269491917"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0817600 - AEROPORTO INTERNACIONAL DE SAO PAULO/GUARULHOS",
+        "metricFOB": "1077554792",
+        "metricFreight": "94046051",
+        "metricKG": "9787147"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0317903 - IRF SAO LUIS",
+        "metricFOB": "1035328037",
+        "metricFreight": "49509844",
+        "metricKG": "1184759224"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0817900 - SAO PAULO",
+        "metricFOB": "975697062",
+        "metricFreight": "37134563",
+        "metricKG": "37635281"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0417902 - IRF - PORTO DE SUAPE",
+        "metricFOB": "792255706",
+        "metricFreight": "48593104",
+        "metricKG": "580916508"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0812051 - SAO SEBASTIAO",
+        "metricFOB": "670883353",
+        "metricFreight": "34229245",
+        "metricKG": "562688167"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0227700 - AEROPORTO EDUARDO GOMES",
+        "metricFOB": "595226209",
+        "metricFreight": "23006757",
+        "metricKG": "1564865"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1017700 - PORTO DE RIO GRANDE",
+        "metricFOB": "526986775",
+        "metricFreight": "45788588",
+        "metricKG": "881513016"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0217800 - ALF - BELÉM",
+        "metricFOB": "524123612",
+        "metricFreight": "32266275",
+        "metricKG": "569105650"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0227600 - PORTO DE MANAUS",
+        "metricFOB": "504770753",
+        "metricFreight": "39630347",
+        "metricKG": "298926650"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0317900 - ALF - FORTALEZA",
+        "metricFOB": "426387502",
+        "metricFreight": "45472939",
+        "metricKG": "395305327"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1017800 - ALF - PORTO ALEGRE",
+        "metricFOB": "396085491",
+        "metricFreight": "20836567",
+        "metricKG": "399844314"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0120200 - ANAPOLIS",
+        "metricFOB": "353705158",
+        "metricFreight": "11381584",
+        "metricKG": "14403392"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0717700 - AEROPORTO INTERNACIONAL DO RIO DE JANEIRO",
+        "metricFOB": "349804114",
+        "metricFreight": "16310824",
+        "metricKG": "1615018"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1017500 - ALF - URUGUAIANA",
+        "metricFOB": "348084675",
+        "metricFreight": "8555649",
+        "metricKG": "97249821"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0617700 - ALF - BELO HORIZONTE",
+        "metricFOB": "340984444",
+        "metricFreight": "14347534",
+        "metricKG": "23619690"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0717800 - PORTO DE ITAGUAI",
+        "metricFOB": "339976549",
+        "metricFreight": "16385035",
+        "metricKG": "667928593"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0917500 - ALF - FOZ DO IGUAÇU",
+        "metricFOB": "333061336",
+        "metricFreight": "9732605",
+        "metricKG": "315981940"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0610600 - VARGINHA",
+        "metricFOB": "211124247",
+        "metricFreight": "14282031",
+        "metricKG": "16225695"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1017503 - IRF - SÃO BORJA",
+        "metricFOB": "198372046",
+        "metricFreight": "4607347",
+        "metricKG": "34724499"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0710251 - IRF CAMPOS DOS GOYTACAZES",
+        "metricFOB": "171917106",
+        "metricFreight": "9706281",
+        "metricKG": "218498593"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0917900 - ALF - CURITIBA",
+        "metricFOB": "128885840",
+        "metricFreight": "9004321",
+        "metricKG": "9742060"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0147600 - ALF - CORUMBÁ",
+        "metricFOB": "93583315",
+        "metricFreight": "5639417",
+        "metricKG": "236270045"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0927502 - IRF - IMBITUBA",
+        "metricFOB": "92790559",
+        "metricFreight": "15246871",
+        "metricKG": "209183181"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0417901 - IRF - AEROPORTO INTERNACIONAL DOS GUARARAPES",
+        "metricFOB": "85078606",
+        "metricFreight": "1308755",
+        "metricKG": "167195"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0210200 - SANTAREM",
+        "metricFOB": "79161756",
+        "metricFreight": "10154498",
+        "metricKG": "292277889"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0927501 - IRF - AEROPORTO INTERNACIONAL DE FLORIANÓPOLIS",
+        "metricFOB": "78985824",
+        "metricFreight": "5798898",
+        "metricKG": "556535"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0927900 - ALF - DIONÍSIO CERQUEIRA",
+        "metricFOB": "68995929",
+        "metricFreight": "3271085",
+        "metricKG": "32911881"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "9999999 - NAO INFORMADO",
+        "metricFOB": "67940579",
+        "metricFreight": "0",
+        "metricKG": "0"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1010252 - JAGUARAO",
+        "metricFOB": "63714417",
+        "metricFreight": "1028008",
+        "metricKG": "39842807"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1017801 - IRF - AEROPORTO INTERNACIONAL SALGADO FILHO",
+        "metricFOB": "58780076",
+        "metricFreight": "2854159",
+        "metricKG": "256379"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1017701 - IRF - CHUÍ",
+        "metricFOB": "48619175",
+        "metricFreight": "563693",
+        "metricKG": "11490291"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0920200 - JOINVILLE",
+        "metricFOB": "43301834",
+        "metricFreight": "2432847",
+        "metricKG": "1502063"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0917502 - IRF - SANTA HELENA",
+        "metricFOB": "32016342",
+        "metricFreight": "2080003",
+        "metricKG": "140462000"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0117600 - AEROPORTO INTERNACIONAL DE BRASILIA",
+        "metricFOB": "31899035",
+        "metricFreight": "856666",
+        "metricKG": "266049"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0317902 - IRF - PORTO DE PECÉM",
+        "metricFOB": "31748832",
+        "metricFreight": "4851607",
+        "metricKG": "7595363"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0430151 - CABEDELO",
+        "metricFOB": "23157833",
+        "metricFreight": "2347934",
+        "metricKG": "57139656"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0917501 - IRF - GUAÍRA",
+        "metricFOB": "21081779",
+        "metricFreight": "1169867",
+        "metricKG": "79073205"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1010351 - IRF SANTANA DO LIVRAMENTO",
+        "metricFOB": "20401435",
+        "metricFreight": "332634",
+        "metricKG": "8742499"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1010600 - CAXIAS DO SUL",
+        "metricFOB": "18655439",
+        "metricFreight": "1157799",
+        "metricKG": "2536085"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0120100 - GOIANIA",
+        "metricFOB": "16344534",
+        "metricFreight": "419560",
+        "metricKG": "19595"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0420154 - IRF NATAL",
+        "metricFOB": "15277192",
+        "metricFreight": "774198",
+        "metricKG": "22542201"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0130151 - CACERES",
+        "metricFOB": "14948173",
+        "metricFreight": "938802",
+        "metricKG": "17394328"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0517801 - IRF - AEROPORTO INTERNACIONAL DE SALVADOR",
+        "metricFOB": "14573773",
+        "metricFreight": "1033916",
+        "metricKG": "97544"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0417900 - ALF - RECIFE",
+        "metricFOB": "14483146",
+        "metricFreight": "1856323",
+        "metricKG": "41400435"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0147700 - ALF - MUNDO NOVO",
+        "metricFOB": "14250034",
+        "metricFreight": "647721",
+        "metricKG": "61548832"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0147800 - ALF - PONTA PORÃ",
+        "metricFOB": "12370116",
+        "metricFreight": "659953",
+        "metricKG": "21883258"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0710500 - VOLTA REDONDA",
+        "metricFOB": "10645601",
+        "metricFreight": "275784",
+        "metricKG": "1048232"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0260100 - BOA VISTA",
+        "metricFOB": "9321601",
+        "metricFreight": "53342",
+        "metricKG": "15528"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0520100 - ARACAJU",
+        "metricFOB": "8313469",
+        "metricFreight": "878922",
+        "metricKG": "32254000"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0317901 - IRF - AEROPORTO INTERNACIONAL PINTO MARTINS",
+        "metricFOB": "6603399",
+        "metricFreight": "650976",
+        "metricKG": "54883"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0440151 - MACEIO",
+        "metricFOB": "6304320",
+        "metricFreight": "2766977",
+        "metricKG": "39001113"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1017505 - IRF PORTO XAVIER",
+        "metricFOB": "6229370",
+        "metricFreight": "864814",
+        "metricKG": "26280097"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0610400 - JUIZ DE FORA",
+        "metricFOB": "6127329",
+        "metricFreight": "543995",
+        "metricKG": "1719513"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1010253 - BAGE",
+        "metricFOB": "3284680",
+        "metricFreight": "367923",
+        "metricKG": "15831650"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0710300 - NOVA IGUACU",
+        "metricFOB": "2471262",
+        "metricFreight": "344349",
+        "metricKG": "727455"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0710200 - NITEROI",
+        "metricFOB": "2405186",
+        "metricFreight": "563461",
+        "metricKG": "57218"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1017502 - IRF - QUARAÍ",
+        "metricFOB": "2290616",
+        "metricFreight": "57685",
+        "metricKG": "3957907"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0130100 - CUIABA",
+        "metricFOB": "1663582",
+        "metricFreight": "192606",
+        "metricKG": "505566"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0240100 - MACAPA",
+        "metricFOB": "1479733",
+        "metricFreight": "0",
+        "metricKG": "2175"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0230154 - Assis Brasil",
+        "metricFOB": "1256142",
+        "metricFreight": "95437",
+        "metricKG": "800171"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1017501 - IRF - ITAQUI",
+        "metricFOB": "818000",
+        "metricFreight": "133500",
+        "metricKG": "2500000"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0910300 - CASCAVEL",
+        "metricFOB": "730367",
+        "metricFreight": "38950",
+        "metricKG": "85043"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0910500 - MARINGA",
+        "metricFOB": "201385",
+        "metricFreight": "5509",
+        "metricKG": "314"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0250151 - GUAJARA-MIRIM",
+        "metricFOB": "182139",
+        "metricFreight": "7300",
+        "metricKG": "552841"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1010200 - PELOTAS",
+        "metricFOB": "150803",
+        "metricFreight": "22391",
+        "metricKG": "17260"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "1010700 - NOVO HAMBURGO",
+        "metricFOB": "130425",
+        "metricFreight": "5497",
+        "metricKG": "31777"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0330100 - TERESINA",
+        "metricFOB": "57540",
+        "metricFreight": "7260",
+        "metricKG": "16550"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0217802 - IRF - BARCARENA",
+        "metricFOB": "29736",
+        "metricFreight": "6550",
+        "metricKG": "7754"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0260151 - PACARAIMA",
+        "metricFOB": "27695",
+        "metricFreight": "1347",
+        "metricKG": "8387"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0510100 - SALVADOR",
+        "metricFOB": "6900",
+        "metricFreight": "842",
+        "metricKG": "40"
+      },
+      {
+        "year": "2026",
+        "monthNumber": "10",
+        "urf": "0927500 - ALF - FLORIANÓPOLIS",
+        "metricFOB": "2780",
+        "metricFreight": "810",
+        "metricKG": "29"
+      }
+    ]
+  },
+  "success": true,
+  "message": null,
+  "processo_info": null,
+  "language": "pt"
+}

@@ -133,7 +133,7 @@ export function declarationArb(): fc.Arbitrary<DeclarationRow> {
 
 export function comexArb(): fc.Arbitrary<ComexRow> {
   return fc.record({
-    year_month: fc
+    ym: fc
       .tuple(fc.integer({ min: 2024, max: 2026 }), fc.integer({ min: 1, max: 12 }))
       .map(([y, m]) => `${y}-${String(m).padStart(2, '0')}`),
     flow: fc.constantFrom('import', 'export') as fc.Arbitrary<ComexRow['flow']>,

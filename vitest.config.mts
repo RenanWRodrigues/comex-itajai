@@ -27,6 +27,8 @@ export default defineConfig({
         '**/*.test.{ts,tsx}',
         '**/*.d.ts',
         '**/testing/**',
+        // Fixture recording plans: run by hand against the real APIs (pnpm fixtures:record), never in tests.
+        'src/connectors/*/record.ts',
         // Route/page shells are exercised by Playwright, not by unit coverage.
         'src/app/**/{page,layout,loading,error,not-found,template}.tsx',
         // Dev-only catalogue, exercised by e2e (visual + a11y).
@@ -65,6 +67,9 @@ export default defineConfig({
           environment: 'node',
           include: ['src/db/**/*.test.ts', 'src/jobs/**/*.test.ts'],
           maxWorkers: 3,
+          // The first test of each worker also builds the migrated PGlite template; under load that alone can take
+          // >15 s.
+          testTimeout: 60_000,
           sequence: { groupOrder: 1 },
         },
       },

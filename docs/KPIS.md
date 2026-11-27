@@ -100,6 +100,9 @@ Demurrage e detention
 
 Comércio exterior
 - Um mês do Comex Stat entra no período quando o **dia 1** do mês está no período.
+- Cada KPI recebe linhas de **um** recorte (`scope`, docs/DATA_SOURCES.md §1), nunca de vários: FOB, variação, HHI,
+  preço/kg e frete do Brasil usam `br_country`; de SC, `sc_country`; de Itajaí, `urf_detail` (ou `city_detail` para
+  o município). `share_itajai` usa `br_urf` (soma de todas as URFs = Brasil) com `opts.urf` vindo de `ref_codes`.
 - Variação anual e decomposição comparam com o mesmo período deslocado um ano (29/02 → 28/02).
 - `share_itajai` exige o código da URF de Itajaí em `opts.urf`, lido de `/general/filters/urf` (sem ele → `null`).
 - `freight_share` só usa linhas de importação com frete informado. `hhi` ignora linhas sem país.

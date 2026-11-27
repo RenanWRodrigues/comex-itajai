@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–06 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
+> **Estado atual:** prompts 00–07 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
 > domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`, cliente HTTP + logger + fixtures
-> + executor de ingestão). Nenhuma fonte tem conector ainda: `pnpm ingest` e `pnpm fixtures:record` explicam em qual
-> prompt cada uma chega. Próximo: `prompts/07-conector-comexstat.md`.
+> + executor de ingestão, conector Comex Stat). `pnpm ingest --source=comexstat` funciona; as demais fontes explicam
+> em qual prompt chegam. Próximo: `prompts/08-conector-antaq.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,

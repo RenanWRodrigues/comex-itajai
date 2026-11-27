@@ -8,7 +8,7 @@ export const meta = {
   unit: 'ratio',
   better: 'lower',
   target: null,
-  refDate: 'year_month',
+  refDate: 'ym',
   input: 'comex',
 } as const satisfies KpiMeta;
 

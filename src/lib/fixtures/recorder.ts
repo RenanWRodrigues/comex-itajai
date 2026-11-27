@@ -20,7 +20,11 @@ export type RecordPlan = {
   /** The source returns the company's own data (Siscomex): recording needs explicit consent. */
   realData?: boolean;
   cases: FixtureCase[];
-  anonymize?: AnonymizeOpts;
+  /**
+   * Generic anonymisation options, or `false` for public statistics: their large figures (e.g. an 11-digit FOB)
+   * look like CPF/CNPJ and would be scrambled. The credential check still runs.
+   */
+  anonymize?: AnonymizeOpts | false;
   /** Extra source-specific anonymisation applied after the generic one. */
   postProcess?: (data: unknown, caseName: string) => unknown;
 };
@@ -51,7 +55,7 @@ export async function recordFixtures(plan: RecordPlan, opts: RecordOpts): Promis
   for (const c of cases) {
     if (!/^[a-z0-9][a-z0-9-]*$/.test(c.name)) throw new Error(`Nome de caso inválido: ${c.name}`);
     const raw = await c.fetch();
-    let data = anonymize(raw, plan.anonymize);
+    let data = plan.anonymize === false ? raw : anonymize(raw, plan.anonymize);
     if (plan.postProcess) data = plan.postProcess(data, c.name);
     const json = `${JSON.stringify(data, null, 2)}\n`;
     const leaks = leftoverSecrets(json);

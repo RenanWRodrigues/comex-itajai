@@ -16,44 +16,74 @@ beforeEach(async () => {
 afterEach(() => db.$client.close());
 
 describe('comexRepo', () => {
+  const S = 'urf_detail' as const;
   const rows = [
-    { year_month: '2026-10', flow: 'import' as const, country_iso3: 'CHN', sh4: '8517', uf: 'SC', urf: '0000001', via: '01', fob_usd: 500, kg: 100, freight_usd: 40 },
-    { year_month: '2026-10', flow: 'import' as const, country_iso3: 'USA', sh4: '8517', uf: 'SC', urf: '0000002', via: '01', fob_usd: 300, kg: 60, freight_usd: null },
-    { year_month: '2026-11', flow: 'import' as const, country_iso3: 'ARG', sh4: null, uf: null, urf: null, via: null, fob_usd: 200.5, kg: 50 },
-    { year_month: '2026-11', flow: 'export' as const, country_iso3: 'CHN', fob_usd: 999, kg: 1 },
+    { scope: S, ym: '2026-10', flow: 'import' as const, country_iso3: 'CHN', sh4: '8517', uf: 'SC', urf: '0000001', via: '01', fob_usd: 500, kg: 100, freight_usd: 40 },
+    { scope: S, ym: '2026-10', flow: 'import' as const, country_iso3: 'USA', sh4: '8517', uf: 'SC', urf: '0000002', via: '01', fob_usd: 300, kg: 60, freight_usd: null },
+    { scope: S, ym: '2026-11', flow: 'import' as const, country_iso3: 'ARG', sh4: null, uf: null, urf: null, via: null, fob_usd: 200.5, kg: 50 },
+    { scope: S, ym: '2026-11', flow: 'export' as const, country_iso3: 'CHN', fob_usd: 999, kg: 1 },
   ];
 
   it('grava em centavos e devolve em US$ com o filtro de período pelo dia 1 do mês', async () => {
     await comexRepo(db).upsert(rows);
-    const imp = await comexRepo(db).rows({ flow: 'import', from: '2026-10-01', to: '2026-11-30' });
+    const imp = await comexRepo(db).rows({ scope: S, flow: 'import', from: '2026-10-01', to: '2026-11-30' });
     expect(imp).toHaveLength(3);
-    expect(imp.find((r) => r.country_iso3 === 'ARG')).toMatchObject({ fob_usd: 200.5, sh4: null, freight_usd: null });
-    expect(await comexRepo(db).rows({ from: '2026-10-15', to: '2026-11-30' })).toHaveLength(2); // October starts before
+    expect(imp.find((r) => r.country_iso3 === 'ARG')).toMatchObject({ scope: S, fob_usd: 200.5, sh4: null, freight_usd: null });
+    expect(await comexRepo(db).rows({ scope: S, from: '2026-10-15', to: '2026-11-30' })).toHaveLength(2); // October starts before
     expect(computeKpi('hhi', { comex: imp }, { from: '2026-10-01', to: '2026-11-30' }).value).toBeCloseTo(
       ((500 / 1000.5) * 100) ** 2 + ((300 / 1000.5) * 100) ** 2 + ((200.5 / 1000.5) * 100) ** 2,
       6,
     );
   });
 
+  it('recortes não se misturam: a mesma linha em outro scope é outra linha', async () => {
+    await comexRepo(db).upsert(rows);
+    await comexRepo(db).upsert([{ ...rows[0]!, scope: 'br_country' }]);
+    expect(await comexRepo(db).rows({ scope: S })).toHaveLength(4);
+    expect(await comexRepo(db).rows({ scope: 'br_country' })).toHaveLength(1);
+    expect(await comexRepo(db).rows({ scope: 'city_detail' })).toEqual([]);
+  });
+
   it('upsert é idempotente mesmo com colunas vazias e atualiza os valores', async () => {
     await comexRepo(db).upsert(rows);
     await comexRepo(db).upsert([{ ...rows[2]!, fob_usd: 210 }]);
-    const all = await comexRepo(db).rows();
+    const all = await comexRepo(db).rows({ scope: S });
     expect(all).toHaveLength(4);
     expect(all.find((r) => r.country_iso3 === 'ARG')!.fob_usd).toBe(210);
   });
 
   it('agrega somas por coluna, maior FOB primeiro', async () => {
-    await comexRepo(db).upsert(rows);
-    const byCountry = await comexRepo(db).aggregate({ by: 'country_iso3', flow: 'import' });
+    await comexRepo(db).upsert([...rows, { scope: 'city_detail', ym: '2026-10', flow: 'import', municipality: '4208203', fob_usd: 7, kg: 1 }]);
+    const byCountry = await comexRepo(db).aggregate({ scope: S, by: 'country_iso3', flow: 'import' });
     expect(byCountry.map((r) => [r.key, r.fob_usd, r.kg, r.rows])).toEqual([
       ['CHN', 500, 100, 1],
       ['USA', 300, 60, 1],
       ['ARG', 200.5, 50, 1],
     ]);
-    const byMonth = await comexRepo(db).aggregate({ by: 'ym', uf: 'SC', urf: '0000001', country: 'CHN', sh4: '8517' });
+    const byMonth = await comexRepo(db).aggregate({ scope: S, by: 'ym', uf: 'SC', urf: '0000001', country: 'CHN', sh4: '8517' });
     expect(byMonth).toEqual([{ key: '2026-10', fob_usd: 500, kg: 100, freight_usd: 40, rows: 1 }]);
-    expect((await comexRepo(db).aggregate({ by: 'via', flow: 'export' }))[0]!.freight_usd).toBeNull();
+    expect((await comexRepo(db).aggregate({ scope: S, by: 'via', flow: 'export' }))[0]!.freight_usd).toBeNull();
+    expect(await comexRepo(db).aggregate({ scope: 'city_detail', by: 'municipality', municipality: '4208203' })).toEqual([
+      { key: '4208203', fob_usd: 7, kg: 1, freight_usd: null, rows: 1 },
+    ]);
+  });
+
+  it('lastYm e replaceMonths: troca meses inteiros, removendo o que a fonte apagou', async () => {
+    const repo = comexRepo(db);
+    expect(await repo.lastYm(S, 'import')).toBeNull();
+    await repo.upsert(rows);
+    expect(await repo.lastYm(S, 'import')).toBe('2026-11');
+    expect(await repo.lastYm(S, 'export')).toBe('2026-11');
+    // Revision of October: only CHN remains, with a new value; November untouched.
+    const n = await repo.replaceMonths(S, 'import', ['2026-10'], [{ ...rows[0]!, fob_usd: 550 }]);
+    expect(n).toBe(1);
+    const imp = await repo.rows({ scope: S, flow: 'import' });
+    expect(imp.map((r) => [r.ym, r.country_iso3, r.fob_usd])).toEqual([
+      ['2026-10', 'CHN', 550],
+      ['2026-11', 'ARG', 200.5],
+    ]);
+    await expect(repo.replaceMonths(S, 'import', ['2026-10'], [rows[2]!])).rejects.toThrow(/fora do escopo/);
+    expect(await repo.replaceMonths(S, 'export', [], [])).toBe(0);
   });
 });
 

@@ -70,7 +70,7 @@ export function monthInPeriod(ym: string, from: LocalDate, to: LocalDate): boole
 }
 
 export function comexInPeriod(rows: readonly ComexRow[], from: LocalDate, to: LocalDate): ComexRow[] {
-  return rows.filter((r) => monthInPeriod(r.year_month, from, to));
+  return rows.filter((r) => monthInPeriod(r.ym, from, to));
 }
 
 export function sum<R>(rows: readonly R[], f: (r: R) => number): number {

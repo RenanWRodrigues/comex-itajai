@@ -45,7 +45,7 @@ export function decl(o: Partial<DeclarationRow> = {}): DeclarationRow {
 }
 
 export function comex(o: Partial<ComexRow> = {}): ComexRow {
-  return { year_month: '2026-11', flow: 'import', fob_usd: 0, kg: 0, ...o };
+  return { ym: '2026-11', flow: 'import', fob_usd: 0, kg: 0, ...o };
 }
 
 export function call(o: Partial<PortCallRow> = {}): PortCallRow {

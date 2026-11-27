@@ -4,7 +4,10 @@ import { createTestDb, type TestDb } from '@/db/testing';
 import { data_quality_issues, ingestion_runs } from '@/db/schema';
 import { createLogger } from '@/lib/log';
 import { registry, type Registry, type SourceJob } from './registry';
+
 import { runAll, runIngest, STALE_AFTER_MS } from './runner';
+
+it('o registro real já tem o Comex Stat disponível', () => expect(registry.comexstat.available).toBe(true));
 
 const NOW = new Date('2026-11-24T15:00:00Z');
 let db: TestDb;
@@ -13,8 +16,15 @@ beforeEach(async () => {
 });
 afterEach(() => db.$client.close());
 
+/** Test registry: never the real one (it would call real APIs). Only bcb runs, with the given job. */
+const pending: Registry = {
+  comexstat: { id: 'comexstat', name: 'Comex Stat (MDIC)', available: false, prompt: '07' },
+  antaq: { id: 'antaq', name: 'ANTAQ — Estatístico Aquaviário', available: false, prompt: '08' },
+  bcb: { id: 'bcb', name: 'Banco Central', available: false, prompt: '09' },
+  siscomex: { id: 'siscomex', name: 'Portal Único Siscomex', available: false, prompt: '10' },
+};
 const withJob = (job: Omit<Extract<SourceJob, { available: true }>, 'id' | 'name' | 'available'>): Registry => ({
-  ...registry,
+  ...pending,
   bcb: { id: 'bcb', name: 'Banco Central', available: true, ...job },
 });
 const lastRun = async () => (await db.select().from(ingestion_runs).orderBy(desc(ingestion_runs.started_at)))[0]!;
@@ -55,8 +65,8 @@ describe('runIngest', () => {
   });
 
   it('fonte sem conector é pulada com explicação e não grava execução', async () => {
-    const r = await runIngest(db, 'comexstat', { now: () => NOW });
-    expect(r).toEqual({ source: 'comexstat', status: 'skipped', rows: 0, issues: 0, message: 'A fonte Comex Stat (MDIC) ainda não tem conector (chega no prompt 07).' });
+    const r = await runIngest(db, 'antaq', { registry: pending, now: () => NOW });
+    expect(r).toEqual({ source: 'antaq', status: 'skipped', rows: 0, issues: 0, message: 'A fonte ANTAQ — Estatístico Aquaviário ainda não tem conector (chega no prompt 08).' });
     expect(await db.select().from(ingestion_runs)).toEqual([]);
   });
 
