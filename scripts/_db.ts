@@ -1,6 +1,5 @@
 // Shared helpers for the database scripts. They do NOT load .env files: set DATABASE_URL in the environment,
 // or the local PGlite folder (.data/dev) is used. The URL is never printed (it may contain a password).
-import { mkdirSync } from 'node:fs';
 import { createDb, isPglite, pgliteDataDir, resolveDatabaseUrl, type DbHandle } from '../src/db/client';
 
 export function arg(name: string): string | undefined {
@@ -12,7 +11,6 @@ export function arg(name: string): string | undefined {
 export function openDb(): { handle: DbHandle; target: string } {
   const url = resolveDatabaseUrl();
   const dir = isPglite(url) ? pgliteDataDir(url) : undefined;
-  if (dir) mkdirSync(dir, { recursive: true });
   const target = isPglite(url) ? `PGlite (${dir ?? 'memória'})` : 'Postgres (DATABASE_URL)';
   return { handle: createDb(url), target };
 }

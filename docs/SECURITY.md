@@ -31,5 +31,11 @@
 - **Acesso ao app**: Auth.js com login por e-mail (link mágico) + lista de domínios permitidos (`ALLOWED_EMAIL_DOMAINS`);
   rotas `/admin/*` exigem papel `admin`.
 - **Cabeçalhos**: CSP restritiva (sem `unsafe-eval`), `frame-ancestors 'none'`, HSTS.
-- **Uploads CSV**: limite 10 MB, validação Zod linha a linha, sem execução de fórmulas (prefixo `=,+,-,@` vira texto).
+- **Uploads CSV** (`/admin/importar`, prompt 11): limite 10 MB (conferido no navegador e no servidor), validação Zod
+  linha a linha **refeita no servidor** antes de gravar, gravação em transação (tudo ou nada), registro em
+  `ingestion_runs` (`source='csv'`, usuário). Células de texto que começam com `=`, `+`, `-`, `@`, tab ou CR ganham um
+  apóstrofo na frente (nunca viram fórmula ao reabrir em planilha). Erros gravados passam pelo mascaramento.
+- **Login provisório** (até o prompt 19): `/api/dev/login?role=admin|viewer` grava um cookie de sessão de
+  desenvolvimento; **não existe em produção** (404) e pode ser desligado com `DEV_LOGIN=off`. Em produção, até o
+  Auth.js, ninguém entra em `/admin/*`. O parâmetro `next` só aceita caminhos do próprio app (sem redirecionamento aberto).
 - **Dependências**: `pnpm audit` no CI; Renovate semanal.

@@ -5,14 +5,17 @@
  * Retries until the server answers, so it works whichever starts first (web server or global setup).
  */
 import type { FullConfig } from '@playwright/test';
-import { ROUTES } from './routes';
+import { ADMIN_ROUTES, ROUTES } from './routes';
 
 const DEADLINE_MS = 180_000;
 
-async function warm(url: URL, deadline: number): Promise<void> {
+async function warm(url: URL, deadline: number, cookie?: string): Promise<void> {
   for (;;) {
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(Math.max(1, deadline - Date.now())) });
+      const res = await fetch(url, {
+        signal: AbortSignal.timeout(Math.max(1, deadline - Date.now())),
+        ...(cookie ? { headers: { cookie } } : {}),
+      });
       await res.arrayBuffer();
       if (res.ok) return;
       throw new Error(`HTTP ${res.status}`);
@@ -27,4 +30,9 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   const base = config.projects[0]?.use.baseURL ?? 'http://localhost:3000';
   const deadline = Date.now() + DEADLINE_MS;
   for (const route of ROUTES) await warm(new URL(route, base), deadline);
+  // Admin pages: log in with the dev login (no redirect following, to keep the cookie) and open them, which also
+  // prepares the database (migrations + simulated data) before the first test needs it.
+  const login = await fetch(new URL('/api/dev/login?role=admin', base), { redirect: 'manual' });
+  const cookie = login.headers.get('set-cookie')?.split(';')[0];
+  if (cookie) for (const route of ADMIN_ROUTES) await warm(new URL(route, base), deadline, cookie);
 }

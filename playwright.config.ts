@@ -37,6 +37,8 @@ export default defineConfig({
         webServer: {
           command: 'pnpm dev',
           url: baseURL,
+          // Fresh in-memory database per run: migrated and seeded by src/db/app.ts on first use.
+          env: { DATABASE_URL: 'pglite://memory' },
           reuseExistingServer: !process.env.CI,
           timeout: 120_000,
         },

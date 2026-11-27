@@ -7,6 +7,7 @@
  * Without DATABASE_URL, development falls back to `pglite://./.data/dev`; production refuses to start.
  * Never log the URL: it may carry the password (docs/SECURITY.md).
  */
+import { mkdirSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
 import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
 import { drizzle as drizzlePostgres } from 'drizzle-orm/postgres-js';
@@ -42,6 +43,7 @@ export function pgliteDataDir(url: string): string | undefined {
 export function createDb(url: string = resolveDatabaseUrl()): DbHandle {
   if (isPglite(url)) {
     const dir = pgliteDataDir(url);
+    if (dir) mkdirSync(dir, { recursive: true }); // PGlite does not create the parent folders
     const client = dir ? new PGlite(dir) : new PGlite();
     return { db: drizzlePglite(client, { schema }) as unknown as Db, kind: 'pglite', close: () => client.close() };
   }

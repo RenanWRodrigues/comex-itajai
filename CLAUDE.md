@@ -4,12 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–07, 09 e 10 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
+> **Estado atual:** prompts 00–07 e 09–11 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
 > domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`, cliente HTTP + logger + fixtures
 > + executor de ingestão, conectores Comex Stat, Banco Central e Siscomex). `pnpm ingest --source=comexstat|bcb`
-> funciona; Siscomex roda simulado por padrão (real só pelo usuário, com certificado, na validação).
+> funciona; Siscomex roda simulado por padrão (real só pelo usuário, com certificado, na validação). Importação de
+> CSV em `/admin/importar` (login provisório de desenvolvimento até o prompt 19).
 > **Prompt 08 (ANTAQ) adiado**: o download da ANTAQ está fora do ar desde 23/06/2026 (docs/DATA_SOURCES.md §2).
-> Próximo: `prompts/11-importacao-csv.md`.
+> Próximo: `prompts/12-ingestao-e-qualidade.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,
@@ -43,6 +44,7 @@ pnpm test:live           # contratos contra as APIs reais (só manual ou nightly
 pnpm db:generate && pnpm db:migrate   # migrações em drizzle/; sem DATABASE_URL usa PGlite em .data/dev
 pnpm seed:sim            # dados simulados determinísticos (semente 20261124); Postgres remoto só com --allow-remote
 pnpm db:prune --dry-run  # retenção LGPD (DATA_RETENTION_MONTHS, padrão 60); sem --dry-run apaga
+# login de desenvolvimento (até o prompt 19): http://localhost:3000/api/dev/login?role=admin&next=/admin/importar
 pnpm ingest --source=comexstat|antaq|bcb|siscomex|all
 pnpm fixtures:record --source=<fonte>   # grava respostas reais em tests/fixtures (revise antes de commitar)
 ```
