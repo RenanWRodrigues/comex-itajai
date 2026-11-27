@@ -76,6 +76,19 @@
 - SGS: `https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados?formato=json&dataInicial=dd/MM/aaaa&dataFinal=dd/MM/aaaa`
   - Consultas por período limitadas a **10 anos**; o atalho `/ultimos/N` devolve **no máximo 20** valores.
   - Série 1 = dólar comercial venda (diário).
+- **Verificado na API real (27/11/2026, fixtures em `tests/fixtures/bcb/`):**
+  - `CotacaoDolarPeriodo` traz **só o fechamento** (uma cotação por dia útil, ~13h). Para outras moedas,
+    `CotacaoMoedaPeriodo(moeda=@moeda,…)` traz **todos os boletins** (`tipoBoletim`: Abertura, Intermediário…,
+    Fechamento) — e o último Intermediário sai no mesmo segundo do Fechamento com outro valor: escolhe-se pelo
+    `tipoBoletim = Fechamento`, o horário só desempata.
+  - `dataHoraCotacao` "AAAA-MM-DD HH:MM:SS.ffffff" com fração de 0 a 6 dígitos (compare pelo valor, não pelo texto).
+  - Parâmetros podem ir codificados (`%40dataInicial=%2711-19-2026%27`); ~2 anos vêm numa chamada (478 linhas).
+  - Feriados não aparecem (ex.: 20/11, Consciência Negra). A PTAX do dia só existe após ~13h.
+  - SGS: `[{ data: "dd/MM/aaaa", valor: "5.8889" }]`; a série 1 é igual à PTAX de venda. Responde 502 de vez em quando
+    (o cliente repete).
+- **No projeto:** `pnpm ingest --source=bcb` grava a PTAX de **USD e EUR** em `fx_rates` (da última data − 5 dias,
+  ou de janeiro do ano anterior, até hoje). `src/domain/fx.ts` (`toBrl`) usa a venda do dia ou do último dia útil
+  anterior; sem cotação nos 7 dias anteriores → `null` (e a ingestão avisa `ptax_desatualizada`).
 
 ## 4. Portal Único Siscomex — dados da própria empresa (autenticado)
 - Documentação: `https://docs.portalunico.siscomex.gov.br` (introdução à API pública e Swagger por módulo: DUIMP, DU-E, CCT).

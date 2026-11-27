@@ -1,0 +1,85 @@
+{
+  "@odata.context": "https://was-p.bcnet.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata$metadata#_CotacaoMoedaPeriodo",
+  "value": [
+    {
+      "paridadeCompra": 1.0945,
+      "paridadeVenda": 1.0946,
+      "cotacaoCompra": 6.5588,
+      "cotacaoVenda": 6.56,
+      "dataHoraCotacao": "2026-11-23 10:06:11.411327",
+      "tipoBoletim": "Abertura"
+    },
+    {
+      "paridadeCompra": 1.0932,
+      "paridadeVenda": 1.0934,
+      "cotacaoCompra": 6.5158,
+      "cotacaoVenda": 6.5176,
+      "dataHoraCotacao": "2026-11-23 11:05:13.205265",
+      "tipoBoletim": "Intermediário"
+    },
+    {
+      "paridadeCompra": 1.0927,
+      "paridadeVenda": 1.0929,
+      "cotacaoCompra": 6.4995,
+      "cotacaoVenda": 6.5013,
+      "dataHoraCotacao": "2026-11-23 12:07:12.300094",
+      "tipoBoletim": "Intermediário"
+    },
+    {
+      "paridadeCompra": 1.0897,
+      "paridadeVenda": 1.0899,
+      "cotacaoCompra": 6.5164,
+      "cotacaoVenda": 6.5183,
+      "dataHoraCotacao": "2026-11-23 13:06:23.597046",
+      "tipoBoletim": "Intermediário"
+    },
+    {
+      "paridadeCompra": 1.0897,
+      "paridadeVenda": 1.0899,
+      "cotacaoCompra": 6.5057,
+      "cotacaoVenda": 6.5076,
+      "dataHoraCotacao": "2026-11-23 13:06:23.798289",
+      "tipoBoletim": "Fechamento"
+    },
+    {
+      "paridadeCompra": 1.096,
+      "paridadeVenda": 1.0962,
+      "cotacaoCompra": 6.4291,
+      "cotacaoVenda": 6.431,
+      "dataHoraCotacao": "2026-11-24 10:11:11.218756",
+      "tipoBoletim": "Abertura"
+    },
+    {
+      "paridadeCompra": 1.0964,
+      "paridadeVenda": 1.0966,
+      "cotacaoCompra": 6.3988,
+      "cotacaoVenda": 6.4006,
+      "dataHoraCotacao": "2026-11-24 11:09:11.801036",
+      "tipoBoletim": "Intermediário"
+    },
+    {
+      "paridadeCompra": 1.0972,
+      "paridadeVenda": 1.0974,
+      "cotacaoCompra": 6.4158,
+      "cotacaoVenda": 6.4176,
+      "dataHoraCotacao": "2026-11-24 12:10:12.15116",
+      "tipoBoletim": "Intermediário"
+    },
+    {
+      "paridadeCompra": 1.097,
+      "paridadeVenda": 1.0971,
+      "cotacaoCompra": 6.4471,
+      "cotacaoVenda": 6.4483,
+      "dataHoraCotacao": "2026-11-24 13:07:40.464355",
+      "tipoBoletim": "Intermediário"
+    },
+    {
+      "paridadeCompra": 1.097,
+      "paridadeVenda": 1.0971,
+      "cotacaoCompra": 6.4248,
+      "cotacaoVenda": 6.426,
+      "dataHoraCotacao": "2026-11-24 13:07:40.485706",
+      "tipoBoletim": "Fechamento"
+    }
+  ]
+}

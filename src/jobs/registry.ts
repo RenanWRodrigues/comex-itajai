@@ -3,6 +3,7 @@
  * Each connector registers its job here when it is built; until then the source is listed as pending
  * with the prompt that delivers it, so `pnpm ingest` explains instead of failing silently.
  */
+import { ingestBcb } from './bcb';
 import { ingestComexStat } from './comexstat';
 import { SOURCE_IDS, type JobContext, type JobResult, type SourceId } from './types';
 
@@ -29,7 +30,7 @@ export const registry: Registry = {
     prompt: '08',
     blocked: 'o download da base da ANTAQ está fora do ar desde 23/06/2026 (docs/DATA_SOURCES.md §2)',
   },
-  bcb: { id: 'bcb', name: 'Banco Central (PTAX e SGS)', available: false, prompt: '09' },
+  bcb: { id: 'bcb', name: 'Banco Central (PTAX e SGS)', available: true, run: (ctx) => ingestBcb(ctx.db, { log: ctx.log }) },
   siscomex: { id: 'siscomex', name: 'Portal Único Siscomex', available: false, prompt: '10' },
 };
 
