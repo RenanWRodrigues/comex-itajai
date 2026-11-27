@@ -22,7 +22,7 @@ export type ClientOpts = {
   timeoutMs: number;
   /** `max` = how many times to try again after the first attempt. */
   retry?: RetryOpts;
-  rateLimit?: { requestsPerMinute: number };
+  rateLimit?: { requestsPerMinute: number; burst?: number };
   /** undici Dispatcher passed to fetch (mTLS, proxy). */
   agent?: object;
   headers?: Record<string, string>;
@@ -80,7 +80,9 @@ export function createClient(opts: ClientOpts) {
   const now = opts.now ?? Date.now;
   const log = (opts.log ?? createLogger()).child({ component: 'http' });
   const retry: RetryOpts = opts.retry ?? { max: 0, minDelayMs: 0, on: [] };
-  const bucket: Bucket | null = opts.rateLimit ? createBucket({ perMinute: opts.rateLimit.requestsPerMinute, now }) : null;
+  const bucket: Bucket | null = opts.rateLimit
+    ? createBucket({ perMinute: opts.rateLimit.requestsPerMinute, now, ...(opts.rateLimit.burst ? { burst: opts.rateLimit.burst } : {}) })
+    : null;
 
   async function send(method: string, path: string, o: PostOpts<unknown> = {}): Promise<{ res: Response; url: string }> {
     const url = buildUrl(opts.baseUrl, path, o.query);

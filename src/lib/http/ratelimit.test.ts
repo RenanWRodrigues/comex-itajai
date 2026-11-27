@@ -62,5 +62,16 @@ describe('token bucket', () => {
 
   it('recusa limite inválido', () => {
     expect(() => createBucket({ perMinute: 0 })).toThrow(/maior que zero/);
+    expect(() => createBucket({ perMinute: 4, burst: 0 })).toThrow(/pelo menos 1/);
+  });
+
+  it('burst 1 espaça todas as requisições igualmente', () => {
+    let now = 0;
+    const b = createBucket({ perMinute: 4, burst: 1, now: () => now });
+    expect(b.tryTake()).toBe(true);
+    expect(b.tryTake()).toBe(false);
+    expect(b.waitMs()).toBe(15_000);
+    now += 15_000;
+    expect(b.tryTake()).toBe(true);
   });
 });

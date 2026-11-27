@@ -1,0 +1,24 @@
+{
+  "_fixture": "Sintética, montada a partir do Swagger 'Declaração Única de Importação - API do importador' v77.1.0 (DuimpConsultaCoverApiImportador). Número simulado, NI zerado. Substituir por gravação anonimizada quando houver acesso à validação.",
+  "identificacao": {
+    "numero": "26BR90000000013",
+    "versao": "2",
+    "importador": { "tipoImportador": "PESSOA_JURIDICA", "ni": "00000000000000" },
+    "dataRegistro": "2026-11-10T09:30:00-0300",
+    "informacaoComplementar": "Exemplo"
+  },
+  "situacao": {
+    "situacaoDuimp": "DESEMBARACADA_AGUARDANDO_ENTREGA_CARGA",
+    "situacaoAnaliseRetificacao": "NA",
+    "situacaoLicenciamento": "DISPENSADO",
+    "controleCarga": "ATRACADA",
+    "situacaoConferenciaAduaneira": [{ "siglaOrgao": "RFB", "situacao": "CONCLUIDA_AUTOMATICAMENTE", "indicadorAutorizacaoEntrega": "SIM", "indicadorDesembaracoDecisaoJudicial": "NAO" }]
+  },
+  "resultadoAnaliseRisco": {
+    "canalConsolidado": "VERDE",
+    "resultadoRFB": [{ "orgao": "RFB", "resultado": "DESEMBARACO_AUTORIZADO" }],
+    "resultadoAnuente": []
+  },
+  "carga": { "tipoIdentificacaoCarga": "CE", "identificacao": "000000000000000" },
+  "quantidadeItens": 3
+}

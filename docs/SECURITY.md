@@ -9,6 +9,14 @@
   viram `[redacted]` e qualquer texto tem CNPJ, CPF, DUIMP/DI/DU-E, `Bearer`, JWT e senha em URL mascarados. O cliente
   HTTP registra método, URL sem query, status, duração e tentativa — nunca headers nem corpo. Erros gravados em
   `ingestion_runs` e `data_quality_issues` também passam pelo mascaramento.
+- **Portal Único** (`src/connectors/siscomex`): variáveis só do servidor, lidas só no job — `SISCOMEX_ENABLED`
+  (padrão desligado), `SISCOMEX_BASE_URL` (padrão validação; **produção exige** `SISCOMEX_ALLOW_PRODUCTION=true`),
+  `SISCOMEX_ROLE_TYPE` (padrão `IMPEXP`), `SISCOMEX_MAX_RPM`, `SISCOMEX_PFX_BASE64` + `SISCOMEX_PFX_PASSWORD`. O
+  certificado vira um `undici.Agent` (mTLS) em memória; nada é gravado em disco. Tokens (`Set-Token`, `X-CSRF-Token`)
+  ficam só na memória do `AuthGate` (até 55 min; nunca duas autenticações em menos de 60 s; autenticação nunca é
+  repetida automaticamente). Erros e logs não carregam token, certificado nem número de DUIMP (mascarado, inclusive
+  em URL). `security.test.ts` falha se uma fixture tiver certificado, token ou CNPJ, ou se o código embutir certificado.
+  O Claude Code não pode rodar `pnpm ingest --source=siscomex` (`.claude/settings.json`): quem executa é o usuário.
 - **Fixtures**: `pnpm fixtures:record` anonimiza (documentos com o mesmo formato e outros dígitos, e-mails e nomes
   trocados, credenciais removidas) e se recusa a gravar arquivo em que sobrou credencial. Siscomex exige
   `--i-understand-real-data`. Revise sempre antes de commitar.

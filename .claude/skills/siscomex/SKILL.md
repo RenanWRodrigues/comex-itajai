@@ -18,6 +18,11 @@ Regras (também em `docs/DATA_SOURCES.md` §4 e `docs/SECURITY.md`):
 7. Ambiente: `SISCOMEX_BASE_URL` (`https://val.portalunico.siscomex.gov.br` em homologação).
 8. Endpoints e campos exatos: Swagger em `https://docs.portalunico.siscomex.gov.br`. Grave fixtures anonimizadas.
 
+Implementação (prompt 10): `config.ts` (variáveis), `auth.ts` (AuthGate), `mtls.ts` (undici Agent + fetch),
+`client.ts` (fila serial, 401/403 → reautentica uma vez), `endpoints.ts` (`DuimpPortal`: versão vigente e dados gerais),
+`map.ts` (datas de canal/desembaraço = primeira observação), `fake.ts` (mesma interface, modo padrão),
+`src/jobs/siscomex.ts` (cada modo só toca suas próprias declarações). Detalhes em `docs/DATA_SOURCES.md` §4.
+
 Testes mínimos (`src/connectors/siscomex/*.test.ts`): reutiliza token dentro de 55 min; não autentica antes de 60 s
 mesmo com chamadas concorrentes; reautentica após 401; mascara dados no log; fake gera canais coerentes com
 `docs/KPIS.md` (verde ~85%).

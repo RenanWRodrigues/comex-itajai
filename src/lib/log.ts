@@ -42,7 +42,7 @@ const PATTERNS: [RegExp, string][] = [
   [/\beyJ[\w-]+\.[\w-]+\.[\w-]+/g, '[jwt]'],
   [/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/g, '[cnpj]'],
   [/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, '[cpf]'],
-  [/\b\d{2}BR\d{9,12}\b/gi, '[declaração]'], // DUIMP (26BR00001234567) and DU-E
+  [/\b\d{2}BR\d{9,12}[0-9A-Z]?\b/gi, '[declaração]'], // DUIMP (26BR00001234567) and DU-E, check char included
   [/\b\d{2}\/\d{7}-\d\b/g, '[declaração]'], // DI 26/1234567-8
   // Bare digits: not when part of a longer number or a decimal ("12345678909.5"), but yes before a full stop.
   [/(?<!\d|\d\.)\d{14}(?!\d|\.\d)/g, '[cnpj]'],

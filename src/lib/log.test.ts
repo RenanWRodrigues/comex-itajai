@@ -14,6 +14,7 @@ describe('redactString', () => {
     ['CPF só dígitos', 'cpf 12345678909.', 'cpf [cpf].'],
     ['DUIMP', 'DUIMP 26BR00001234567 registrada', 'DUIMP [declaração] registrada'],
     ['DU-E', 'due 26br0000123456', 'due [declaração]'],
+    ['DUIMP em URL, com dígito alfanumérico', '/duimp/26BR9000000001X/2', '/duimp/[declaração]/2'],
     ['DI', 'DI 26/1234567-8', 'DI [declaração]'],
     ['Bearer', 'Authorization: Bearer abc.def-ghi', 'Authorization: Bearer [redacted]'],
     ['JWT', 'token eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.c2lnbmF0dXJh', 'token [jwt]'],

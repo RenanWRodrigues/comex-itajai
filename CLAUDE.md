@@ -4,11 +4,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–07 e 09 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
+> **Estado atual:** prompts 00–07, 09 e 10 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
 > domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`, cliente HTTP + logger + fixtures
-> + executor de ingestão, conectores Comex Stat e Banco Central). `pnpm ingest --source=comexstat|bcb` funciona.
+> + executor de ingestão, conectores Comex Stat, Banco Central e Siscomex). `pnpm ingest --source=comexstat|bcb`
+> funciona; Siscomex roda simulado por padrão (real só pelo usuário, com certificado, na validação).
 > **Prompt 08 (ANTAQ) adiado**: o download da ANTAQ está fora do ar desde 23/06/2026 (docs/DATA_SOURCES.md §2).
-> Próximo: `prompts/10-conector-siscomex.md`.
+> Próximo: `prompts/11-importacao-csv.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,

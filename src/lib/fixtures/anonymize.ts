@@ -33,7 +33,7 @@ function scrambleDigits(s: string, keep = 0): string {
 const DOCS: [RegExp, number][] = [
   [/\b\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}\b/g, 0], // CNPJ
   [/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g, 0], // CPF
-  [/\b\d{2}BR\d{9,12}\b/gi, 4], // DUIMP / DU-E: keep the year and "BR"
+  [/\b\d{2}BR\d{9,12}[0-9A-Z]?\b/gi, 4], // DUIMP / DU-E: keep the year and "BR"
   [/\b\d{2}\/\d{7}-\d\b/g, 3], // DI: keep the year
   [/(?<!\d|\d\.)\d{14}(?!\d|\.\d)/g, 0], // bare CNPJ
   [/(?<!\d|\d\.)\d{11}(?!\d|\.\d)/g, 0], // bare CPF

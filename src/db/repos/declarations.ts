@@ -1,5 +1,5 @@
 /** Customs declarations (DUIMP / DI / DU-E). Natural key: number. */
-import { and, eq, getTableColumns, or, sql, type SQL } from 'drizzle-orm';
+import { and, asc, eq, getTableColumns, gte, isNull, or, sql, type SQL } from 'drizzle-orm';
 import type { DataSource, DeclarationRow } from '@/domain/types';
 import type { Db } from '../client';
 import { chunks, inRange, iso, periodRange, toDate, type Filters } from '../filters';
@@ -44,6 +44,21 @@ export function declarationsRepo(db: Db) {
       const r = periodRange(f);
       if (r) where.push(or(inRange(decl.registered_at, r), inRange(decl.released_at, r))!);
       return select(where);
+    },
+
+    /**
+     * Declarations of a kind still worth asking the Portal about: not cleared yet, or touched since `since`
+     * (prompt 10: last 72 h). Least recently updated first, at most `limit`.
+     */
+    async forRefresh(kind: DeclarationRow['kind'], since: Date, limit = 200): Promise<DeclarationRecord[]> {
+      const rows = await db
+        .select({ ...getTableColumns(decl), carrier_id: shipments.carrier_id })
+        .from(decl)
+        .leftJoin(shipments, eq(decl.shipment_id, shipments.id))
+        .where(and(eq(decl.kind, kind), or(isNull(decl.released_at), gte(decl.updated_at, since))))
+        .orderBy(asc(decl.updated_at), asc(decl.number))
+        .limit(limit);
+      return (rows as Row[]).map(toRecord);
     },
 
     async upsert(rows: readonly DeclarationInput[]): Promise<number> {

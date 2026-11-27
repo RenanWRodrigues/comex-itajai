@@ -102,6 +102,27 @@
   presença de carga. Campos exatos: consultar Swagger e gravar fixtures **anonimizadas**.
 - Alternativa paga: APIs do Serpro (Consulta DU-E, Integra Comex) — fora do escopo inicial.
 - Padrão: `SISCOMEX_ENABLED=false` → conector usa fixtures/simulação.
+- **Configuração da empresa (confirmada em 27/11/2026):** perfil `IMPEXP`, ambiente de **validação** primeiro, só
+  consultas de **DUIMP**.
+- **Especificação usada** (Swagger 2.0 "Declaração Única de Importação - API do importador" v77.1.0, em
+  `docs.portalunico.siscomex.gov.br/api/dimp/intervenientes-privados.json`, basePath `/duimp-api/api/ext`):
+  - `GET /duimp/{numero}/versoes` → versão vigente (`numero`, `versao`, `dataRegistro`);
+  - `GET /duimp/{numero}/{versao}` → dados gerais: `identificacao.dataRegistro` ('yyyy-MM-dd'T'HH:mm:ssZ', fuso sem
+    dois-pontos), `resultadoAnaliseRisco.canalConsolidado` (VERDE/AMARELO/VERMELHO/CINZA), `situacao.situacaoDuimp`
+    (REGISTRADA_AGUARDANDO_CANAL, EM_CONFERENCIA_SELECIONADA, DESEMBARACADA_*, ENTREGA_ANTECIPADA_*).
+  - Número da DUIMP: 15 caracteres `AABRSSSSSSSSSSD`.
+  - **Não há data do canal nem do desembaraço** na consulta. Elas existem só na notificação push ("Mudança no
+    andamento da situação", campo `dataEvento`), que exige assinar um endereço HTTPS público. Por ora a ingestão
+    consulta periodicamente e grava como `channel_at`/`released_at` o momento em que **viu pela primeira vez** o canal
+    / a situação DESEMBARACADA (precisão = intervalo do cron, ~30 min; nunca move uma data já gravada). "Entrega
+    antecipada" não conta como desembaraço. Evolução: assinar a notificação push.
+  - Fixtures em `tests/fixtures/siscomex/` são **sintéticas** (montadas do Swagger): o portal exige o certificado da
+    empresa e a ingestão real é bloqueada para o Claude Code. Regravar com `pnpm fixtures:record --source=siscomex
+    --i-understand-real-data` (com `SISCOMEX_FIXTURE_DUIMP`) quando houver acesso à validação.
+- **No projeto:** `pnpm ingest --source=siscomex` consulta as DUIMPs não desembaraçadas ou atualizadas nas últimas 72 h
+  (até 200 por execução, as mais antigas primeiro), 2 consultas por DUIMP, fila serial a `SISCOMEX_MAX_RPM` (padrão 10,
+  espaçadas igualmente). Desligado, usa o Portal simulado (`fake.ts`) **só sobre declarações simuladas**; ligado, **só
+  sobre as reais** — um modo nunca escreve nas declarações do outro.
 
 ## 5. Dados internos (ERP/TMS/armadores)
 - Embarques, contêineres, eventos (ETD/ATD/ETA/ATA, descarga, gate-out, devolução de vazio), faturas de demurrage,

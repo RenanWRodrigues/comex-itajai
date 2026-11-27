@@ -5,6 +5,7 @@
  */
 import { ingestBcb } from './bcb';
 import { ingestComexStat } from './comexstat';
+import { ingestSiscomex } from './siscomex';
 import { SOURCE_IDS, type JobContext, type JobResult, type SourceId } from './types';
 
 export { SOURCE_IDS };
@@ -31,7 +32,7 @@ export const registry: Registry = {
     blocked: 'o download da base da ANTAQ está fora do ar desde 23/06/2026 (docs/DATA_SOURCES.md §2)',
   },
   bcb: { id: 'bcb', name: 'Banco Central (PTAX e SGS)', available: true, run: (ctx) => ingestBcb(ctx.db, { log: ctx.log }) },
-  siscomex: { id: 'siscomex', name: 'Portal Único Siscomex', available: false, prompt: '10' },
+  siscomex: { id: 'siscomex', name: 'Portal Único Siscomex', available: true, run: (ctx) => ingestSiscomex(ctx.db, { log: ctx.log }) },
 };
 
 export function isSourceId(s: string): s is SourceId {
