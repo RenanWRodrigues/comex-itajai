@@ -67,6 +67,8 @@ describe('runIngest', () => {
   it('fonte sem conector é pulada com explicação e não grava execução', async () => {
     const r = await runIngest(db, 'antaq', { registry: pending, now: () => NOW });
     expect(r).toEqual({ source: 'antaq', status: 'skipped', rows: 0, issues: 0, message: 'A fonte ANTAQ — Estatístico Aquaviário ainda não tem conector (chega no prompt 08).' });
+    const blocked = await runIngest(db, 'antaq', { now: () => NOW }); // real registry: blocked, explains why
+    expect(blocked.message).toMatch(/fora do ar desde 23\/06\/2026/);
     expect(await db.select().from(ingestion_runs)).toEqual([]);
   });
 

@@ -58,6 +58,17 @@
   Itapoá, São Francisco do Sul, Paranaguá, Santos, Rio Grande.
 - Atualização: periódica (inventário de dados da ANTAQ cita atualização trimestral do download).
 - Implementação: baixar zip → stream de descompactação → parse CSV `;` com `latin1`/`utf8` conforme cabeçalho → upsert.
+- **Situação em 27/11/2026: sem download disponível — conector adiado (prompt 08 pendente).**
+  - `web3.antaq.gov.br` não existe mais no DNS (NXDOMAIN em resolvedor público).
+  - `estatistica.antaq.gov.br/ea/sense/download.html` redireciona para o aviso
+    [Painel Estatístico Aquaviário Indisponível](https://www.gov.br/antaq/pt-br/central-de-conteudos/publicacoes-da-antaq/publicacoes-off/painel-estatistico-aquaviario-indisponivel)
+    (publicado em 23/06/2026, previsão de volta "até 10/07", modificado em 23/07/2026; ainda fora do ar).
+  - As páginas de Estatística e de Dados Abertos da ANTAQ no gov.br não têm link de arquivo.
+  - Projetos de terceiros relatam a mesma migração e citam arquivos anuais `{ano}Atracacao.txt` com `;` — **não
+    confirmado na fonte oficial**; colunas e encoding só serão fixados com um arquivo real gravado.
+  - Retomar: quando o download voltar, gravar a fixture real, registrar aqui URL, nomes de arquivo, encoding e colunas,
+    e executar o prompt 08. Até lá `pnpm ingest --source=antaq` explica o bloqueio e `/porto` (prompt 16) não terá
+    espera por porto (a tabela `port_calls` fica vazia).
 
 ## 3. Banco Central — gratuito
 - PTAX (Olinda): `https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='MM-DD-YYYY'&@dataFinalCotacao='MM-DD-YYYY'&$format=json`

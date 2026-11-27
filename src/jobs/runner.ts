@@ -40,7 +40,9 @@ export async function runIngest(db: Db, source: SourceId, opts: RunOpts = {}): P
   const job = reg[source];
 
   if (!job.available) {
-    const message = `A fonte ${job.name} ainda não tem conector (chega no prompt ${job.prompt}).`;
+    const message = job.blocked
+      ? `A fonte ${job.name} ainda não tem conector: ${job.blocked} (prompt ${job.prompt}).`
+      : `A fonte ${job.name} ainda não tem conector (chega no prompt ${job.prompt}).`;
     log.warn('ingest.skipped', { reason: 'pending' });
     return { source, status: 'skipped', rows: 0, issues: 0, message };
   }

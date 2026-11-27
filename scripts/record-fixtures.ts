@@ -15,7 +15,9 @@ void main(async () => {
   const file = join(process.cwd(), 'src', 'connectors', source, 'record.ts');
   if (!existsSync(file)) {
     const job = registry[source];
-    throw new Error(`${source} ainda não tem src/connectors/${source}/record.ts${job.available ? '' : ` (chega no prompt ${job.prompt})`}.`);
+    throw new Error(
+      `${source} ainda não tem src/connectors/${source}/record.ts${job.available ? '' : job.blocked ? `: ${job.blocked}` : ` (chega no prompt ${job.prompt})`}.`,
+    );
   }
   const { plan } = (await import(pathToFileURL(file).href)) as { plan: RecordPlan };
   const only = arg('case')?.split(',').filter(Boolean);
