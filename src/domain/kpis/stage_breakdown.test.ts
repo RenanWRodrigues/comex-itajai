@@ -51,3 +51,18 @@ describe('stage_breakdown', () => {
 
   it('referência é o fim de cada etapa', () => expect(meta.refDate).toBe('fim de cada etapa'));
 });
+
+describe('stage_breakdown — timestamps faltando (prompt 17)', () => {
+  it('ignora etapa sem timestamps em vez de contar zero', () => {
+    const base = { registered_at: '2026-11-03T09:00:00-03:00', released_at: '2026-11-06T09:00:00-03:00' };
+    const rows = [
+      ship({ ...base, channel_at: '2026-11-05T09:00:00-03:00' }), // parametrização = 2 dias
+      ship({ ...base, channel_at: null }), // sem channel_at
+    ];
+    const channel = compute(rows, NOV).detail!.stages.find((s) => s.id === 'channel')!;
+    expect(channel).toMatchObject({ mean: 2, n: 1 });
+    // without channel_at the next stage (liberação) has no start either: excluded and counted as missing
+    const release = compute(rows, NOV).detail!.stages.find((s) => s.id === 'release')!;
+    expect(release).toMatchObject({ mean: 1, n: 1, missing: 1 });
+  });
+});

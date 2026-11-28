@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { brasilFiltersFrom, brasilQuery, DEFAULT_BRASIL, DEFAULT_PORTO, portoFiltersFrom, portoQuery } from './pageFilters';
+import { brasilFiltersFrom, brasilQuery, DEFAULT_BRASIL, DEFAULT_PORTO, portoFiltersFrom, portoQuery, prazosFiltersFrom, prazosQuery, rotasFiltersFrom, rotasQuery } from './pageFilters';
 
 describe('filtros de /brasil', () => {
   it('lê fluxo, recorte, ano, mês e SH2; inválido volta ao padrão', () => {
@@ -25,5 +25,21 @@ describe('filtros de /porto', () => {
     expect(portoQuery({ months: 24, compare: [] })).toBe('?meses=24&portos=');
     const f = { months: 6 as const, compare: ['BRPNG', 'BRIOA'] };
     expect(portoFiltersFrom(Object.fromEntries(new URLSearchParams(portoQuery(f))))).toEqual(f);
+  });
+});
+
+describe('filtros de /rotas e /prazos', () => {
+  it('porto (UN/LOCODE) e embarque somam-se aos filtros da torre', () => {
+    expect(rotasFiltersFrom({ flow: 'import', period: '30', port: 'CNSHA' })).toEqual({ flow: 'import', period: 30, carrier: null, port: 'CNSHA' });
+    expect(rotasFiltersFrom({ port: 'cnsha' }).port).toBeNull();
+    expect(prazosFiltersFrom({ embarque: 'BK-2026-0001' }).booking).toBe('BK-2026-0001');
+    expect(prazosFiltersFrom({ embarque: '<x>' }).booking).toBeNull();
+  });
+  it('ida e volta pela URL', () => {
+    const r = { flow: 'export' as const, period: 180 as const, carrier: 'A', port: 'NLRTM' };
+    expect(rotasFiltersFrom(Object.fromEntries(new URLSearchParams(rotasQuery(r))))).toEqual(r);
+    const p = { flow: 'all' as const, period: 90 as const, carrier: null, booking: 'BK-1' };
+    expect(prazosQuery(p)).toBe('?embarque=BK-1');
+    expect(prazosFiltersFrom(Object.fromEntries(new URLSearchParams(prazosQuery(p))))).toEqual(p);
   });
 });

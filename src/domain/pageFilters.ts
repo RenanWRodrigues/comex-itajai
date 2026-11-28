@@ -2,6 +2,7 @@
  * Filters of /brasil and /porto as they live in the URL (defaults omitted). Pure: shared by the Server Components,
  * the client views and the APIs. Anything invalid falls back to the default — a page never fails on a URL.
  */
+import { towerFiltersFrom, towerQuery, type TowerFilters } from './towerFilters';
 import type { ComexScope, Flow } from './types';
 
 type Params = Record<string, string | string[] | undefined>;
@@ -70,6 +71,36 @@ export function portoQuery(f: PortoFilters): string {
   if (f.months !== 12) q.set('meses', String(f.months));
   const sameAsDefault = f.compare.length === DEFAULT_PORTO.compare.length && f.compare.every((c, i) => c === DEFAULT_PORTO.compare[i]);
   if (!sameAsDefault) q.set('portos', f.compare.join(','));
+  const s = q.toString();
+  return s ? `?${s}` : '';
+}
+
+/* ---------- /rotas and /prazos (tower filters + a page-specific selection) ---------- */
+
+export type RotasFilters = TowerFilters & { port: string | null };
+export type PrazosFilters = TowerFilters & { booking: string | null };
+
+const LOCODE = /^[A-Z]{2}[A-Z2-9]{3}$/;
+const BOOKING = /^[\w./-]{1,40}$/;
+
+export function rotasFiltersFrom(p: Params, carrierIds: readonly string[] = []): RotasFilters {
+  const port = one(p, 'port');
+  return { ...towerFiltersFrom(p, carrierIds), port: port && LOCODE.test(port) ? port : null };
+}
+export function rotasQuery(f: RotasFilters): string {
+  const q = new URLSearchParams(towerQuery(f).replace(/^\?/, ''));
+  if (f.port) q.set('port', f.port);
+  const s = q.toString();
+  return s ? `?${s}` : '';
+}
+
+export function prazosFiltersFrom(p: Params, carrierIds: readonly string[] = []): PrazosFilters {
+  const booking = one(p, 'embarque');
+  return { ...towerFiltersFrom(p, carrierIds), booking: booking && BOOKING.test(booking) ? booking : null };
+}
+export function prazosQuery(f: PrazosFilters): string {
+  const q = new URLSearchParams(towerQuery(f).replace(/^\?/, ''));
+  if (f.booking) q.set('embarque', f.booking);
   const s = q.toString();
   return s ? `?${s}` : '';
 }

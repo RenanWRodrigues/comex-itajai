@@ -197,6 +197,8 @@ Filtros comuns (`_lib/filters.ts`, Zod): `flow` (`import`|`export`), `period` (`
 | `/api/torre` | `flow`, `period` (30\|90\|180), `carrier` | tudo o que a torre de controle (`/`) mostra, de `db/queries/tower.ts`: 8 KPIs (+ demurrage em R$ e volume), rotas, matriz 6 meses, 9 alertas, etapas, canais, armadores e selo de fonte |
 | `/api/brasil` | `flow`, `recorte` (`brasil`\|`sc`\|`urf-itajai`\|`municipios`), `ano`, `mes`, `sh2` | tudo de `/brasil` (`db/queries/brasil.ts`): KPIs, parceiros com variação, série com o ano anterior, superfície mês × país, preço × volume |
 | `/api/porto` | `meses` (6\|12\|24), `portos` (lista de UN/LOCODE; vazio = só Itajaí) | tudo de `/porto` (`db/queries/porto.ts`): células porto × mês, KPIs do complexo, ranking do Sul |
+| `/api/rotas` | `flow`, `period`, `carrier`, `port` (UN/LOCODE) | tudo de `/rotas` (`db/queries/rotas.ts`): KPIs, todas as rotas do globo, matriz armador × rota, ranking, histograma do desvio, navios atrasados |
+| `/api/prazos` | `flow`, `period`, `carrier`, `embarque` | tudo de `/prazos` (`db/queries/prazos.ts`): KPIs, etapas, grade etapa × semana, canais, 20 maiores lead times com as etapas para o Gantt |
 | `/api/health` | — (**pública**) | banco ok? e frescor por fonte (status, última ingestão, prazo); 503 se o banco cair; `no-store` |
 
 - `scope` (Comex Stat): `brasil` → `br_country`, `sc` → `sc_country`, `itajai` (padrão) → `urf_detail`, `municipio`
@@ -223,6 +225,19 @@ Imbituba, Paranaguá, Rio Grande) nos últimos 6/12/24 meses: barras 3D porto ×
 equivalente, série de espera e tempo atracado de Itajaí, movimentação mensal e ranking do Sul. KPIs do complexo
 Itajaí + Navegantes. Sem simulação: enquanto a ANTAQ estiver fora do ar (prompt 08), a página explica e mostra "—".
 O filtro de tipo de navegação do prompt fica para quando o conector existir (`port_calls` ainda não tem o campo).
+
+### Rotas e armadores (`/rotas`)
+Globo largo com todas as rotas do período; clicar numa coluna (ou no botão "Filtrar por <porto>", que espelha cada
+coluna para teclado e leitor de tela) põe `?port=` na URL e filtra KPIs, matriz, ranking, histograma e navios
+atrasados — o globo continua mostrando todas as rotas, com as outras esmaecidas. Navio atrasado = regra da
+pontualidade (uma escala por `vessel_voyage`, ETA inicial mais cedo, tolerância de 24 h); sem `vessel_voyage` a
+escala é o booking.
+
+### Prazos e desembaraço (`/prazos`)
+Superfície 3D etapa × semana (semana local, segunda a domingo, pela data de fim de cada etapa — a regra do
+`stage_breakdown`) com a tabela "Etapas por semana" ao lado. Os 20 maiores lead times trazem a etapa responsável
+(a que mais passou do p90 da etapa no período; se nenhuma passou, a mais acima da média). Escolher um embarque só
+muda a URL (`?embarque=`) e abre o Gantt, com o p90 de cada etapa como prazo — sem nova consulta.
 
 ### Torre de controle (`/`)
 Server Component lê a sessão (sem sessão: cartão "Entre para ver a torre"; em desenvolvimento, botão do login de

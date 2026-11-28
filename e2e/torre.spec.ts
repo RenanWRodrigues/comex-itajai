@@ -71,6 +71,8 @@ test('sem violações sérias de acessibilidade (logado)', async ({ page }) => {
 });
 
 test('sem sessão mostra o convite para entrar e o login de desenvolvimento volta aos filtros', async ({ browser }) => {
+  // New context: two full renders of the tower (sign-in card, then the dashboard after the redirect).
+  test.setTimeout(90_000);
   const page = await (await browser.newContext()).newPage();
   await page.goto('/?flow=import');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Entre para ver a torre de controle');
