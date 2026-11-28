@@ -69,7 +69,7 @@ Regra verificada por teste de arquitetura (`tests/architecture.test.ts`, ver pro
    terminal e custo do próximo dia por contêiner; no máximo um alerta por contêiner, canal e dia local
    (`alerts_sent`). Falha de envio não marca nada: a execução seguinte tenta de novo. Sem canal configurado, só log.
 6. **Leitura**: páginas são Server Components que chamam `src/db/queries/*` diretamente ou `app/api/*` (para filtros
-   no cliente). KPIs são calculados em `domain/kpis` sobre linhas filtradas.
+   no cliente; ver "API interna"). KPIs são calculados em `domain/kpis` sobre linhas filtradas.
 
 ## Modelo de dados (resumo — detalhes em `src/db/schema.ts`)
 
@@ -173,6 +173,34 @@ como no protótipo.
 | `/demurrage` | Demurrage e alertas | Barras 3D armador × mês | dias, custo, free time usado, contêineres em risco, faturas |
 | `/fontes` | Integrações e frescor | — | última execução, atraso, erros por fonte |
 | `/admin/importar` | Importação de CSV | — | validação linha a linha |
+
+## API interna (`src/app/api`)
+Para os dashboards refiltrarem sem recarregar a página. Sempre leem do banco (`db/repos`, `db/queries`); fórmulas só
+em `src/domain` (KPIs, `domain/routes.ts`, `domain/demurrageViews.ts`, `domain/comexViews.ts`). Todas são `GET`,
+`runtime = 'nodejs'`, `revalidate = 300` e respondem `Cache-Control: private, max-age=300`.
+
+Filtros comuns (`_lib/filters.ts`, Zod): `flow` (`import`|`export`), `period` (`30`|`90`|`180`|`custom`, padrão `90` =
+últimos 90 dias locais incluindo hoje; `custom` exige `from` e `to` em AAAA-MM-DD, no máximo 1.098 dias), `carrier`,
+`terminal`, `port` e `route` (UN/LOCODE). Filtro inválido → **400** `{ "error": "<mensagem em pt-BR>" }`; sem sessão →
+**401**; erro inesperado → **500** com mensagem genérica (o detalhe só vai mascarado para o log).
+
+| Rota | Parâmetros próprios | Resposta |
+|---|---|---|
+| `/api/kpis` | `ids=otif,otd,…` (padrão: todos), `scope` | `{ [id]: { value, n, target, tone, unit, p90? } }` na ordem pedida |
+| `/api/routes` | — | `{ home, routes: [{ port, name, coords, teus, otd, otd_tone, transit_days, contract_days, deviation_days, path }] }`; `path` = `[Itajaí, ...pontos de passagem, porto]` em [lon, lat] |
+| `/api/demurrage/matrix` | — | `{ months, carriers, carrier_names, cells: [{ carrier_id, ym, usd_cents, usd, containers }], other_currency_segments }` |
+| `/api/demurrage/alerts` | `threshold` (0–30, padrão 3), `only_risk`, `limit` (1–500) | contêineres em aberto do mais urgente ao menos (retrato de hoje; ignora o período) |
+| `/api/stages` | — | média e p90 por etapa (`stage_breakdown`) e contagem, % e tempo por canal (`channel_mix`) |
+| `/api/comex/series` | `scope`, `country`, `sh4` | pontos mensais: FOB, kg, US$/kg, frete ÷ FOB |
+| `/api/comex/breakdown` | `scope`, `by` (`country`\|`sh4`\|`via`\|`uf`\|`urf`\|`municipality`), `limit` (1–50) | FOB por dimensão com participação e "outros" |
+| `/api/port-calls/summary` | `by` (`month`\|`terminal`) | escalas, carga (t) e espera para atracação |
+| `/api/health` | — (**pública**) | banco ok? e frescor por fonte (status, última ingestão, prazo); 503 se o banco cair; `no-store` |
+
+- `scope` (Comex Stat): `brasil` → `br_country`, `sc` → `sc_country`, `itajai` (padrão) → `urf_detail`, `municipio`
+  → `city_detail`. `share_itajai` sempre lê `br_urf` com o código da URF de Itajaí descoberto pela ingestão.
+- **Sessão**: `requireUser()` (`_lib/auth.ts`) é provisório até o prompt 19 — lê o cookie do login de
+  desenvolvimento. Em produção ele não existe, então todas as rotas menos `/api/health` respondem 401 até lá.
+- `tone`: ver "Tom" em `docs/KPIS.md`.
 
 ## Decisões principais
 - ADR 0001 — Stack Next.js + Postgres + Drizzle.

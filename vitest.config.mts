@@ -7,7 +7,11 @@ import { defineConfig } from 'vitest/config';
 const TZ = 'America/Sao_Paulo';
 process.env.TZ = TZ;
 
-const alias = { '@': fileURLToPath(new URL('./src', import.meta.url)) };
+const alias = {
+  '@': fileURLToPath(new URL('./src', import.meta.url)),
+  // Route handlers import 'server-only' (it throws outside a React Server build); in tests it is a no-op.
+  'server-only': fileURLToPath(new URL('./node_modules/server-only/empty.js', import.meta.url)),
+};
 
 export default defineConfig({
   plugins: [react()],
@@ -55,7 +59,7 @@ export default defineConfig({
           name: 'unit',
           environment: 'node',
           include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
-          exclude: ['tests/live/**', 'node_modules/**', 'src/db/**', 'src/jobs/**'],
+          exclude: ['tests/live/**', 'node_modules/**', 'src/db/**', 'src/jobs/**', 'src/app/api/**'],
         },
       },
       {
@@ -65,7 +69,7 @@ export default defineConfig({
         test: {
           name: 'db',
           environment: 'node',
-          include: ['src/db/**/*.test.ts', 'src/jobs/**/*.test.ts'],
+          include: ['src/db/**/*.test.ts', 'src/jobs/**/*.test.ts', 'src/app/api/**/*.test.ts'],
           maxWorkers: 3,
           // The first test of each worker also builds the migrated PGlite template; under load that alone can take
           // >15 s.

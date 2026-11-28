@@ -187,4 +187,9 @@ export type KpiMeta = {
   /** Which date places a row inside the period (docs/KPIS.md). */
   refDate: string;
   input: KpiInput;
+  /**
+   * Width of the "warn" band of the tone (domain/kpis/tone.ts), in the KPI's unit: how far on the wrong side of the
+   * target still reads as attention instead of bad. Default: 0.07 (7 p.p.) for pct/ratio, 10% of the target otherwise.
+   */
+  toneBand?: number;
 };

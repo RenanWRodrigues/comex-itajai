@@ -11,7 +11,7 @@ import { shipmentsRepo } from '@/db/repos/shipments';
 import { containers as containersTable, ingestion_runs } from '@/db/schema';
 import { redactString } from '@/lib/log';
 import type { ContainerRow, Instant } from '@/domain/types';
-import { freshnessAll, type FreshSource } from '../freshness';
+import { defaultFreshSources, freshnessAll, type FreshSource } from '../freshness';
 import {
   checkDuplicates,
   checkInvoiceVsCalculated,
@@ -25,10 +25,7 @@ import {
 export type QualityOpts = { now?: Instant; sources?: readonly FreshSource[] };
 export type QualityReport = SyncResult & { runId: string; issues: RuleIssue[] };
 
-/** Sources whose freshness is checked: the ones that can actually run here. */
-export function defaultFreshSources(env: Record<string, string | undefined> = process.env): FreshSource[] {
-  return ['bcb', 'comexstat', 'csv', ...(env.SISCOMEX_ENABLED === 'true' ? (['siscomex'] as const) : [])];
-}
+export { defaultFreshSources } from '../freshness';
 
 export async function runQuality(db: Db, opts: QualityOpts = {}): Promise<QualityReport> {
   const now = opts.now ?? new Date().toISOString();

@@ -13,7 +13,8 @@ import { ports, shipments } from './schema';
 import { seedReference, seedSimulated } from './seed';
 
 type Cached = { handle: DbHandle; ready: Promise<Db> };
-const g = globalThis as typeof globalThis & { __comexDb?: Cached };
+/** `__comexTestDb`: set only by `withTestDb` (src/db/testing.ts) so route handlers under test read that database. */
+const g = globalThis as typeof globalThis & { __comexDb?: Cached; __comexTestDb?: Db | undefined };
 
 async function prepare(handle: DbHandle): Promise<Db> {
   if (handle.kind !== 'pglite') return handle.db;
@@ -26,6 +27,7 @@ async function prepare(handle: DbHandle): Promise<Db> {
 }
 
 export function getDb(): Promise<Db> {
+  if (g.__comexTestDb) return Promise.resolve(g.__comexTestDb);
   if (!g.__comexDb) {
     const handle = createDb(resolveDatabaseUrl());
     const ready = prepare(handle).catch(async (e: unknown) => {

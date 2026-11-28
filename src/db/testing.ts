@@ -33,12 +33,20 @@ export async function createTestDb(): Promise<TestDb> {
   return drizzle(client, { schema });
 }
 
-/** Runs `fn` with a fresh database and always closes it. */
+const g = globalThis as typeof globalThis & { __comexTestDb?: Db | undefined };
+
+/**
+ * Runs `fn` with a fresh database and always closes it. While `fn` runs, that database is also the app's database
+ * (`getDb()` in src/db/app.ts), so route handlers can be called directly in tests.
+ */
 export async function withTestDb<T>(fn: (db: TestDb) => Promise<T>): Promise<T> {
   const db = await createTestDb();
+  const previous = g.__comexTestDb;
+  g.__comexTestDb = db as unknown as Db;
   try {
     return await fn(db);
   } finally {
+    g.__comexTestDb = previous;
     await db.$client.close();
   }
 }

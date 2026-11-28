@@ -10,7 +10,8 @@ import type { Db } from '@/db/client';
 import { containersRepo } from '@/db/repos/containers';
 import { referenceRepo } from '@/db/repos/reference';
 import { alerts_sent } from '@/db/schema';
-import { computeContainerDD, DEFAULT_RISK_THRESHOLD, tieredCost } from '@/domain/demurrage';
+import { DEFAULT_RISK_THRESHOLD } from '@/domain/demurrage';
+import { freeTimeList } from '@/domain/demurrageViews';
 import { fmtBrl, fmtUsd } from '@/domain/format';
 import { localDate } from '@/domain/time';
 import type { Instant } from '@/domain/types';
@@ -64,20 +65,9 @@ export async function runAlerts(db: Db, opts: RunAlertsOpts = {}): Promise<Alert
   const notifiers = opts.notifiers ?? (opts.notify ? [{ channel: opts.channel ?? 'email', send: opts.notify }] : createNotifiers(process.env, log));
 
   const carriers = new Map((await referenceRepo(db).carriers()).map((c) => [c.id, c.name]));
-  const atRisk: AtRisk[] = [];
-  for (const c of await containersRepo(db).open()) {
-    const dd = computeContainerDD(c, { today: now, threshold });
-    if (!dd.atRisk || dd.remaining === null) continue;
-    const ticking = dd.billed.find((s) => s.open) ?? dd.billed[0]!;
-    atRisk.push({
-      container_no: c.container_no,
-      carrier_id: c.carrier_id,
-      terminal_id: c.terminal_id,
-      remaining: dd.remaining,
-      nextDayCents: tieredCost(ticking.excess + 1, c.tariff_tiers) - tieredCost(ticking.excess, c.tariff_tiers),
-      currency: dd.currency,
-    });
-  }
+  const atRisk: AtRisk[] = freeTimeList(await containersRepo(db).open(), { today: now, threshold })
+    .filter((i) => i.at_risk)
+    .map((i) => ({ container_no: i.container_no, carrier_id: i.carrier_id, terminal_id: i.terminal_id, remaining: i.remaining, nextDayCents: i.next_day_cents, currency: i.currency }));
   if (!notifiers.length) {
     log.warn('alerts.no_channel', { at_risk: atRisk.length });
     return { atRisk: atRisk.length, messages: 0, failed: 0 };

@@ -4,14 +4,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–07 e 09–12 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
+> **Estado atual:** prompts 00–07 e 09–13 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
 > domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`, cliente HTTP + logger + fixtures
 > + executor de ingestão, conectores Comex Stat, Banco Central e Siscomex, importação de CSV, agendamento em
-> `.github/workflows/ingest.yml`, qualidade de dados, frescor e alertas de free time em `src/jobs`).
+> `.github/workflows/ingest.yml`, qualidade de dados, frescor e alertas de free time em `src/jobs`, API interna em
+> `src/app/api` — KPIs com tom, rotas do globo, demurrage, etapas, Comex Stat, escalas e `/api/health`).
 > `pnpm ingest --source=comexstat|bcb` funciona; Siscomex roda simulado por padrão (real só pelo usuário, com
-> certificado, na validação). Importação de CSV em `/admin/importar` (login provisório de desenvolvimento até o prompt 19).
+> certificado, na validação). Importação de CSV em `/admin/importar`; a API exige o login provisório de
+> desenvolvimento até o prompt 19 (em produção responde 401, menos `/api/health`).
 > **Prompt 08 (ANTAQ) adiado**: o download da ANTAQ está fora do ar desde 23/06/2026 (docs/DATA_SOURCES.md §2).
-> Próximo: `prompts/13-api.md`.
+> Próximo: `prompts/14-graficos-2d.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,

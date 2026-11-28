@@ -28,6 +28,11 @@
   (~0,3 s em vez de 1–2 s). Os testes de `src/db` e `src/jobs` rodam no projeto Vitest `db` (até 3 workers, depois de
   `unit` e `dom`), porque o PGlite é WASM de uma thread e muitos em paralelo disputam a CPU. Teste que carrega a
   simulação inteira usa `{ timeout: SEED_TIMEOUT }`.
+- API (`src/app/api`, também no projeto `db`): o handler é chamado direto (`await GET(apiRequest('/api/kpis?…'))`).
+  `withTestDb(fn)` deixa o banco do teste como banco da aplicação (`getDb()`) enquanto `fn` roda; testes só de leitura
+  usam `seededApiDb()` (um banco com a simulação por arquivo); `apiRequest(path, role)` manda o cookie do login de
+  desenvolvimento (`null` = sem sessão) e `installBrokenDb(msg)` simula banco quebrado para os caminhos 500/503
+  (`src/app/api/_lib/testing`). `server-only` vira módulo vazio no Vitest (alias em `vitest.config.mts`).
 - E2E com login: `loginAs(page, 'admin' | 'viewer')` (`e2e/auth.ts`, login provisório de desenvolvimento). O servidor do
   Playwright usa `DATABASE_URL=pglite://memory` (banco novo por rodada, migrado e semeado por `src/db/app.ts`); o
   aquecimento (`e2e/global-setup.ts`) abre também as rotas de admin já logado, o que prepara o banco.

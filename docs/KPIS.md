@@ -108,6 +108,12 @@ Comércio exterior
 - `freight_share` só usa linhas de importação com frete informado. `hhi` ignora linhas sem país.
 - `volume_price_split` usa o preço médio ponderado (US$/kg): mudança de mix de produtos aparece na parte de preço.
 
+Tom (`src/domain/kpis/tone.ts`; cor do cartão e da nota da meta)
+- `good`: do lado certo da meta (≥ meta se maior é melhor; ≤ meta se menor é melhor). Bater a meta exatamente é `good`.
+- `warn`: do lado errado por até uma faixa — **7 p.p.** para `pct`/`ratio` (OTD 88%–94,9% com meta 95%; rolagem
+  5,1%–12% com meta 5%); nas demais unidades, 10% da meta. A faixa é ajustável por KPI com `meta.toneBand`.
+- `bad`: além da faixa. `ref`: KPI sem meta ou sem valor (`null`) — mostrado como referência, sem verde nem vermelho.
+
 Rotas (`src/domain/routes.ts`)
 - Uma entrada por porto estrangeiro (origem na importação, destino na exportação), juntando os dois fluxos. TEUs pela
   data de embarque (`atd`); OTD, trânsito e desvio com as datas de referência dos próprios KPIs.

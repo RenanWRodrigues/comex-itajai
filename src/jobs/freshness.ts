@@ -26,6 +26,11 @@ export const SLA: Record<FreshSource, Sla & { label: string }> = {
   csv: { kind: 'days', days: 7, label: '7 dias' },
 };
 
+/** Sources whose freshness is checked: the ones that can actually run here (ANTAQ waits for prompt 08). */
+export function defaultFreshSources(env: Record<string, string | undefined> = process.env): FreshSource[] {
+  return ['bcb', 'comexstat', 'csv', ...(env.SISCOMEX_ENABLED === 'true' ? (['siscomex'] as const) : [])];
+}
+
 export const SOURCE_NAME: Record<FreshSource, string> = {
   bcb: 'Banco Central (PTAX)',
   comexstat: 'Comex Stat',
