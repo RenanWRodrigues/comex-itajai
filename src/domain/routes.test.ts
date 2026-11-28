@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { aggregateRoutes, counterpart, worstRoute, type RouteAgg } from './routes';
+import { aggregateRoutes, counterpart, departedVolume, dominantSource, worstRoute, type RouteAgg } from './routes';
 import { NOV, ship } from './testing/builders';
 
 const imp = (o: Parameters<typeof ship>[0]) => ship({ flow: 'import', origin_locode: 'CNSHA', dest_locode: 'BRITJ', ...o });
@@ -62,7 +62,7 @@ describe('aggregateRoutes', () => {
 });
 
 describe('worstRoute', () => {
-  const r = (port: string, otd: number | null, teus: number) => ({ port, otd, teus }) as RouteAgg;
+  const r = (port: string, otd: number | null, teus: number, otd_n = 10) => ({ port, otd, teus, otd_n }) as RouteAgg;
   it('é a de menor OTD; empate vai para a de mais TEUs e depois o código', () => {
     expect(worstRoute([r('A', 0.9, 1), r('B', 0.6, 1), r('C', 0.6, 5)])!.port).toBe('C');
     expect(worstRoute([r('B', 0.6, 1), r('A', 0.6, 1)])!.port).toBe('A');
@@ -71,5 +71,36 @@ describe('worstRoute', () => {
     expect(worstRoute([r('A', null, 9), r('B', 0.99, 1)])!.port).toBe('B');
     expect(worstRoute([r('A', null, 9)])).toBeNull();
     expect(worstRoute([])).toBeNull();
+  });
+});
+
+describe('worstRoute com amostra mínima', () => {
+  const r = (port: string, otd: number, otd_n: number) => ({ port, otd, teus: 1, otd_n }) as RouteAgg;
+  it('rota com poucas entregas não vira "a pior"', () => {
+    expect(worstRoute([r('A', 0.2, 2), r('B', 0.7, 12)], 8)!.port).toBe('B');
+    expect(worstRoute([r('A', 0.2, 2)], 8)).toBeNull();
+    expect(worstRoute([r('A', 0.2, 2), r('B', 0.7, 12)])!.port).toBe('A');
+  });
+});
+
+describe('departedVolume', () => {
+  it('TEUs e embarques com ATD no período', () => {
+    const rows = [
+      ship({ atd: '2026-11-03T10:00:00-03:00', teus: 4 }),
+      ship({ atd: '2026-11-20T10:00:00-03:00', teus: 2 }),
+      ship({ atd: '2026-10-20T10:00:00-03:00', teus: 9 }),
+      ship({ atd: null, teus: 7 }),
+    ];
+    expect(departedVolume(rows, NOV)).toEqual({ teus: 6, shipments: 2 });
+    expect(departedVolume([], NOV)).toEqual({ teus: 0, shipments: 0 });
+  });
+});
+
+describe('dominantSource', () => {
+  it('"exemplo" quando o simulado é metade ou mais', () => {
+    expect(dominantSource(['sim', 'sim', 'csv'])).toBe('sim');
+    expect(dominantSource(['sim', 'csv'])).toBe('sim');
+    expect(dominantSource(['sim', 'csv', 'siscomex'])).toBe('live');
+    expect(dominantSource([])).toBeNull();
   });
 });

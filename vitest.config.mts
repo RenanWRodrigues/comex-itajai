@@ -74,6 +74,9 @@ export default defineConfig({
           // The first test of each worker also builds the migrated PGlite template; under load that alone can take
           // >15 s.
           testTimeout: 60_000,
+          // beforeAll/beforeEach that seed the simulation (repos, jobs, API, /api/torre) compete for CPU with the
+          // other PGlite workers; alone they take ~5 s, under a full parallel run they crossed 30 s.
+          hookTimeout: 120_000,
           sequence: { groupOrder: 1 },
         },
       },

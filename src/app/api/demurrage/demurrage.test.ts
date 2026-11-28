@@ -3,8 +3,9 @@ import { containersRepo } from '@/db/repos/containers';
 import { compute as ddCost } from '@/domain/kpis/dd_cost';
 import { addDaysLocal, todayLocal } from '@/domain/time';
 import { apiRequest, seededApiDb } from '../_lib/testing';
-import { GET as matrixGET, type MatrixResponse } from './matrix/route';
-import { GET as alertsGET, type AlertsResponse } from './alerts/route';
+import type { AlertsResponse, MatrixResponse } from '@/db/queries/views';
+import { GET as matrixGET } from './matrix/route';
+import { GET as alertsGET } from './alerts/route';
 import { GET as stagesGET } from '../stages/route';
 
 const ctx = seededApiDb();

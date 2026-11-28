@@ -7,6 +7,7 @@ import 'server-only';
 import { getDb } from '@/db/app';
 import type { Db } from '@/db/client';
 import type { User } from '@/lib/auth/session';
+import { appNow } from '@/lib/clock';
 import { createLogger, redactString } from '@/lib/log';
 import { requireUser } from './auth';
 
@@ -41,7 +42,7 @@ export function apiHandler(handler: (ctx: ApiContext) => Promise<unknown>) {
     try {
       const user = requireUser(req);
       if (!user) return errorResponse(401, 'Faça login para acessar os dados.');
-      const body = await handler({ req, url, db: await getDb(), user, now: new Date() });
+      const body = await handler({ req, url, db: await getDb(), user, now: appNow() });
       return json(body);
     } catch (e) {
       if (e instanceof ApiError) return errorResponse(e.status, e.message);

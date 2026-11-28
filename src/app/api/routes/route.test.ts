@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { referenceRepo } from '@/db/repos/reference';
 import { apiRequest, seededApiDb } from '../_lib/testing';
-import { GET, type RoutesResponse } from './route';
+import type { RoutesResponse } from '@/db/queries/views';
+import { GET } from './route';
 
 const ctx = seededApiDb();
 

@@ -161,3 +161,28 @@ describe('dom', () => {
     expect(localPoint(cv, { clientX: 15, clientY: 30 })).toEqual({ x: 5, y: 10 });
   });
 });
+
+describe('createLoop em modo estático', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('desenha mesmo fora da tela (screenshot de página inteira não rola)', () => {
+    let ioCb: (e: { isIntersecting: boolean }[]) => void = () => undefined;
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(cb: typeof ioCb) {
+          ioCb = cb;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const clock = useFrameClock();
+    const frame = vi.fn(() => false);
+    const loop = createLoop(makeHost(), frame, { always: true });
+    ioCb([{ isIntersecting: false }]);
+    loop.request();
+    clock.frames(2);
+    expect(frame).toHaveBeenCalledTimes(1);
+    loop.destroy();
+  });
+});

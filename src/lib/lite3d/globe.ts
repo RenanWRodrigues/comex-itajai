@@ -316,7 +316,7 @@ export function createGlobe(host: HTMLElement, opts: GlobeOptions): GlobeHandle 
     return st.spin || !!anim || !!drag || !reduce;
   };
 
-  const loop = createLoop(host, frame, opts.onStats ? { onStats: opts.onStats } : {});
+  const loop = createLoop(host, frame, { ...(opts.onStats ? { onStats: opts.onStats } : {}), always: frozen });
 
   const hitAt = (x: number, y: number) =>
     st.hits

@@ -194,6 +194,7 @@ Filtros comuns (`_lib/filters.ts`, Zod): `flow` (`import`|`export`), `period` (`
 | `/api/comex/series` | `scope`, `country`, `sh4` | pontos mensais: FOB, kg, US$/kg, frete ÷ FOB |
 | `/api/comex/breakdown` | `scope`, `by` (`country`\|`sh4`\|`via`\|`uf`\|`urf`\|`municipality`), `limit` (1–50) | FOB por dimensão com participação e "outros" |
 | `/api/port-calls/summary` | `by` (`month`\|`terminal`) | escalas, carga (t) e espera para atracação |
+| `/api/torre` | `flow`, `period` (30\|90\|180), `carrier` | tudo o que a torre de controle (`/`) mostra, de `db/queries/tower.ts`: 8 KPIs (+ demurrage em R$ e volume), rotas, matriz 6 meses, 9 alertas, etapas, canais, armadores e selo de fonte |
 | `/api/health` | — (**pública**) | banco ok? e frescor por fonte (status, última ingestão, prazo); 503 se o banco cair; `no-store` |
 
 - `scope` (Comex Stat): `brasil` → `br_country`, `sc` → `sc_country`, `itajai` (padrão) → `urf_detail`, `municipio`
@@ -201,6 +202,17 @@ Filtros comuns (`_lib/filters.ts`, Zod): `flow` (`import`|`export`), `period` (`
 - **Sessão**: `requireUser()` (`_lib/auth.ts`) é provisório até o prompt 19 — lê o cookie do login de
   desenvolvimento. Em produção ele não existe, então todas as rotas menos `/api/health` respondem 401 até lá.
 - `tone`: ver "Tom" em `docs/KPIS.md`.
+- As rotas de API são finas: a lógica fica em `src/db/queries/views.ts` e `tower.ts`, que as páginas (Server
+  Components) chamam direto — página e API sempre mostram os mesmos números.
+- Relógio: `appNow()` (`src/lib/clock.ts`). Fora de produção, `APP_NOW` fixa o "agora" (o Playwright usa
+  `2026-11-24T12:00:00-03:00`, o dia da semente), então períodos e screenshots não mudam com a data.
+
+### Torre de controle (`/`)
+Server Component lê a sessão (sem sessão: cartão "Entre para ver a torre"; em desenvolvimento, botão do login de
+desenvolvimento) e renderiza o estado inicial com `towerData`. Os filtros (`?flow=&period=&carrier=`) ficam na URL
+(`history.replaceState`) e chamam `/api/torre`; o mesmo globo e as mesmas barras recebem dados novos sem recriar o
+canvas. As barras 3D têm eixos fixos (todos os armadores × últimos 6 meses, só o fluxo filtra). O quadro de
+integrações lê `/api/health` no navegador. Selo "exemplo" quando os embarques simulados são metade ou mais.
 
 ## Decisões principais
 - ADR 0001 — Stack Next.js + Postgres + Drizzle.

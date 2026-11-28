@@ -33,9 +33,14 @@
   usam `seededApiDb()` (um banco com a simulação por arquivo); `apiRequest(path, role)` manda o cookie do login de
   desenvolvimento (`null` = sem sessão) e `installBrokenDb(msg)` simula banco quebrado para os caminhos 500/503
   (`src/app/api/_lib/testing`). `server-only` vira módulo vazio no Vitest (alias em `vitest.config.mts`).
-- E2E com login: `loginAs(page, 'admin' | 'viewer')` (`e2e/auth.ts`, login provisório de desenvolvimento). O servidor do
-  Playwright usa `DATABASE_URL=pglite://memory` (banco novo por rodada, migrado e semeado por `src/db/app.ts`); o
-  aquecimento (`e2e/global-setup.ts`) abre também as rotas de admin já logado, o que prepara o banco.
+- E2E com login: `loginAs(page, 'admin' | 'viewer')` (`e2e/auth.ts`) grava o cookie do login provisório de
+  desenvolvimento direto no contexto, sem navegar (passar por `/api/dev/login` redirecionava para `/`, que é pesado, e
+  o `goto` seguinte abortava). O servidor do Playwright usa `DATABASE_URL=pglite://memory` (banco novo por rodada,
+  migrado e semeado por `src/db/app.ts`) e `APP_NOW=2026-11-24T12:00:00-03:00` (relógio da aplicação no dia da
+  semente: os screenshots dos painéis não mudam com a data). O aquecimento (`e2e/global-setup.ts`) abre também as
+  rotas de admin e os painéis já logado, o que prepara o banco.
+- Painéis com 3D fora da tela: em `?static=1` o motor desenha mesmo sem o canvas estar visível (screenshot de página
+  inteira não rola a página).
 - Proibido: `.only`, `.skip` sem issue vinculada, `sleep` real (use timers falsos), rede real fora de `tests/live`.
 
 ## Como testar o 3D

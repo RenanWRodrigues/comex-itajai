@@ -7,6 +7,7 @@
  */
 import 'server-only';
 import { todayLocal } from '@/domain/time';
+import { appNow } from '@/lib/clock';
 import { createDb, resolveDatabaseUrl, type Db, type DbHandle } from './client';
 import { runMigrations } from './migrate';
 import { ports, shipments } from './schema';
@@ -22,12 +23,14 @@ async function prepare(handle: DbHandle): Promise<Db> {
   const [port] = await handle.db.select({ v: ports.locode }).from(ports).limit(1);
   if (!port) await seedReference(handle.db);
   const [ship] = await handle.db.select({ v: shipments.id }).from(shipments).limit(1);
-  if (!ship && process.env.NODE_ENV !== 'production') await seedSimulated(handle.db, { today: todayLocal() });
+  if (!ship && process.env.NODE_ENV !== 'production') await seedSimulated(handle.db, { today: todayLocal(appNow()) });
   return handle.db;
 }
 
 export function getDb(): Promise<Db> {
   if (g.__comexTestDb) return Promise.resolve(g.__comexTestDb);
+  // Under Vitest, never fall back to the developer's database (.data/dev) or a DATABASE_URL: tests use withTestDb.
+  if (process.env.VITEST) return Promise.reject(new Error('getDb() em teste sem banco de teste: use withTestDb/seededApiDb.'));
   if (!g.__comexDb) {
     const handle = createDb(resolveDatabaseUrl());
     const ready = prepare(handle).catch(async (e: unknown) => {

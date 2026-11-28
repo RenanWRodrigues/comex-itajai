@@ -157,7 +157,7 @@ export function createScene(
     }
     return !frozen && (st.spin || !!drag);
   };
-  const loop = createLoop(host, frame, opts.onStats ? { onStats: opts.onStats } : {});
+  const loop = createLoop(host, frame, { ...(opts.onStats ? { onStats: opts.onStats } : {}), always: frozen });
 
   const size = () => {
     ({ W, H } = fitCanvas(host, cv, ctx));

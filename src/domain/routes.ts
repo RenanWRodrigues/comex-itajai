@@ -65,9 +65,28 @@ export function aggregateRoutes(rows: readonly ShipmentRow[], opts: KpiOpts): Ro
   return out.sort((a, b) => b.teus - a.teus || a.port.localeCompare(b.port));
 }
 
-/** Route with the lowest OTD (ties: more TEUs first, then port code). Null when no route has OTD. */
-export function worstRoute(routes: readonly RouteAgg[]): RouteAgg | null {
-  const measured = routes.filter((r) => r.otd !== null);
+/**
+ * Route with the lowest OTD (ties: more TEUs first, then port code), among routes with at least `minN` deliveries
+ * measured (a route with 1 late delivery is not "the worst route"). Null when no route qualifies.
+ */
+export function worstRoute(routes: readonly RouteAgg[], minN = 1): RouteAgg | null {
+  const measured = routes.filter((r) => r.otd !== null && r.otd_n >= minN);
   if (!measured.length) return null;
   return [...measured].sort((a, b) => a.otd! - b.otd! || b.teus - a.teus || a.port.localeCompare(b.port))[0]!;
+}
+
+/** Volume of the period: TEUs and shipments that departed (ATD) in it — the same base as the routes' TEUs. */
+export function departedVolume(rows: readonly ShipmentRow[], opts: Pick<KpiOpts, 'from' | 'to'>): { teus: number; shipments: number } {
+  const departed = rows.filter((r) => inPeriod(r.atd, opts.from, opts.to));
+  return { teus: departed.reduce((a, r) => a + r.teus, 0), shipments: departed.length };
+}
+
+/**
+ * Provenance seal of what is shown (CLAUDE.md rule 6): "sim" when simulated rows are at least half of the rows,
+ * "live" otherwise; null without rows.
+ */
+export function dominantSource(sources: readonly string[]): 'sim' | 'live' | null {
+  if (!sources.length) return null;
+  const sim = sources.filter((s) => s === 'sim').length;
+  return sim * 2 >= sources.length ? 'sim' : 'live';
 }

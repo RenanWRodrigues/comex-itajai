@@ -6,6 +6,7 @@
 import { sql } from 'drizzle-orm';
 import { getDb } from '@/db/app';
 import { defaultFreshSources, freshnessAll, SLA, SOURCE_NAME, type FreshSource } from '@/jobs/freshness';
+import { appNow } from '@/lib/clock';
 import { createLogger } from '@/lib/log';
 
 export const runtime = 'nodejs';
@@ -21,7 +22,7 @@ export type HealthResponse = {
 const NO_STORE = { 'Cache-Control': 'no-store' };
 
 export async function GET(): Promise<Response> {
-  const now = new Date();
+  const now = appNow();
   const checked_at = now.toISOString();
   try {
     const db = await getDb();

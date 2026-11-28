@@ -4,6 +4,7 @@
  * - `ddMatrix`: carrier × month cost in US$ (the 3D bars), by the month of each charged segment's end.
  */
 import { computeContainerDD, tieredCost, type SegmentKind } from './demurrage';
+import { toBrl, type Rate } from './fx';
 import { billedInPeriod } from './kpis/shared';
 import type { ContainerRow, Currency, Instant, KpiOpts, LocalDate } from './types';
 
@@ -111,4 +112,30 @@ export function ddMatrix(rows: readonly (ContainerRow & { carrier_id: string | n
     cells: list,
     other_currency_segments: other,
   };
+}
+
+export type DDCostBrl = {
+  /** Sum in BRL cents of the segments that could be converted. */
+  brl_cents: number;
+  /** Segments with cost but no PTAX on their end date (not in `brl_cents`). */
+  missing_rate: number;
+};
+
+/**
+ * D&D cost of the period in reais (docs/KPIS.md, dd_cost): each charged segment ending in the period converted by
+ * the PTAX selling rate of its end date (the provisional end — today — for open segments). Same segments as dd_cost.
+ */
+export function ddCostBrl(rows: readonly ContainerRow[], opts: KpiOpts, rates: readonly Rate[]): DDCostBrl {
+  let brl = 0;
+  let missing = 0;
+  for (const c of rows) {
+    const dd = computeContainerDD(c, opts.today !== undefined ? { today: opts.today } : {});
+    for (const s of billedInPeriod(dd, opts)) {
+      if (!s.cost_cents) continue;
+      const v = toBrl(s.cost_cents, dd.currency, s.end!, rates);
+      if (v === null) missing++;
+      else brl += v;
+    }
+  }
+  return { brl_cents: brl, missing_rate: missing };
 }

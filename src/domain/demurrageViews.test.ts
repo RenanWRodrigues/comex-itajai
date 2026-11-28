@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compute as ddCost } from './kpis/dd_cost';
-import { ddMatrix, freeTimeList, monthsOf } from './demurrageViews';
+import { ddCostBrl, ddMatrix, freeTimeList, monthsOf } from './demurrageViews';
 import type { ContainerRow } from './types';
 
 const tiers = [{ from: 1, to: null, rate_cents: 10000 }];
@@ -80,5 +80,24 @@ describe('ddMatrix', () => {
   it('meses do período, inclusive virada de ano', () => {
     expect(monthsOf('2025-11-15', '2026-02-01')).toEqual(['2025-11', '2025-12', '2026-01', '2026-02']);
     expect(monthsOf('2026-11-01', '2026-11-30')).toEqual(['2026-11']);
+  });
+});
+
+describe('ddCostBrl', () => {
+  const opts = { from: '2026-11-01', to: '2026-11-30', today: '2026-11-24T09:00:00-03:00' };
+  const closed = box({ container_no: 'A1', discharged_at: '2026-11-01T10:00:00-03:00', gate_out_at: '2026-11-10T09:00:00-03:00', empty_returned_at: '2026-11-12T09:00:00-03:00' }); // US$ 300 ending 10/11
+  it('converte cada segmento pela PTAX da data de fim (ou do último dia útil antes dela)', () => {
+    const rates = [
+      { date: '2026-11-06', sell: 5 },
+      { date: '2026-11-09', sell: 5.5 },
+    ];
+    // 10/11 has no quote yet: uses 09/11 (5,50) → R$ 1.650
+    expect(ddCostBrl([closed], opts, rates)).toEqual({ brl_cents: 165_000, missing_rate: 0 });
+  });
+  it('sem PTAX conta o segmento como faltante; BRL não precisa de cotação; custo zero é ignorado', () => {
+    expect(ddCostBrl([closed], opts, [])).toEqual({ brl_cents: 0, missing_rate: 1 });
+    expect(ddCostBrl([{ ...closed, currency: 'BRL' }], opts, [])).toEqual({ brl_cents: 30_000, missing_rate: 0 });
+    const free = box({ container_no: 'Z', discharged_at: '2026-11-01T10:00:00-03:00', gate_out_at: '2026-11-03T09:00:00-03:00', empty_returned_at: '2026-11-04T09:00:00-03:00' });
+    expect(ddCostBrl([free], opts, [])).toEqual({ brl_cents: 0, missing_rate: 0 });
   });
 });

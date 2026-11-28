@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/_design?static=1');
+  // networkidle: hydrated, so the chart's pointer handlers are attached before the mouse moves.
+  await page.goto('/_design?static=1', { waitUntil: 'networkidle' });
 });
 
 test('tooltip do LineChart fica dentro da área do gráfico, inclusive perto da borda direita', async ({ page }) => {
@@ -9,10 +10,14 @@ test('tooltip do LineChart fica dentro da área do gráfico, inclusive perto da 
   const frame = chart.locator('xpath=..');
   await chart.scrollIntoViewIfNeeded();
   const box = (await chart.boundingBox())!;
-  // Last pixels of the plot area (the SVG keeps a 16 px right margin outside it).
-  await page.mouse.move(box.x + box.width - 20, box.y + box.height / 2);
   const tip = frame.getByRole('tooltip', { includeHidden: true });
-  await expect(tip).toBeVisible();
+  // Last pixels of the plot area (the SVG keeps a 16 px right margin outside it). Retried: on a freshly started dev
+  // server hydration can end after "networkidle", and a move before it has no handler yet.
+  await expect(async () => {
+    await page.mouse.move(box.x + box.width - 40, box.y + box.height / 2);
+    await page.mouse.move(box.x + box.width - 20, box.y + box.height / 2);
+    await expect(tip).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 15_000 });
   await expect(tip).toContainText('OTD:');
   const t = (await tip.boundingBox())!;
   const f = (await frame.boundingBox())!;

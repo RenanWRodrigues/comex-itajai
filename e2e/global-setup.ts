@@ -5,7 +5,7 @@
  * Retries until the server answers, so it works whichever starts first (web server or global setup).
  */
 import type { FullConfig } from '@playwright/test';
-import { ADMIN_ROUTES, ROUTES } from './routes';
+import { ADMIN_ROUTES, DASHBOARD_ROUTES, ROUTES, WARM_APIS } from './routes';
 
 const DEADLINE_MS = 180_000;
 
@@ -34,5 +34,5 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   // prepares the database (migrations + simulated data) before the first test needs it.
   const login = await fetch(new URL('/api/dev/login?role=admin', base), { redirect: 'manual' });
   const cookie = login.headers.get('set-cookie')?.split(';')[0];
-  if (cookie) for (const route of ADMIN_ROUTES) await warm(new URL(route, base), deadline, cookie);
+  if (cookie) for (const route of [...ADMIN_ROUTES, ...DASHBOARD_ROUTES, ...WARM_APIS]) await warm(new URL(route, base), deadline, cookie);
 }

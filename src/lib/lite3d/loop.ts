@@ -36,16 +36,17 @@ export type Loop = {
 export function createLoop(
   host: Element,
   frame: (t: number) => boolean,
-  opts: { onStats?: (s: FrameStats) => void } = {},
+  opts: { onStats?: (s: FrameStats) => void; /** Draw even off screen (static mode: a full-page screenshot never scrolls). */ always?: boolean } = {},
 ): Loop {
   let visible = true;
+  const always = !!opts.always;
   let raf = 0;
   let destroyed = false;
   const meter = createFrameMeter();
 
   const tick = (t: number) => {
     raf = 0;
-    if (destroyed || !visible || document.hidden) return;
+    if (destroyed || (!always && (!visible || document.hidden))) return;
     const t0 = performance.now();
     const more = frame(t);
     meter.add(performance.now() - t0);
@@ -60,7 +61,7 @@ export function createLoop(
     typeof IntersectionObserver === 'undefined'
       ? null
       : new IntersectionObserver((entries) => {
-          visible = entries.some((e) => e.isIntersecting);
+          visible = always || entries.some((e) => e.isIntersecting);
           if (visible) request();
         });
   io?.observe(host);

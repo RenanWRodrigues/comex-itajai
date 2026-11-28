@@ -29,11 +29,12 @@ it('devolve KPIs pedidos com tom pela meta', async () =>
     expect(body.otd.n).toBeGreaterThan(0);
   }));
 
-it('rejeita filtro inválido com 400 em pt-BR', async () => {
-  const res = await GET(apiRequest('/api/kpis?period=7'));
-  expect(res.status).toBe(400);
-  expect((await res.json()).error).toMatch(/período/i);
-});
+it('rejeita filtro inválido com 400 em pt-BR', async () =>
+  withTestDb(async () => {
+    const res = await GET(apiRequest('/api/kpis?period=7'));
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toMatch(/período/i);
+  }));
 
 describe('/api/kpis', () => {
   it('sem sessão → 401', async () => {
@@ -43,10 +44,10 @@ describe('/api/kpis', () => {
   });
 
   it('indicador desconhecido → 400; ids repetidos contam uma vez', async () => {
-    const res = await GET(apiRequest('/api/kpis?ids=otd,nope'));
-    expect(res.status).toBe(400);
-    expect((await res.json()).error).toBe('Indicador desconhecido: nope.');
     await withTestDb(async () => {
+      const res = await GET(apiRequest('/api/kpis?ids=otd,nope'));
+      expect(res.status).toBe(400);
+      expect((await res.json()).error).toBe('Indicador desconhecido: nope.');
       const ok = await (await GET(apiRequest('/api/kpis?ids=otd,otd'))).json();
       expect(Object.keys(ok)).toEqual(['otd']);
     });
