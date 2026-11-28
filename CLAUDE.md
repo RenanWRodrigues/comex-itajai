@@ -4,13 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–07 e 09–11 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
+> **Estado atual:** prompts 00–07 e 09–12 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
 > domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`, cliente HTTP + logger + fixtures
-> + executor de ingestão, conectores Comex Stat, Banco Central e Siscomex). `pnpm ingest --source=comexstat|bcb`
-> funciona; Siscomex roda simulado por padrão (real só pelo usuário, com certificado, na validação). Importação de
-> CSV em `/admin/importar` (login provisório de desenvolvimento até o prompt 19).
+> + executor de ingestão, conectores Comex Stat, Banco Central e Siscomex, importação de CSV, agendamento em
+> `.github/workflows/ingest.yml`, qualidade de dados, frescor e alertas de free time em `src/jobs`).
+> `pnpm ingest --source=comexstat|bcb` funciona; Siscomex roda simulado por padrão (real só pelo usuário, com
+> certificado, na validação). Importação de CSV em `/admin/importar` (login provisório de desenvolvimento até o prompt 19).
 > **Prompt 08 (ANTAQ) adiado**: o download da ANTAQ está fora do ar desde 23/06/2026 (docs/DATA_SOURCES.md §2).
-> Próximo: `prompts/12-ingestao-e-qualidade.md`.
+> Próximo: `prompts/13-api.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,
@@ -45,7 +46,10 @@ pnpm db:generate && pnpm db:migrate   # migrações em drizzle/; sem DATABASE_UR
 pnpm seed:sim            # dados simulados determinísticos (semente 20261124); Postgres remoto só com --allow-remote
 pnpm db:prune --dry-run  # retenção LGPD (DATA_RETENTION_MONTHS, padrão 60); sem --dry-run apaga
 # login de desenvolvimento (até o prompt 19): http://localhost:3000/api/dev/login?role=admin&next=/admin/importar
-pnpm ingest --source=comexstat|antaq|bcb|siscomex|all
+pnpm ingest --source=comexstat|antaq|bcb|siscomex|all [--force]   # --force: Comex Stat mesmo sem atualização nova
+pnpm job:quality         # regras de qualidade + frescor → data_quality_issues
+pnpm job:alerts          # alertas de free time (e-mail Resend / Teams; sem canal configurado só registra no log)
+pnpm job:freshness       # frescor de cada fonte (sai com 1 se alguma atrasou)
 pnpm fixtures:record --source=<fonte>   # grava respostas reais em tests/fixtures (revise antes de commitar)
 ```
 

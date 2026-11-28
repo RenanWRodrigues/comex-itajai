@@ -1,4 +1,4 @@
-// pnpm ingest --source=comexstat|antaq|bcb|siscomex|all [--actor=cron]
+// pnpm ingest --source=comexstat|antaq|bcb|siscomex|all [--actor=cron] [--force]
 // Runs the ingestion jobs (src/jobs/registry.ts) and records each run in ingestion_runs. Exit code 1 if any failed.
 import { isSourceId, SOURCE_IDS } from '../src/jobs/registry';
 import { runAll, runIngest, type RunSummary } from '../src/jobs/runner';
@@ -13,7 +13,7 @@ void main(async () => {
   }
   const { handle, target } = openDb();
   try {
-    const opts = { actor: arg('actor') ?? 'cron' };
+    const opts = { actor: arg('actor') ?? 'cron', force: arg('force') === 'true' };
     const results = source === 'all' ? await runAll(handle.db, opts) : [await runIngest(handle.db, source, opts)];
     console.log(`Ingestão em ${target}:`);
     for (const r of results) {

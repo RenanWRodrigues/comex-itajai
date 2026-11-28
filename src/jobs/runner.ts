@@ -28,6 +28,7 @@ export type RunOpts = {
   actor?: string;
   staleAfterMs?: number;
   signal?: AbortSignal;
+  force?: boolean;
 };
 
 export const STALE_AFTER_MS = 2 * 60 * 60 * 1000;
@@ -70,7 +71,7 @@ export async function runIngest(db: Db, source: SourceId, opts: RunOpts = {}): P
   log.info('ingest.start', { run_id: runId });
 
   try {
-    const result = await job.run({ db, log, now: startedAt, ...(opts.signal ? { signal: opts.signal } : {}) });
+    const result = await job.run({ db, log, now: startedAt, ...(opts.signal ? { signal: opts.signal } : {}), ...(opts.force ? { force: true } : {}) });
     const issues = result.issues ?? [];
     if (issues.length) {
       await db.insert(data_quality_issues).values(

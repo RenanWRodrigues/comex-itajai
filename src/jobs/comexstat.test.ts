@@ -46,7 +46,7 @@ describe('ingestComexStat', () => {
     const n1 = await db.execute('select count(*)::int n from comex_monthly');
     const firstRun = srv.requests.length;
     srv.requests.length = 0;
-    await ingestComexStat(db, { now: '2026-11-24', api: fastApi() });
+    await ingestComexStat(db, { now: '2026-11-24', api: fastApi(), force: true });
     const n2 = await db.execute('select count(*)::int n from comex_monthly');
     expect(n2.rows[0]).toEqual(n1.rows[0]);
     // Second run only re-reads the last 3 months of each scope × flow (2026-08..2026-10).
@@ -69,10 +69,18 @@ describe('ingestComexStat', () => {
     expect(sc.every((r) => r.body.filters[0]!.values.join() === '44')).toBe(true);
   });
 
+  it('sem atualização nova no Comex Stat não consulta nada; --force reprocessa', async () => {
+    await ingestComexStat(db, { now: '2026-11-24', api: fastApi() });
+    srv.requests.length = 0;
+    expect(await ingestComexStat(db, { now: '2026-11-24', api: fastApi() })).toEqual({ rows: 0, issues: [] });
+    expect(srv.requests).toEqual([]);
+    expect((await ingestComexStat(db, { now: '2026-11-24', api: fastApi(), force: true })).rows).toBeGreaterThan(0);
+  });
+
   it('com códigos em cache não refaz a descoberta', async () => {
     await ingestComexStat(db, { now: '2026-11-24', api: fastApi() });
     srv.requests.length = 0;
-    await ingestComexStat(db, { now: '2026-11-24', api: fastApi() });
+    await ingestComexStat(db, { now: '2026-11-24', api: fastApi(), force: true });
     expect(srv.requests.filter((r) => r.body.filters.some((f) => f.filter === 'urf' && f.values.length > 1))).toEqual([]);
   });
 
@@ -110,7 +118,7 @@ describe('ingestComexStat', () => {
       await ingestComexStat(db, { now: '2026-11-24', api: fastApi(), scopes: ['br_country'] });
       const before = await comexRepo(db).rows({ scope: 'br_country', flow: 'export' });
       scale = 2;
-      await ingestComexStat(db, { now: '2026-11-24', api: fastApi(), scopes: ['br_country'] });
+      await ingestComexStat(db, { now: '2026-11-24', api: fastApi(), scopes: ['br_country'], force: true });
       const after = await comexRepo(db).rows({ scope: 'br_country', flow: 'export' });
       expect(after).toHaveLength(before.length);
       const fob = (rows: typeof after, ym: string) => rows.filter((x) => x.ym === ym).reduce((a, x) => a + x.fob_usd, 0);

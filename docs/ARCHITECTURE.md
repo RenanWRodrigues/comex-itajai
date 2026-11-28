@@ -45,16 +45,31 @@ flowchart LR
 Regra verificada por teste de arquitetura (`tests/architecture.test.ts`, ver prompt 01) com `dependency-cruiser`.
 
 ## Fluxo de dados
-1. **Ingestão agendada** (GitHub Actions → `pnpm ingest --source=…`):
-   - Comex Stat: mensal (dados do mês anterior saem no início do mês) → verificar diariamente `/general/dates/updated`.
-   - ANTAQ: base atualizada periodicamente → verificar semanalmente.
-   - BCB PTAX: diário, dias úteis após 13h30.
-   - Siscomex (DUIMP/DU-E da empresa): a cada 30 min em horário comercial, respeitando limites.
-   - ERP/TMS: upload de CSV em `/admin/importar` ou API interna (a definir).
-2. Cada execução grava `ingestion_runs` (fonte, início, fim, linhas, status, erro) e roda as regras de qualidade.
-3. **Leitura**: páginas são Server Components que chamam `src/db/queries/*` diretamente ou `app/api/*` (para filtros
+1. **Ingestão agendada** (`.github/workflows/ingest.yml` → `pnpm ingest --source=…`; cron em UTC, horário de
+   Brasília no comentário; um grupo de `concurrency` por tarefa, então execuções da mesma fonte nunca se sobrepõem):
+   - Comex Stat: diário 07:00 BRT; só ingere se `/general/dates/updated` mudou desde a última carga (`--force` reprocessa).
+   - ANTAQ: segunda-feira 06:00 BRT (conector adiado — download fora do ar, prompt 08).
+   - BCB PTAX: dias úteis 14:00 BRT.
+   - Siscomex (DUIMP/DU-E da empresa): a cada 30 min das 08:00 às 19:00 BRT em dias úteis, só com a variável de
+     repositório `SISCOMEX_ENABLED=true`.
+   - ERP/TMS: upload de CSV em `/admin/importar` (grava `ingestion_runs` com fonte `csv`).
+   - Disparo manual: `workflow_dispatch` com a tarefa (e `force`).
+2. Cada execução grava `ingestion_runs` (fonte, início, fim, linhas, status, erro mascarado); problemas achados
+   durante a ingestão vão para `data_quality_issues` com a fonte da ingestão.
+3. **Qualidade** (`pnpm job:quality`, diário 07:30 BRT; `src/jobs/quality/`): regras com severidade (`error` distorce
+   KPI, `warning` suspeito ou atrasado) — ordem temporal (ATD ≤ ATA ≤ entrega; descarga ≤ saída ≤ devolução do
+   vazio), contêiner sem embarque, duplicidade provável, fatura × demurrage calculada com diferença > 1 dia, valores
+   negativos e fonte atrasada. Cada execução **sincroniza** os problemas abertos da fonte `quality`: o que continua é
+   mantido, o novo é aberto e o que sumiu é resolvido (`resolved_at`) — nada se repete a cada execução.
+4. **Frescor** (`src/jobs/freshness.ts`; `pnpm job:freshness` imprime e sai com 1 se algo atrasou): SLA da última
+   ingestão com sucesso — BCB 1 dia útil (+2 h de folga; feriados não modelados), Comex Stat 40 dias, ANTAQ 120 dias,
+   Siscomex 2 h contadas só no horário comercial, CSV 7 dias.
+5. **Alertas** (`pnpm job:alerts`, de hora em hora): contêineres abertos com free time restante ≤ `ALERT_THRESHOLD`
+   (padrão 3, excedidos incluídos) → uma mensagem por armador e canal (e-mail via Resend, Teams via webhook), com
+   terminal e custo do próximo dia por contêiner; no máximo um alerta por contêiner, canal e dia local
+   (`alerts_sent`). Falha de envio não marca nada: a execução seguinte tenta de novo. Sem canal configurado, só log.
+6. **Leitura**: páginas são Server Components que chamam `src/db/queries/*` diretamente ou `app/api/*` (para filtros
    no cliente). KPIs são calculados em `domain/kpis` sobre linhas filtradas.
-4. **Alertas**: job `alerts:free-time` a cada hora: contêineres com free time ≤ N dias → e-mail/Teams.
 
 ## Modelo de dados (resumo — detalhes em `src/db/schema.ts`)
 

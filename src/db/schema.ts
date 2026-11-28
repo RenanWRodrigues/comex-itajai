@@ -336,11 +336,16 @@ export const data_quality_issues = pgTable(
     entity: text('entity').notNull(), // shipment, container…
     entity_key: text('entity_key'),
     rule: text('rule').notNull(),
+    /** error = wrong data that distorts a KPI; warning = suspicious or late; info = for the record. */
+    severity: text('severity').$type<'error' | 'warning' | 'info'>().notNull().default('warning'),
     message: text('message').notNull(), // pt-BR
     detected_at: ts('detected_at').notNull().defaultNow(),
     resolved_at: ts('resolved_at'),
   },
-  (t) => [index('dq_open_idx').on(t.source).where(sql`${t.resolved_at} is null`)],
+  (t) => [
+    index('dq_open_idx').on(t.source).where(sql`${t.resolved_at} is null`),
+    check('dq_severity', inList('severity', ['error', 'warning', 'info'])),
+  ],
 );
 
 export const alerts_sent = pgTable(

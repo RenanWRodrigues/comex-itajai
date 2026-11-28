@@ -1,0 +1,2 @@
+ALTER TABLE "data_quality_issues" ADD COLUMN "severity" text DEFAULT 'warning' NOT NULL;--> statement-breakpoint
+ALTER TABLE "data_quality_issues" ADD CONSTRAINT "dq_severity" CHECK (severity in ('error', 'warning', 'info'));

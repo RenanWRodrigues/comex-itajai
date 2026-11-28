@@ -22,7 +22,7 @@ export const registry: Registry = {
     id: 'comexstat',
     name: 'Comex Stat (MDIC)',
     available: true,
-    run: (ctx) => ingestComexStat(ctx.db, { log: ctx.log }),
+    run: (ctx) => ingestComexStat(ctx.db, { log: ctx.log, ...(ctx.force ? { force: true } : {}) }),
   },
   antaq: {
     id: 'antaq',

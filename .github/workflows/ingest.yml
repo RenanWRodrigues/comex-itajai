@@ -1,0 +1,110 @@
+# Scheduled ingestion, data quality and free-time alerts (prompt 12, ADR 0003). Cron is UTC; Brasília = UTC−3
+# (no daylight saving since 2019). GitHub may start scheduled runs a few minutes late.
+# Each task has its own concurrency group: a run never overlaps the previous one of the same task.
+name: Ingest
+
+on:
+  schedule:
+    - cron: '0 17 * * 1-5' # bcb: weekdays 14:00 BRT (PTAX closes ~13:00)
+    - cron: '0 10 * * *' # comexstat: daily 07:00 BRT (ingests only when the API's update date changed)
+    - cron: '0 9 * * 1' # antaq: Mondays 06:00 BRT (connector pending — download offline, prompt 08)
+    - cron: '*/30 11-21 * * 1-5' # siscomex: every 30 min 08:00–18:30 BRT, weekdays
+    - cron: '0 22 * * 1-5' # siscomex: 19:00 BRT, weekdays
+    - cron: '30 10 * * *' # quality: daily 07:30 BRT (after Comex Stat)
+    - cron: '15 * * * *' # alerts: hourly at :15
+  workflow_dispatch:
+    inputs:
+      task:
+        description: Tarefa
+        type: choice
+        options: [bcb, comexstat, antaq, siscomex, quality, alerts]
+      force:
+        description: Reprocessar mesmo sem novidade na fonte
+        type: boolean
+        default: false
+
+env:
+  TZ: America/Sao_Paulo
+  LOG_LEVEL: info
+  DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+permissions:
+  contents: read
+
+jobs:
+  bcb:
+    if: github.event.schedule == '0 17 * * 1-5' || inputs.task == 'bcb'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: { group: ingest-bcb, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm ingest --source=bcb ${{ inputs.force && '--force' || '' }}
+
+  comexstat:
+    if: github.event.schedule == '0 10 * * *' || inputs.task == 'comexstat'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency: { group: ingest-comexstat, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm ingest --source=comexstat ${{ inputs.force && '--force' || '' }}
+
+  antaq:
+    if: github.event.schedule == '0 9 * * 1' || inputs.task == 'antaq'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency: { group: ingest-antaq, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm ingest --source=antaq
+
+  siscomex:
+    # Only with the real connector switched on (repository variable SISCOMEX_ENABLED=true).
+    if: vars.SISCOMEX_ENABLED == 'true' && (github.event.schedule == '*/30 11-21 * * 1-5' || github.event.schedule == '0 22 * * 1-5' || inputs.task == 'siscomex')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency: { group: ingest-siscomex, cancel-in-progress: false }
+    env:
+      SISCOMEX_ENABLED: 'true'
+      SISCOMEX_BASE_URL: ${{ vars.SISCOMEX_BASE_URL }}
+      SISCOMEX_ROLE_TYPE: ${{ vars.SISCOMEX_ROLE_TYPE }}
+      SISCOMEX_MAX_RPM: ${{ vars.SISCOMEX_MAX_RPM }}
+      SISCOMEX_ALLOW_PRODUCTION: ${{ vars.SISCOMEX_ALLOW_PRODUCTION }}
+      SISCOMEX_PFX_BASE64: ${{ secrets.SISCOMEX_PFX_BASE64 }}
+      SISCOMEX_PFX_PASSWORD: ${{ secrets.SISCOMEX_PFX_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm ingest --source=siscomex
+
+  quality:
+    if: github.event.schedule == '30 10 * * *' || inputs.task == 'quality'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: { group: job-quality, cancel-in-progress: false }
+    env:
+      SISCOMEX_ENABLED: ${{ vars.SISCOMEX_ENABLED }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm job:quality
+
+  alerts:
+    if: github.event.schedule == '15 * * * *' || inputs.task == 'alerts'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: { group: job-alerts, cancel-in-progress: false }
+    env:
+      ALERT_THRESHOLD: ${{ vars.ALERT_THRESHOLD }}
+      ALERT_EMAIL_FROM: ${{ vars.ALERT_EMAIL_FROM }}
+      ALERT_EMAIL_TO: ${{ vars.ALERT_EMAIL_TO }}
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm job:alerts

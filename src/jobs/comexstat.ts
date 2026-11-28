@@ -116,6 +116,8 @@ export type IngestComexOpts = {
   api?: ComexStatApi;
   log?: Logger;
   scopes?: readonly ComexScope[];
+  /** Ingest even when the API's update date did not change since the last successful run. */
+  force?: boolean;
 };
 
 export async function ingestComexStat(db: Db, opts: IngestComexOpts = {}): Promise<JobResult> {
@@ -126,7 +128,14 @@ export async function ingestComexStat(db: Db, opts: IngestComexOpts = {}): Promi
   const issues: QualityIssue[] = [];
   const onIssue = (i: MapIssue) => issues.push(i);
 
-  let { ym: published } = await api.lastUpdate();
+  const update = await api.lastUpdate();
+  let published = update.ym;
+  // Daily schedule, monthly data: nothing to do while the API's update date is the one already ingested.
+  const seen = await refs.get('meta', 'updated');
+  if (!opts.force && !opts.scopes && seen?.code === update.updated) {
+    log.info('comexstat.unchanged', { updated: update.updated });
+    return { rows: 0, issues: [] };
+  }
   if (opts.now) {
     const cap = (typeof opts.now === 'string' ? opts.now : opts.now.toISOString()).slice(0, 7);
     if (cap < published) published = cap;
@@ -202,6 +211,7 @@ export async function ingestComexStat(db: Db, opts: IngestComexOpts = {}): Promi
       }
     }
   }
+  if (!opts.scopes) await refs.set([{ kind: 'meta', key: 'updated', code: update.updated, label: `Comex Stat atualizado em ${update.updated}` }]);
   return { rows, issues: dedupe(issues) };
 }
 

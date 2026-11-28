@@ -17,6 +17,10 @@
   repetida automaticamente). Erros e logs não carregam token, certificado nem número de DUIMP (mascarado, inclusive
   em URL). `security.test.ts` falha se uma fixture tiver certificado, token ou CNPJ, ou se o código embutir certificado.
   O Claude Code não pode rodar `pnpm ingest --source=siscomex` (`.claude/settings.json`): quem executa é o usuário.
+- **Alertas** (`src/jobs/notify.ts`): `RESEND_API_KEY` e `TEAMS_WEBHOOK_URL` ficam em *secrets* do GitHub Actions;
+  `ALERT_EMAIL_FROM`, `ALERT_EMAIL_TO` e `ALERT_THRESHOLD` em variáveis de repositório. A URL do webhook do Teams
+  carrega o segredo no caminho: o cliente HTTP desse canal não registra nada e o erro diz só o status HTTP. Webhook sem
+  `https://` é recusado. As mensagens levam número de contêiner, armador e terminal — nunca CNPJ nem dado de cliente.
 - **Fixtures**: `pnpm fixtures:record` anonimiza (documentos com o mesmo formato e outros dígitos, e-mails e nomes
   trocados, credenciais removidas) e se recusa a gravar arquivo em que sobrou credencial. Siscomex exige
   `--i-understand-real-data`. Revise sempre antes de commitar.

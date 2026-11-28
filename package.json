@@ -25,6 +25,9 @@
     "seed:sim": "tsx scripts/seed-sim.ts",
     "db:prune": "tsx scripts/prune.ts",
     "ingest": "tsx scripts/ingest.ts",
+    "job:quality": "tsx scripts/job.ts --job=quality",
+    "job:alerts": "tsx scripts/job.ts --job=alerts",
+    "job:freshness": "tsx scripts/job.ts --job=freshness",
     "fixtures:record": "tsx scripts/record-fixtures.ts"
   },
   "dependencies": {

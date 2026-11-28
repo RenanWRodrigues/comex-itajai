@@ -8,5 +8,6 @@ export type SourceId = (typeof SOURCE_IDS)[number];
 /** Rule violation found while ingesting; becomes a row of data_quality_issues. */
 export type QualityIssue = { entity: string; entity_key?: string; rule: string; message: string };
 
-export type JobContext = { db: Db; log: Logger; now: Date; signal?: AbortSignal };
+/** `force`: run even when the source says nothing changed (CLI --force). */
+export type JobContext = { db: Db; log: Logger; now: Date; signal?: AbortSignal; force?: boolean };
 export type JobResult = { rows: number; issues?: QualityIssue[] };

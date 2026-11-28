@@ -15,6 +15,13 @@
       "when": 1795775821361,
       "tag": "0001_comex_scope_and_ref_codes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795784942306,
+      "tag": "0002_quality_severity",
+      "breakpoints": true
     }
   ]
 }
