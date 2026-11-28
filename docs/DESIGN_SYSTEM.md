@@ -48,6 +48,31 @@ Alternativa para relatórios estáticos: `design-reference/assets/fundo-ylumora-
 (números à direita, `tabular-nums`, versão empilhada < 600 px), `Legend`, `Tooltip`, `EmptyState`, `ErrorState`,
 `Skeleton`, `SourceBadge` ("ao vivo" / "referência" / "exemplo"), `Logo` (PNG transparente).
 
+## Gráficos 2D (`src/components/charts`)
+Leitura exata que acompanha cada 3D. Só d3-scale/d3-shape/d3-array (nada de biblioteca de gráficos pronta); catálogo
+com valores fixos em `/_design` ("Gráficos 2D").
+
+| Componente | Para quê | Detalhes |
+|---|---|---|
+| `LineChart` | série temporal (dias "AAAA-MM-DD" ou meses "AAAA-MM") | linha de meta dourada tracejada, marcação de evento, base 100 (`rebase`), tooltip com o ponto mais próximo, legenda em texto com 2+ séries |
+| `BarList` | ranking horizontal | rótulo + nota, valor exato à direita; cor pelo tom ou gradiente da marca |
+| `StackedBar` | participação em uma barra (canais) | legenda com rótulo, % e contagem |
+| `StageBars` | etapas do lead time | média em gradiente + p90 como traço dourado; etapa sem dado mostra "—" |
+| `Gantt` | um embarque por etapa | etapa acima do SLA fica rosa com "+N dias" (`data-late="true"`); etapa em aberto hachurada até agora |
+| `Sparkline` | tendência ao lado do KPI | sem eixos, último ponto marcado |
+| `DonutLite` | participação com **≤ 4 fatias** | acima disso as menores viram "Outros"; número no centro |
+| `DataTable` | tabela ordenável | clique/Enter no cabeçalho (`aria-sort`), números à direita, vazios por último; < 600 px vira blocos e os cabeçalhos ficam como botões de ordenar |
+
+Regras
+- Largura real por `ResizeObserver` (`useWidth`); SVG com `width="100%"` + `viewBox`, então cabe na caixa antes de
+  medir. Abaixo de **520 px**: menos ticks (3 em vez de 6/5) e rótulo das barras acima da trilha (container query).
+- Tooltip sempre dentro da área do gráfico (`placeTooltip`) e `aria-hidden`: os mesmos valores estão no resumo e na
+  tabela ao lado.
+- Todo gráfico é `role="img"` com `aria-label` que resume os valores (primeiro, último, mínimo, máximo, meta,
+  etapas estouradas). Estado vazio com texto, nunca um gráfico em branco nem zeros inventados.
+- Cores pela semântica (classes `good`/`warn`/`bad`/`ref` ou a ordem ciano → violeta → rosa → dourado para séries),
+  sempre com texto junto.
+
 ## Layout
 Largura máx. 1360 px, grade de 12 colunas com `minmax(0,1fr)`, espaçamento 14 px. Cabeçalho (logo + título da
 página) → título-achado (frase com o número principal) → barra de filtros → faixa de KPIs → linhas de cartões.

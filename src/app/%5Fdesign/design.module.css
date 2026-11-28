@@ -15,8 +15,30 @@
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
 }
 
+.r2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .r3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.section {
+  margin: 28px 0 12px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.sparkRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--mut);
 }
 
 .inline {
@@ -50,6 +72,10 @@
 }
 
 @media (max-width: 1080px) {
+  .r2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .r1 {
     grid-template-columns: minmax(0, 1fr);
   }

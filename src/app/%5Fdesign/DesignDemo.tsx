@@ -14,6 +14,7 @@ import { Tooltip } from '@/components/ui/Tooltip';
 import { EmptyState, ErrorState, Skeleton } from '@/components/ui/states';
 import controls from '@/components/ui/controls.module.css';
 import { fmtDate, fmtDays, fmtInt, fmtPct, fmtUsd, fmtBrl } from '@/domain/format';
+import { ChartsDemo } from './ChartsDemo';
 import styles from './design.module.css';
 
 const FLOWS = [
@@ -150,6 +151,9 @@ export function DesignDemo() {
           <Skeleton lines={4} />
         </Card>
       </div>
+
+      <h2 className={styles.section}>Gráficos 2D</h2>
+      <ChartsDemo />
     </DashboardShell>
   );
 }
