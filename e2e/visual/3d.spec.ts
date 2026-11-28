@@ -29,9 +29,9 @@ test('3D estático bate com o snapshot', async ({ page }) => {
   await page.goto('/_3d?static=1');
   await world;
   await page.waitForTimeout(500);
-  await expect(page.getByTestId('globe')).toHaveScreenshot('globe.png', { maxDiffPixelRatio: 0.02 });
-  await expect(page.getByTestId('bars3d')).toHaveScreenshot('bars3d.png', { maxDiffPixelRatio: 0.02 });
-  await expect(page.getByTestId('surface3d')).toHaveScreenshot('surface3d.png', { maxDiffPixelRatio: 0.02 });
+  await expect(page.getByTestId('globe')).toHaveScreenshot('globe.png', { maxDiffPixelRatio: 0.02, stylePath: 'e2e/visual/screenshot.css' });
+  await expect(page.getByTestId('bars3d')).toHaveScreenshot('bars3d.png', { maxDiffPixelRatio: 0.02, stylePath: 'e2e/visual/screenshot.css' });
+  await expect(page.getByTestId('surface3d')).toHaveScreenshot('surface3d.png', { maxDiffPixelRatio: 0.02, stylePath: 'e2e/visual/screenshot.css' });
 });
 
 test('frame médio do globo abaixo de 25 ms', async ({ page }) => {

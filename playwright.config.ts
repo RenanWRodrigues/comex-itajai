@@ -9,6 +9,9 @@ export default defineConfig({
   globalSetup: './e2e/global-setup.ts',
   snapshotPathTemplate: 'e2e/__screenshots__/{testFilePath}/{arg}-{projectName}{ext}',
   fullyParallel: true,
+  // The e2e server is `next dev` (on-demand compile, PGlite in WASM): with three dashboards an /api/* answer can take
+  // over 5 s under parallel load. A longer wait does not hide failures — an element that never shows still fails.
+  expect: { timeout: 15_000 },
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   ...(process.env.CI ? { workers: 2 } : {}),

@@ -11,6 +11,6 @@ for (const [width, height] of [
     await page.goto('/_design?static=1', { waitUntil: 'networkidle' });
     const charts = page.getByTestId('charts-demo');
     await charts.scrollIntoViewIfNeeded();
-    await expect(charts).toHaveScreenshot(`charts-${width}.png`, { maxDiffPixelRatio: 0.02, timeout: 15_000 });
+    await expect(charts).toHaveScreenshot(`charts-${width}.png`, { maxDiffPixelRatio: 0.02, stylePath: 'e2e/visual/screenshot.css', timeout: 15_000 });
   });
 }

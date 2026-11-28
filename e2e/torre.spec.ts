@@ -59,7 +59,7 @@ test('filtrar não recria o canvas 3D', async ({ page }) => {
   await page.locator('[data-testid="globe"] canvas').evaluate((c) => c.setAttribute('data-probe', '1'));
   await page.getByRole('button', { name: 'Importação' }).click();
   await expect(page).toHaveURL(/flow=import/);
-  await expect(page.getByRole('status').filter({ hasText: 'Atualizando' })).toHaveCount(0);
+  await expect(page.getByRole('status').filter({ hasText: 'Atualizando' })).toHaveCount(0, { timeout: 15_000 });
   await expect(page.locator('[data-testid="globe"] canvas[data-probe="1"]')).toHaveCount(1);
 });
 

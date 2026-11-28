@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildHeadline, periodLabel, routeLede, worstRoute } from './headline';
+import { buildHeadline, periodLabel, routeLede, worstRoute, tradeHeadline, ytdText, portHeadline } from './headline';
 import type { RouteAgg } from './routes';
 
 it('monta o achado com OTIF e demurrage em pt-BR', () => {
@@ -57,5 +57,37 @@ describe('routeLede', () => {
   });
   it('worstRoute é reexportado aqui para a página', () => {
     expect(worstRoute([route({ port: 'A', otd: 0.9 }), route({ port: 'B', otd: 0.5 })])!.port).toBe('B');
+  });
+});
+
+describe('tradeHeadline', () => {
+  const base = { flow: 'import' as const, fob: 210e9, shareItajai: 0.032, leader: 'China', periodText: 'jan–out/2026' };
+  it('URF Itajaí: participação no Brasil e o maior parceiro', () => {
+    expect(tradeHeadline({ ...base, recorte: 'urf-itajai' })).toEqual({ title: 'Itajaí responde por 3,2% das importações do Brasil; China lidera', highlight: '3,2%' });
+  });
+  it('outros recortes: valor do período; plural para os municípios; exportação', () => {
+    expect(tradeHeadline({ ...base, recorte: 'brasil' })).toEqual({ title: 'O Brasil importou US$ 210 bi em jan–out/2026; China lidera', highlight: 'US$ 210 bi' });
+    expect(tradeHeadline({ ...base, recorte: 'municipios', flow: 'export', fob: 3.4e9, leader: null }).title).toBe('Itajaí e Navegantes exportaram US$ 3,4 bi em jan–out/2026');
+    expect(tradeHeadline({ ...base, recorte: 'urf-itajai', shareItajai: null }).title).toBe('O porto de Itajaí (URF) importou US$ 210 bi em jan–out/2026; China lidera');
+  });
+  it('sem dados', () => {
+    expect(tradeHeadline({ ...base, recorte: 'sc', fob: null })).toEqual({ title: 'Sem dados do Comex Stat para Santa Catarina em jan–out/2026', highlight: null });
+    expect(tradeHeadline({ ...base, recorte: 'brasil', fob: null }).title).toBe('Sem dados do Comex Stat para o Brasil em jan–out/2026');
+  });
+  it('ytdText', () => {
+    expect(ytdText(2026, 10)).toBe('jan–out/2026');
+    expect(ytdText(2026, 1)).toBe('jan/2026');
+  });
+});
+
+describe('portHeadline', () => {
+  it('compara os dois últimos meses com dados', () => {
+    expect(portHeadline([{ ym: '2026-09', wait_hours: 12 }, { ym: '2026-10', wait_hours: 18.2 }])).toEqual({ title: 'Espera média para atracar em Itajaí subiu para 18 h em outubro', highlight: '18 h' });
+    expect(portHeadline([{ ym: '2026-09', wait_hours: 20 }, { ym: '2026-10', wait_hours: null }, { ym: '2026-11', wait_hours: 9 }])!.title).toBe('Espera média para atracar em Itajaí caiu para 9 h em novembro');
+    expect(portHeadline([{ ym: '2026-09', wait_hours: 10 }, { ym: '2026-10', wait_hours: 10.2 }])!.title).toContain('ficou em 10 h');
+  });
+  it('menos de dois meses com dados → null', () => {
+    expect(portHeadline([{ ym: '2026-10', wait_hours: 10 }])).toBeNull();
+    expect(portHeadline([])).toBeNull();
   });
 });

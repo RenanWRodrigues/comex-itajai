@@ -7,6 +7,7 @@ import * as transitReal from './transit_real';
 import * as transitDeviation from './transit_deviation';
 import * as leadTime from './lead_time';
 import * as berthWait from './berth_wait';
+import * as berthStay from './berth_stay';
 import * as dwellTime from './dwell_time';
 import * as clearanceTime from './clearance_time';
 import * as stageBreakdown from './stage_breakdown';
@@ -35,6 +36,7 @@ export const kpis = {
   transit_deviation: transitDeviation,
   lead_time: leadTime,
   berth_wait: berthWait,
+  berth_stay: berthStay,
   dwell_time: dwellTime,
   clearance_time: clearanceTime,
   stage_breakdown: stageBreakdown,

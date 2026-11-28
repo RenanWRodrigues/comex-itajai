@@ -8,8 +8,8 @@ const dir = join(process.cwd(), 'src', 'domain', 'kpis');
 const doc = readFileSync(join(process.cwd(), 'docs', 'KPIS.md'), 'utf8');
 
 describe('registry de KPIs', () => {
-  it('tem os 25 KPIs pedidos, cada um com arquivo próprio e teste', () => {
-    expect(kpiIds).toHaveLength(25);
+  it('tem os 26 KPIs (25 do prompt 04 + tempo atracado), cada um com arquivo próprio e teste', () => {
+    expect(kpiIds).toHaveLength(26);
     const files = new Set(readdirSync(dir));
     for (const id of kpiIds) {
       expect(files.has(`${id}.ts`), `${id}.ts`).toBe(true);

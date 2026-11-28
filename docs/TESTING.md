@@ -39,6 +39,11 @@
   migrado e semeado por `src/db/app.ts`) e `APP_NOW=2026-11-24T12:00:00-03:00` (relógio da aplicação no dia da
   semente: os screenshots dos painéis não mudam com a data). O aquecimento (`e2e/global-setup.ts`) abre também as
   rotas de admin e os painéis já logado, o que prepara o banco.
+- Screenshots (`e2e/visual`): `stylePath: 'e2e/visual/screenshot.css'` esconde o selo de ferramentas do `next dev`
+  (não é nossa interface e a contagem de "issues" varia na partida fria); erros de console são verificados nos specs
+  funcionais. `--update-snapshots` só regrava imagens que falham a comparação — diferença abaixo da tolerância (2%)
+  mantém a antiga; para refazer de verdade, apague a pasta da spec antes. Coloque o arquivo antes da flag:
+  `pnpm test:visual e2e/visual/paginas.spec.ts --update-snapshots`.
 - Painéis com 3D fora da tela: em `?static=1` o motor desenha mesmo sem o canvas estar visível (screenshot de página
   inteira não rola a página).
 - Proibido: `.only`, `.skip` sem issue vinculada, `sleep` real (use timers falsos), rede real fora de `tests/live`.

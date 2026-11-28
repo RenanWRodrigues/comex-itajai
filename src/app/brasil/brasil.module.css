@@ -1,0 +1,74 @@
+/* /brasil and /porto: KPI strip and the extra row; the rest of the grid comes from ../tower.module.css. */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: var(--gap);
+}
+.kpis5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.r4 {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+.r2eq {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ports {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 14px;
+  color: var(--mut);
+}
+.ports legend {
+  float: left;
+  margin-right: 6px;
+  padding: 0;
+  color: var(--mut);
+}
+.ports label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ports input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cy);
+}
+.ports input:focus-visible {
+  outline: 2px solid var(--cy);
+  outline-offset: 2px;
+}
+
+.notice {
+  margin-bottom: var(--gap);
+}
+
+@media (max-width: 1240px) {
+  .kpis,
+  .kpis5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1080px) {
+  .r4,
+  .r2eq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .kpis,
+  .kpis5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

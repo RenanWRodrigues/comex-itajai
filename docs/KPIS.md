@@ -22,6 +22,7 @@ Convenções gerais
 | `transit_deviation` | Desvio de trânsito | `transit_real − contract_transit_days` |
 | `lead_time` | Lead time porta a porta | `delivered_at − atd` |
 | `berth_wait` | Espera para atracação | `berthed_at − ata` (ANTAQ ou evento do terminal) |
+| `berth_stay` | Tempo atracado | `unberthed_at − berthed_at` (ANTAQ) |
 | `dwell_time` | Permanência no terminal | `gate_out_at − discharged_at` |
 | `clearance_time` | Desembaraço | `released_at − registered_at` (DUIMP/DI/DU-E) |
 | `stage_breakdown` | Etapas | trânsito (atd→ata) · espera (ata→berthed) · descarga (berthed→discharged) · registro (discharged→registered) · parametrização (registered→channel_at) · liberação (channel_at→released) · retirada (released→gate_out) · entrega (gate_out→delivered) |
@@ -78,6 +79,7 @@ Nível de serviço
 Prazos
 - Tempo decorrido real em dias fracionários (horas ÷ 24), não dias de calendário: 54 h = 2,25 dias (C1).
 - Data de referência = **fim** do intervalo (trânsito → `ata`, lead time → `delivered_at`, espera → `berthed_at`,
+  tempo atracado → `unberthed_at`,
   permanência → `gate_out_at`, desembaraço → `released_at`; em `stage_breakdown`, o fim de cada etapa).
 - p90 por interpolação linear entre posições vizinhas (como PERCENTIL.INC do Excel).
 - Linha com o fim no período mas sem o início sai da média e é contada em `detail.missing` (vira

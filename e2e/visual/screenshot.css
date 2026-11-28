@@ -1,0 +1,5 @@
+/* Applied only while taking visual baselines: hide Next's dev-tools badge (not our UI; its issue count varies with
+   the dev server's cold start). Console errors are asserted by the functional specs instead. */
+nextjs-portal {
+  display: none !important;
+}

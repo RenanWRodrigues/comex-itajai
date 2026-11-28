@@ -195,6 +195,8 @@ Filtros comuns (`_lib/filters.ts`, Zod): `flow` (`import`|`export`), `period` (`
 | `/api/comex/breakdown` | `scope`, `by` (`country`\|`sh4`\|`via`\|`uf`\|`urf`\|`municipality`), `limit` (1–50) | FOB por dimensão com participação e "outros" |
 | `/api/port-calls/summary` | `by` (`month`\|`terminal`) | escalas, carga (t) e espera para atracação |
 | `/api/torre` | `flow`, `period` (30\|90\|180), `carrier` | tudo o que a torre de controle (`/`) mostra, de `db/queries/tower.ts`: 8 KPIs (+ demurrage em R$ e volume), rotas, matriz 6 meses, 9 alertas, etapas, canais, armadores e selo de fonte |
+| `/api/brasil` | `flow`, `recorte` (`brasil`\|`sc`\|`urf-itajai`\|`municipios`), `ano`, `mes`, `sh2` | tudo de `/brasil` (`db/queries/brasil.ts`): KPIs, parceiros com variação, série com o ano anterior, superfície mês × país, preço × volume |
+| `/api/porto` | `meses` (6\|12\|24), `portos` (lista de UN/LOCODE; vazio = só Itajaí) | tudo de `/porto` (`db/queries/porto.ts`): células porto × mês, KPIs do complexo, ranking do Sul |
 | `/api/health` | — (**pública**) | banco ok? e frescor por fonte (status, última ingestão, prazo); 503 se o banco cair; `no-store` |
 
 - `scope` (Comex Stat): `brasil` → `br_country`, `sc` → `sc_country`, `itajai` (padrão) → `urf_detail`, `municipio`
@@ -206,6 +208,21 @@ Filtros comuns (`_lib/filters.ts`, Zod): `flow` (`import`|`export`), `period` (`
   Components) chamam direto — página e API sempre mostram os mesmos números.
 - Relógio: `appNow()` (`src/lib/clock.ts`). Fora de produção, `APP_NOW` fixa o "agora" (o Playwright usa
   `2026-11-24T12:00:00-03:00`, o dia da semente), então períodos e screenshots não mudam com a data.
+
+### Comércio exterior (`/brasil`)
+Uma linha do Comex Stat por recorte (`brasil` → `br_country`, `sc` → `sc_country`, `urf-itajai` → `urf_detail`,
+`municipios` → `city_detail`), do 1º de janeiro até o mês escolhido (padrão: o último publicado), comparado com os
+mesmos meses do ano anterior. Globo de parceiros com arcos a partir de Santos (Brasil) ou Itajaí (demais), cor pela
+variação anual (±5% = estável; centróides em `components/charts3d/countryCentroids.ts`); superfície mês × 12 maiores
+países; preço × volume dos 10 maiores SH4 (ou países, nos recortes sem produto). Dados só da ingestão real do Comex
+Stat (decisão de 28/11/2026): sem ingestão, a página mostra o estado vazio explicando o motivo.
+
+### Porto (`/porto`)
+Atracações da ANTAQ (`port_calls`) de Itajaí e dos portos de comparação (Navegantes, Itapoá, São Francisco do Sul,
+Imbituba, Paranaguá, Rio Grande) nos últimos 6/12/24 meses: barras 3D porto × mês da espera média (h) com a tabela
+equivalente, série de espera e tempo atracado de Itajaí, movimentação mensal e ranking do Sul. KPIs do complexo
+Itajaí + Navegantes. Sem simulação: enquanto a ANTAQ estiver fora do ar (prompt 08), a página explica e mostra "—".
+O filtro de tipo de navegação do prompt fica para quando o conector existir (`port_calls` ainda não tem o campo).
 
 ### Torre de controle (`/`)
 Server Component lê a sessão (sem sessão: cartão "Entre para ver a torre"; em desenvolvimento, botão do login de
