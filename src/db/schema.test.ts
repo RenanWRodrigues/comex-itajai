@@ -18,8 +18,9 @@ it('withTestDb entrega um banco novo e sempre o fecha, mesmo com erro', async ()
     }),
   ).rejects.toThrow('falhou');
   expect(client!.closed).toBe(true);
-  const n = await withTestDb(async (db) => (await db.execute(`select count(*)::int as n from users`)).rows[0] as { n: number });
-  expect(n.n).toBe(0); // no state leaks between databases
+  // no state leaks between databases (each one only has the two TEST_SESSIONS users)
+  const n = await withTestDb(async (db) => (await db.execute(`select count(*)::int as n from users where email = 'a@exemplo.com'`)).rows[0] as { n: number });
+  expect(n.n).toBe(0);
 });
 
 describe('restrições do schema', () => {

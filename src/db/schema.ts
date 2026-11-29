@@ -365,14 +365,65 @@ export const alerts_sent = pgTable(
   (t) => [unique('alerts_once_a_day').on(t.container_no, t.kind, t.channel, t.sent_on)],
 );
 
+/**
+ * People who can sign in (prompt 19, Auth.js). Property names `emailVerified` and `image` are the ones the Auth.js
+ * Drizzle adapter reads; `role` is ours (viewer | admin).
+ */
 export const users = pgTable(
   'users',
   {
     id: uuid('id').primaryKey().defaultRandom(),
     email: text('email').notNull().unique(),
     name: text('name'),
+    emailVerified: ts('email_verified'),
+    image: text('image'),
     role: text('role').$type<'viewer' | 'admin'>().notNull().default('viewer'),
     created_at: createdAt(),
   },
   () => [check('users_role', inList('role', ['viewer', 'admin']))],
+);
+
+/** OAuth accounts of the Auth.js adapter (unused by the e-mail login, required by the adapter). */
+export const accounts = pgTable(
+  'accounts',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    type: text('type').notNull(),
+    provider: text('provider').notNull(),
+    providerAccountId: text('provider_account_id').notNull(),
+    refresh_token: text('refresh_token'),
+    access_token: text('access_token'),
+    expires_at: integer('expires_at'),
+    token_type: text('token_type'),
+    scope: text('scope'),
+    id_token: text('id_token'),
+    session_state: text('session_state'),
+  },
+  (t) => [primaryKey({ columns: [t.provider, t.providerAccountId] })],
+);
+
+/** Database sessions (Auth.js): the cookie holds only the random token; expiry and user come from here. */
+export const sessions = pgTable(
+  'sessions',
+  {
+    sessionToken: text('session_token').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    expires: ts('expires').notNull(),
+  },
+  (t) => [index('sessions_user_idx').on(t.userId)],
+);
+
+/** One-time tokens of the magic links (Auth.js stores them hashed). */
+export const verification_tokens = pgTable(
+  'verification_tokens',
+  {
+    identifier: text('identifier').notNull(),
+    token: text('token').notNull(),
+    expires: ts('expires').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.identifier, t.token] })],
 );

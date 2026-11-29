@@ -1,12 +1,11 @@
 import type { Page } from '@playwright/test';
 
-const BASE_URL = process.env.PLAYWRIGHT_BASE_URL ?? 'http://localhost:3000';
-
 /**
- * Logs in with the development login (provisional until prompt 19: Auth.js) by setting its session cookie directly.
- * No navigation: going through /api/dev/login redirected to "/", a heavy dashboard, and the test's next goto aborted
- * that load. The cookie is what /api/dev/login sets (httpOnly, lax, path "/").
+ * Logs in as `role` with a REAL Auth.js database session created directly in the test server's database
+ * (/api/dev/login, development only). Uses the page's request context, so the session cookie lands in the browser
+ * context without navigating (navigating there redirected to a heavy dashboard the next goto would abort).
  */
 export async function loginAs(page: Page, role: 'admin' | 'viewer'): Promise<void> {
-  await page.context().addCookies([{ name: 'comex_dev_user', value: role, url: BASE_URL, httpOnly: true, sameSite: 'Lax' }]);
+  const res = await page.request.get(`/api/dev/login?role=${role}&next=/api/health`, { maxRedirects: 0 });
+  if (res.status() !== 307 && res.status() !== 302) throw new Error(`Login de desenvolvimento falhou: HTTP ${res.status()}`);
 }

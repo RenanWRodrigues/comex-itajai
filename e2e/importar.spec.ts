@@ -18,10 +18,10 @@ test('usuário sem papel admin não acessa', async ({ page }) => {
   await expect(page).toHaveURL(/acesso-negado/);
 });
 
-test('sem login também não acessa', async ({ page }) => {
+test('sem login vai para /login e volta ao importador depois', async ({ page }) => {
   await page.goto('/admin/importar');
-  await expect(page).toHaveURL(/acesso-negado/);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Acesso negado');
+  await expect(page).toHaveURL(/\/login\?next=%2Fadmin%2Fimportar/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Entre com o e-mail da empresa');
 });
 
 test('arquivo com erro mostra linha e motivo e só importa as válidas com confirmação', async ({ page }) => {

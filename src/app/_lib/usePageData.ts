@@ -23,6 +23,8 @@ export function usePageData<D, F>(initial: D, initialFilters: F, api: string, qu
       setStatus('loading');
       try {
         const res = await fetch(`${api}${query(f)}`, { signal: ac.signal, headers: { accept: 'application/json' } });
+        // A newer request already owns the state: a late answer of this one (even a 401) must not overwrite it.
+        if (ac.signal.aborted) return;
         if (res.status === 401) {
           setStatus('unauthorized');
           return;

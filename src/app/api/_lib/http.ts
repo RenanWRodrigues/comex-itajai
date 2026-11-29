@@ -40,7 +40,7 @@ export function apiHandler(handler: (ctx: ApiContext) => Promise<unknown>) {
   return async (req: Request): Promise<Response> => {
     const url = new URL(req.url);
     try {
-      const user = requireUser(req);
+      const user = await requireUser(req, getDb);
       if (!user) return errorResponse(401, 'Faça login para acessar os dados.');
       const body = await handler({ req, url, db: await getDb(), user, now: appNow() });
       return json(body);

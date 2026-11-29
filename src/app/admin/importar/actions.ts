@@ -41,7 +41,7 @@ async function validateOnServer(kind: ImportKind, text: string) {
 }
 
 export async function previewImport(kind: string, text: string): Promise<Preview | ActionError> {
-  await requireAdmin();
+  await requireAdmin('/admin/importar');
   const bad = checkInput(kind, text);
   if (bad) return bad;
   const { result } = await validateOnServer(kind as ImportKind, text);
@@ -60,7 +60,7 @@ export async function previewImport(kind: string, text: string): Promise<Preview
 
 /** `onlyValid`: the user confirmed importing the valid lines and discarding the ones with errors. */
 export async function runImport(kind: string, text: string, onlyValid: boolean): Promise<ImportDone | ActionError> {
-  const user = await requireAdmin();
+  const user = await requireAdmin('/admin/importar');
   const bad = checkInput(kind, text);
   if (bad) return bad;
   const { db, result } = await validateOnServer(kind as ImportKind, text);

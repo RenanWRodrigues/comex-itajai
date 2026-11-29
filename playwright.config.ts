@@ -42,7 +42,7 @@ export default defineConfig({
           url: baseURL,
           // Fresh in-memory database per run: migrated and seeded by src/db/app.ts on first use.
           // APP_NOW fixes the app clock to the seed's day: dashboards (and their screenshots) are the same on any date.
-          env: { DATABASE_URL: 'pglite://memory', APP_NOW: '2026-11-24T12:00:00-03:00' },
+          env: { DATABASE_URL: 'pglite://memory', APP_NOW: '2026-11-24T12:00:00-03:00', ALLOWED_EMAIL_DOMAINS: 'empresa.com.br' },
           reuseExistingServer: !process.env.CI,
           timeout: 120_000,
         },

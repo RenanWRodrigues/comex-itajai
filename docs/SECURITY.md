@@ -32,14 +32,25 @@
   `DATABASE_URL`; sem ela usam o PGlite local `.data/dev` (fora do git). `seed:sim` recusa Postgres remoto sem
   `--allow-remote`, para dados simulados não irem à produção por engano. Erros de consulta mostram só o motivo do
   banco, nunca os valores gravados.
-- **Acesso ao app**: Auth.js com login por e-mail (link mágico) + lista de domínios permitidos (`ALLOWED_EMAIL_DOMAINS`);
-  rotas `/admin/*` exigem papel `admin`.
+- **Acesso ao app** (prompt 19): Auth.js v5 (`src/auth.ts`) com login por e-mail (link mágico via Resend, válido por
+  15 min, uso único) e **sessões no banco** (`sessions`; o cookie `authjs.session-token` guarda só um token aleatório,
+  httpOnly, SameSite=Lax, 30 dias). Só entram e-mails dos domínios de `ALLOWED_EMAIL_DOMAINS` (domínio exato; vazio =
+  ninguém, *fail closed*); `ADMIN_EMAILS` viram `admin` no primeiro login, o resto `viewer` (papel na tabela `users`).
+  O `middleware.ts` só faz a checagem otimista (sem cookie → `/login` ou 401); páginas, APIs e o CSV validam o token na
+  tabela `sessions` a cada pedido (`db/repos/sessions.ts`), então cookie vencido ou forjado não dá acesso. `/admin/*`
+  exige `admin`. Públicos: `/login`, `/api/auth/*`, `/api/health`, assets. Variáveis só do servidor: `AUTH_SECRET`
+  (obrigatória em produção), `AUTH_RESEND_KEY`, `AUTH_EMAIL_FROM`, `ALLOWED_EMAIL_DOMAINS`, `ADMIN_EMAILS`. Sem
+  `AUTH_RESEND_KEY` fora de produção, o link vai para o log do servidor.
+- **"Rodar agora"** (`/fontes`, só admin, conferido de novo na server action): dispara o workflow pela API do GitHub
+  com `GITHUB_DISPATCH_TOKEN` (permissão só de Actions do repositório), `GITHUB_REPOSITORY` e `GITHUB_DISPATCH_REF`.
+  O token nunca vai ao navegador; a resposta mostra só uma mensagem e o status HTTP.
 - **Cabeçalhos**: CSP restritiva (sem `unsafe-eval`), `frame-ancestors 'none'`, HSTS.
 - **Uploads CSV** (`/admin/importar`, prompt 11): limite 10 MB (conferido no navegador e no servidor), validação Zod
   linha a linha **refeita no servidor** antes de gravar, gravação em transação (tudo ou nada), registro em
   `ingestion_runs` (`source='csv'`, usuário). Células de texto que começam com `=`, `+`, `-`, `@`, tab ou CR ganham um
   apóstrofo na frente (nunca viram fórmula ao reabrir em planilha). Erros gravados passam pelo mascaramento.
-- **Login provisório** (até o prompt 19): `/api/dev/login?role=admin|viewer` grava um cookie de sessão de
-  desenvolvimento; **não existe em produção** (404) e pode ser desligado com `DEV_LOGIN=off`. Em produção, até o
-  Auth.js, ninguém entra em `/admin/*`. O parâmetro `next` só aceita caminhos do próprio app (sem redirecionamento aberto).
+- **Login de desenvolvimento**: `/api/dev/login?role=admin|viewer` abre uma sessão Auth.js de verdade para
+  `admin@exemplo.dev`/`viewer@exemplo.dev`, sem e-mail; `/api/dev/fixtures` grava cenários de teste (só admin). Os dois
+  **não existem em produção** (404) e podem ser desligados com `DEV_LOGIN=off`. O parâmetro `next` só aceita caminhos
+  do próprio app (sem redirecionamento aberto).
 - **Dependências**: `pnpm audit` no CI; Renovate semanal.

@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic';
 
 /** Upload of the company's ERP/TMS data (prompt 11). Admin only. */
 export default async function ImportPage() {
-  const user = await requireAdmin();
+  const user = await requireAdmin('/admin/importar');
   const db = await getDb();
   const total = async (t: typeof shipments | typeof containers | typeof customs_declarations | typeof demurrage_invoices) =>
     (await db.select({ n: count() }).from(t))[0]!.n;

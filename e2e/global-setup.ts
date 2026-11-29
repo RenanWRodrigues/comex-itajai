@@ -11,21 +11,40 @@ import { ADMIN_ROUTES, DASHBOARD_ROUTES, ROUTES, WARM_APIS } from './routes';
 // first compile takes several seconds; 180 s stopped being enough once the six dashboards existed (prompt 18).
 const DEADLINE_MS = 420_000;
 
-async function warm(url: URL, deadline: number, cookie?: string): Promise<void> {
+/**
+ * Requests `url` until it answers 2xx. `session` gives the current dev-login cookie; on 401/403 it is renewed and the
+ * request retried: `next dev` restarts itself when it nears its memory limit ("approaching the used memory
+ * threshold"), and with DATABASE_URL=pglite://memory the restart wipes the database, sessions included.
+ */
+async function warm(url: URL, deadline: number, session?: { cookie: () => string; renew: () => Promise<void> }): Promise<void> {
+  let renewals = 0;
   for (;;) {
     try {
       const res = await fetch(url, {
         signal: AbortSignal.timeout(Math.max(1, deadline - Date.now())),
-        ...(cookie ? { headers: { cookie } } : {}),
+        ...(session ? { headers: { cookie: session.cookie() } } : {}),
       });
       await res.arrayBuffer();
       if (res.ok) return;
+      if (session && (res.status === 401 || res.status === 403)) {
+        if (++renewals > 3) throw Object.assign(new Error(`HTTP ${res.status} em ${url.pathname} mesmo com login novo`), { fatal: true });
+        await session.renew();
+        continue;
+      }
       throw new Error(`HTTP ${res.status}`);
     } catch (e) {
+      if ((e as { fatal?: boolean }).fatal) throw e;
       if (Date.now() >= deadline) throw new Error(`Aquecimento de ${url.pathname} falhou: ${(e as Error).message}`);
       await new Promise((r) => setTimeout(r, 1000));
     }
   }
+}
+
+async function devLogin(base: string): Promise<string> {
+  const login = await fetch(new URL('/api/dev/login?role=admin', base), { redirect: 'manual' });
+  const cookie = login.headers.get('set-cookie')?.split(';')[0];
+  if (!cookie) throw new Error(`Login de desenvolvimento sem cookie (HTTP ${login.status})`);
+  return cookie;
 }
 
 export default async function globalSetup(config: FullConfig): Promise<void> {
@@ -34,7 +53,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
   for (const route of ROUTES) await warm(new URL(route, base), deadline);
   // Admin pages: log in with the dev login (no redirect following, to keep the cookie) and open them, which also
   // prepares the database (migrations + simulated data) before the first test needs it.
-  const login = await fetch(new URL('/api/dev/login?role=admin', base), { redirect: 'manual' });
-  const cookie = login.headers.get('set-cookie')?.split(';')[0];
-  if (cookie) for (const route of [...ADMIN_ROUTES, ...DASHBOARD_ROUTES, ...WARM_APIS]) await warm(new URL(route, base), deadline, cookie);
+  let cookie = await devLogin(base);
+  const session = { cookie: () => cookie, renew: async () => void (cookie = await devLogin(base)) };
+  for (const route of [...ADMIN_ROUTES, ...DASHBOARD_ROUTES, ...WARM_APIS]) await warm(new URL(route, base), deadline, session);
 }

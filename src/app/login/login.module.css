@@ -1,0 +1,48 @@
+.wrap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  max-width: 900px;
+}
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 14px;
+  align-items: end;
+}
+/* Label above the field (the shared .field is a row: "E-mail" wrapped to two lines beside the input).
+   `.form > .field`: more specific than controls.module.css, whatever order the two sheets load in. */
+.form > .field {
+  display: grid;
+  align-items: stretch;
+  gap: 6px;
+  min-width: 0;
+}
+.email {
+  width: 100%;
+  min-width: 0;
+}
+.error {
+  margin: 0 0 12px;
+  color: var(--bad-ink);
+}
+.ok {
+  margin: 0 0 12px;
+  color: var(--cy);
+}
+.devLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

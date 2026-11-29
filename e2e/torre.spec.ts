@@ -71,15 +71,3 @@ test('sem violações sérias de acessibilidade (logado)', async ({ page }) => {
   const r = await new AxeBuilder({ page }).analyze();
   expect(r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
 });
-
-test('sem sessão mostra o convite para entrar e o login de desenvolvimento volta aos filtros', async ({ browser }) => {
-  // New context: two full renders of the tower (sign-in card, then the dashboard after the redirect).
-  test.setTimeout(90_000);
-  const page = await (await browser.newContext()).newPage();
-  await page.goto('/?flow=import');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Entre para ver a torre de controle');
-  await page.getByRole('link', { name: 'Entrar como leitor' }).click();
-  await expect(page).toHaveURL(/\/\?flow=import$/);
-  await expect(page.locator('[data-kpi]')).toHaveCount(8, { timeout: 15_000 });
-  await expect(page.getByRole('group', { name: 'Fluxo' }).getByRole('button', { name: 'Importação' })).toHaveAttribute('aria-pressed', 'true');
-});

@@ -33,9 +33,15 @@
   usam `seededApiDb()` (um banco com a simulação por arquivo); `apiRequest(path, role)` manda o cookie do login de
   desenvolvimento (`null` = sem sessão) e `installBrokenDb(msg)` simula banco quebrado para os caminhos 500/503
   (`src/app/api/_lib/testing`). `server-only` vira módulo vazio no Vitest (alias em `vitest.config.mts`).
-- E2E com login: `loginAs(page, 'admin' | 'viewer')` (`e2e/auth.ts`) grava o cookie do login provisório de
-  desenvolvimento direto no contexto, sem navegar (passar por `/api/dev/login` redirecionava para `/`, que é pesado, e
-  o `goto` seguinte abortava). O servidor do Playwright usa `DATABASE_URL=pglite://memory` (banco novo por rodada,
+- `next dev` nos e2e: `next.config.ts` mantém todas as rotas compiladas (`onDemandEntries`); o padrão (5 rotas, 60 s)
+  recompilava páginas e APIs no meio dos testes (esperas de 15 s batiam em recompilações de 17–40 s). Se o Next se
+  reiniciar perto do limite de memória ("approaching the used memory threshold"), o banco `pglite://memory` volta vazio e
+  as sessões somem: o aquecimento (`e2e/global-setup.ts`) refaz o login nesse caso, e cada teste chama `loginAs` de novo.
+- E2E com login: `loginAs(page, 'admin' | 'viewer')` (`e2e/auth.ts`) abre uma sessão Auth.js de verdade no banco do
+  servidor de teste via `/api/dev/login`, pelo `page.request` (o cookie entra no contexto sem navegar). Cenários de
+  teste que precisam de dados no banco do servidor usam `/api/dev/fixtures` (só desenvolvimento, só admin). Nos
+  testes de API, `apiRequest(path, role)` manda a sessão de `TEST_SESSIONS`, aberta em todo banco de `withTestDb`/
+  `seededApiDb`. O servidor do Playwright usa `DATABASE_URL=pglite://memory` (banco novo por rodada,
   migrado e semeado por `src/db/app.ts`) e `APP_NOW=2026-11-24T12:00:00-03:00` (relógio da aplicação no dia da
   semente: os screenshots dos painéis não mudam com a data). O aquecimento (`e2e/global-setup.ts`) abre também as
   rotas de admin e os painéis já logado, o que prepara o banco.

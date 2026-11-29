@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { ApiError } from './http';
 import { MAX_PERIOD_DAYS, paramsOf, parseFilters } from './filters';
-import { cookieValue, requireUser } from './auth';
+import type { Db } from '@/db/client';
+import { sessionsRepo } from '@/db/repos/sessions';
+import { TEST_SESSIONS, withTestDb } from '@/db/testing';
+import { requireUser } from './auth';
 
 const NOW = new Date('2026-11-24T02:00:00Z'); // 23/11 23:00 in São Paulo
 const sp = (q: string) => new URLSearchParams(q);
@@ -52,21 +55,20 @@ describe('parseFilters', () => {
   });
 });
 
-describe('requireUser (provisório até o prompt 19)', () => {
+describe('requireUser (sessão do Auth.js no banco)', () => {
   const req = (cookie?: string) => new Request('http://x/api/kpis', cookie ? { headers: { cookie } } : {});
-  it('lê o cookie de desenvolvimento do cabeçalho', () => {
-    expect(requireUser(req('comex_dev_user=viewer'), { NODE_ENV: 'test' })).toEqual({ email: 'viewer@exemplo.dev', role: 'viewer' });
-    expect(requireUser(req('a=1; comex_dev_user=admin'), { NODE_ENV: 'test' })?.role).toBe('admin');
-  });
-  it('sem cookie, valor desconhecido ou em produção → ninguém', () => {
-    expect(requireUser(req(), { NODE_ENV: 'test' })).toBeNull();
-    expect(requireUser(req('comex_dev_user=root'), { NODE_ENV: 'test' })).toBeNull();
-    expect(requireUser(req('comex_dev_user=admin'), { NODE_ENV: 'production' })).toBeNull();
-    expect(requireUser(req('comex_dev_user=admin'), { NODE_ENV: 'test', DEV_LOGIN: 'off' })).toBeNull();
-  });
-  it('cookieValue', () => {
-    expect(cookieValue('a=1; b=x%20y', 'b')).toBe('x y');
-    expect(cookieValue('ab=1', 'a')).toBeUndefined();
-    expect(cookieValue(null, 'a')).toBeUndefined();
+  it('sessão válida devolve o usuário com o papel; expirada, desconhecida ou sem cookie → ninguém', async () =>
+    withTestDb(async (db) => {
+      const get = () => Promise.resolve(db as unknown as Db);
+      expect(await requireUser(req(`authjs.session-token=${TEST_SESSIONS.viewer}`), get)).toMatchObject({ email: 'viewer@exemplo.dev', role: 'viewer' });
+      expect((await requireUser(req(`a=1; authjs.session-token=${TEST_SESSIONS.admin}`), get))?.role).toBe('admin');
+      expect(await requireUser(req('authjs.session-token=nao-existe'), get)).toBeNull();
+      expect(await requireUser(req(), get)).toBeNull();
+      const { token } = await sessionsRepo(db as unknown as Db).createSession('velho@exemplo.dev', 'viewer', 1, new Date('2020-01-01T00:00:00Z'));
+      expect(await requireUser(req(`authjs.session-token=${token}`), get)).toBeNull();
+    }));
+  it('sem cookie nem consulta o banco', async () => {
+    const never = () => Promise.reject(new Error('não devia consultar'));
+    expect(await requireUser(req('outro=1'), never)).toBeNull();
   });
 });

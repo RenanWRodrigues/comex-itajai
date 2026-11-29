@@ -26,8 +26,8 @@ const SEGMENT: Record<string, string> = { demurrage: 'demurrage', detention: 'de
 const situation = (r: number) => (r < 0 ? 'excedido' : r <= DEFAULT_RISK_THRESHOLD ? 'em risco' : 'no prazo');
 
 export async function GET(req: Request): Promise<Response> {
-  if (!requireUser(req)) return errorResponse(401, 'Faça login para acessar os dados.');
   try {
+    if (!(await requireUser(req, getDb))) return errorResponse(401, 'Faça login para acessar os dados.');
     const q = parseParams(schema, new URL(req.url).searchParams);
     const db = await getDb();
     const now = appNow();

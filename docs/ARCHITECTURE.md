@@ -205,8 +205,8 @@ Filtros comuns (`_lib/filters.ts`, Zod): `flow` (`import`|`export`), `period` (`
 
 - `scope` (Comex Stat): `brasil` → `br_country`, `sc` → `sc_country`, `itajai` (padrão) → `urf_detail`, `municipio`
   → `city_detail`. `share_itajai` sempre lê `br_urf` com o código da URF de Itajaí descoberto pela ingestão.
-- **Sessão**: `requireUser()` (`_lib/auth.ts`) é provisório até o prompt 19 — lê o cookie do login de
-  desenvolvimento. Em produção ele não existe, então todas as rotas menos `/api/health` respondem 401 até lá.
+- **Sessão**: `requireUser(req, getDb)` (`_lib/auth.ts`) valida o cookie do Auth.js na tabela `sessions`; sem sessão
+  válida → 401. Ver "Acesso" em `docs/SECURITY.md`.
 - `tone`: ver "Tom" em `docs/KPIS.md`.
 - As rotas de API são finas: a lógica fica em `src/db/queries/views.ts` e `tower.ts`, que as páginas (Server
   Components) chamam direto — página e API sempre mostram os mesmos números.
@@ -249,6 +249,14 @@ Alertas com semáforo e botão "Baixar alertas (CSV)" (`/api/demurrage/alerts.cs
 (`domain/invoiceCheck.ts`, o mesmo do job de qualidade): mais de 1 dia de diferença = divergente, destacada.
 Simulador de free time no navegador (`domain/simulator.ts`): troca o free time de um armador e recalcula o custo do
 período com `domain/demurrage` — com o free time de cada contêiner, reproduz o `dd_cost`.
+
+### Acesso, navegação e fontes (prompt 19)
+`/login` (link mágico; atalhos de desenvolvimento fora de produção), `middleware.ts` (sem cookie → `/login?next=` ou
+401), menu no layout raiz (`app/_lib/nav.tsx` + `components/ui/SiteNav.tsx`: Torre, Brasil, Porto, Rotas, Prazos,
+Demurrage, Fontes e Importar só para admin; `aria-current` na página atual; Sair encerra a sessão no banco), 404 no
+visual Ylumora. `/fontes`: um cartão por fonte com a última execução, status, linhas, atraso contra o SLA
+(`domain/freshness.ts`, as mesmas regras do job e do `/api/health`), últimos erros (mascarados) e problemas de qualidade
+abertos; "Rodar agora" (admin) dispara o `ingest.yml` via `workflow_dispatch` (`app/fontes/dispatch.ts`).
 
 ### Torre de controle (`/`)
 Server Component lê a sessão (sem sessão: cartão "Entre para ver a torre"; em desenvolvimento, botão do login de
