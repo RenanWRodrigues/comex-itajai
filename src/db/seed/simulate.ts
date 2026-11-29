@@ -189,14 +189,17 @@ export function simulate({ seed = SIM_SEED, today, count = SIM_SHIPMENTS }: Simu
       if (!c.gate_out_at) c.empty_returned_at = null;
       out.containers.push(c);
 
-      // Invoices for closed segments with excess, 2 days after the end; ~10% bill one day more than calculated.
+      // Invoices for closed segments with excess, 2 days after the end; ~10% bill 2 or 3 days more than calculated —
+      // above the 1-day tolerance of the divergence check (domain/invoiceCheck.ts), so they show up as divergent.
+      // The extra days come from the invoice number, not from a new random draw: the generator's sequence (and
+      // every other simulated value) stays the same.
       const dd = computeContainerDD(c, { today: new Date(now) });
       for (const seg of dd.billed) {
         if (seg.open || !seg.started || seg.excess === 0 || !seg.end) continue;
         const invoiceDate = startOfLocalDay(seg.end).getTime() + 2 * DAY;
         if (invoiceDate > now) continue;
         const divergent = sr.next() < 0.1;
-        const days = seg.excess + (divergent ? 1 : 0);
+        const days = seg.excess + (divergent ? 2 + ((invoiceNo + 1) % 2) : 0);
         const ageDays = (now - invoiceDate) / DAY;
         out.invoices.push({
           invoice_no: `SIM-INV-${String(++invoiceNo).padStart(6, '0')}`,

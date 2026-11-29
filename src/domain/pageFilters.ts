@@ -104,3 +104,16 @@ export function prazosQuery(f: PrazosFilters): string {
   const s = q.toString();
   return s ? `?${s}` : '';
 }
+
+/* ---------- /demurrage (containers are import-only: no flow filter) ---------- */
+
+export type DemurrageFilters = { period: TowerFilters['period']; carrier: string | null };
+export const DEFAULT_DEMURRAGE: DemurrageFilters = { period: 90, carrier: null };
+
+export function demurrageFiltersFrom(p: Params, carrierIds: readonly string[] = []): DemurrageFilters {
+  const t = towerFiltersFrom(p, carrierIds);
+  return { period: t.period, carrier: t.carrier };
+}
+export function demurrageQuery(f: DemurrageFilters): string {
+  return towerQuery({ flow: 'all', period: f.period, carrier: f.carrier });
+}

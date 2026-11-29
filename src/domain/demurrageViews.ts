@@ -8,10 +8,12 @@ import { toBrl, type Rate } from './fx';
 import { billedInPeriod } from './kpis/shared';
 import type { ContainerRow, Currency, Instant, KpiOpts, LocalDate } from './types';
 
-type WithParties = ContainerRow & { container_no: string; carrier_id: string | null; terminal_id: string | null };
+type WithParties = ContainerRow & { container_no: string; carrier_id: string | null; terminal_id: string | null; shipment_id?: string | null };
 
 export type FreeTimeItem = {
   container_no: string;
+  /** Shipment of the container (the page shows its booking). */
+  shipment_id: string | null;
   carrier_id: string | null;
   terminal_id: string | null;
   /** Segment that is running now: demurrage before gate-out, detention after (or the combined one). */
@@ -36,6 +38,7 @@ export function freeTimeList(rows: readonly WithParties[], opts: { today: Instan
     const ticking = dd.billed.find((s) => s.open)!;
     out.push({
       container_no: c.container_no,
+      shipment_id: c.shipment_id ?? null,
       carrier_id: c.carrier_id,
       terminal_id: c.terminal_id,
       segment: ticking.kind,
@@ -81,7 +84,13 @@ export function monthsOf(from: LocalDate, to: LocalDate): string[] {
  * D&D cost (US$) by carrier and month of each charged segment's end, over the segments ending in the period —
  * the same segments `dd_cost` sums (open segments end provisionally today). Unknown carrier = "—" (listed last).
  */
-export function ddMatrix(rows: readonly (ContainerRow & { carrier_id: string | null })[], opts: KpiOpts): DDMatrix {
+export type MatrixKind = 'demurrage' | 'detention' | 'total';
+
+/**
+ * `kind`: only demurrage or only detention segments; `total` (default) sums every charged segment. Containers with a
+ * single combined free time cannot be split, so they count only in `total`.
+ */
+export function ddMatrix(rows: readonly (ContainerRow & { carrier_id: string | null })[], opts: KpiOpts, kind: MatrixKind = 'total'): DDMatrix {
   const cells = new Map<string, DDMatrixCell>();
   let other = 0;
   for (const c of rows) {
@@ -90,6 +99,7 @@ export function ddMatrix(rows: readonly (ContainerRow & { carrier_id: string | n
       ...(opts.threshold !== undefined ? { threshold: opts.threshold } : {}),
     });
     for (const s of billedInPeriod(dd, opts)) {
+      if (kind !== 'total' && s.kind !== kind) continue;
       if (dd.currency !== 'USD') {
         other++;
         continue;

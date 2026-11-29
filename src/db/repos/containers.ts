@@ -4,7 +4,7 @@
  * - closedInPeriod(): a segment ended in the period (gate-out or empty return);
  * - forPeriod(): both, what the D&D KPIs of a period need (open segments end "today").
  */
-import { and, eq, getTableColumns, isNotNull, isNull, or, sql, type SQL } from 'drizzle-orm';
+import { and, eq, getTableColumns, inArray, isNotNull, isNull, or, sql, type SQL } from 'drizzle-orm';
 import type { ContainerRow, ContainerType, DataSource } from '@/domain/types';
 import type { Db } from '../client';
 import { chunks, inRange, iso, periodRange, toDate, type Filters } from '../filters';
@@ -81,6 +81,8 @@ export function containersRepo(db: Db) {
     closedInPeriod: (f: Filters) => select([...commonConditions(f), closedWhere(f)]),
     forPeriod: (f: Filters) => select([...commonConditions(f), or(and(...openWhere()), closedWhere(f))!]),
     byShipment: (shipmentId: string) => select([eq(containers.shipment_id, shipmentId)]),
+    /** The given containers (e.g. those of a list of invoices); empty list → no query. */
+    byNumbers: async (nos: readonly string[]) => (nos.length ? select([inArray(containers.container_no, [...new Set(nos)])]) : []),
 
     async upsert(rows: readonly ContainerInput[]): Promise<number> {
       let n = 0;

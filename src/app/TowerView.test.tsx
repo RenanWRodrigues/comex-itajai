@@ -48,8 +48,8 @@ function data(over: Partial<TowerData> = {}): TowerData {
       total: 20,
       at_risk: 5,
       items: [
-        { container_no: 'YLMU1000001', carrier_id: 'A', terminal_id: 'NORTE', segment: 'demurrage', remaining: -2, at_risk: true, excess: 2, cost_cents: 30000, next_day_cents: 15000, currency: 'USD' },
-        { container_no: 'YLMU1000002', carrier_id: 'B', terminal_id: 'SUL', segment: 'detention', remaining: 0, at_risk: true, excess: 0, cost_cents: 0, next_day_cents: 12000, currency: 'USD' },
+        { container_no: 'YLMU1000001', shipment_id: null, carrier_id: 'A', terminal_id: 'NORTE', segment: 'demurrage', remaining: -2, at_risk: true, excess: 2, cost_cents: 30000, next_day_cents: 15000, currency: 'USD' },
+        { container_no: 'YLMU1000002', shipment_id: null, carrier_id: 'B', terminal_id: 'SUL', segment: 'detention', remaining: 0, at_risk: true, excess: 0, cost_cents: 0, next_day_cents: 12000, currency: 'USD' },
       ],
     },
     stages: {

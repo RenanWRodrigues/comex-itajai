@@ -35,6 +35,8 @@ test('período fica na URL', async ({ page }) => {
 });
 
 test('/porto sem violações sérias de acessibilidade (logado)', async ({ page }) => {
+  // axe scans the whole dashboard DOM: under a parallel run it can pass 30 s.
+  test.setTimeout(60_000);
   await page.goto('/porto?static=1');
   const r = await new AxeBuilder({ page }).analyze();
   expect(r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);

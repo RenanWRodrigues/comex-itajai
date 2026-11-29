@@ -3,7 +3,7 @@
  * result in data_quality_issues. Severity: `error` = wrong data that distorts a KPI, `warning` = suspicious or late.
  * Messages in pt-BR, refs are natural keys (booking, container number, invoice number, source).
  */
-import { computeContainerDD } from '@/domain/demurrage';
+import { checkInvoice } from '@/domain/invoiceCheck';
 import type { ContainerRow, Instant, InvoiceRow, ShipmentRow } from '@/domain/types';
 
 export type Severity = 'error' | 'warning' | 'info';
@@ -82,7 +82,7 @@ export function checkDuplicates(input: { shipments: readonly { booking_ref: stri
   return out;
 }
 
-/** Invoice days vs the days calculated by the demurrage engine; a difference above `toleranceDays` is reported. */
+/** Invoice days vs the days calculated by the demurrage engine (domain/invoiceCheck.ts); above `toleranceDays` is reported. */
 export function checkInvoiceVsCalculated(
   invoices: readonly InvoiceRow[],
   containers: ReadonlyMap<string, ContainerRow>,
@@ -91,21 +91,15 @@ export function checkInvoiceVsCalculated(
 ): RuleIssue[] {
   const out: RuleIssue[] = [];
   for (const inv of invoices) {
-    const c = containers.get(inv.container_no);
-    if (!c) continue;
-    const dd = computeContainerDD(c, { today: now });
-    const seg = c.free_mode === 'combined' ? dd.combined! : inv.kind === 'detention' ? dd.detention : dd.demurrage;
-    if (!seg.started || seg.open) continue; // still running: the invoice may be partial
-    const diff = inv.days - seg.excess;
-    if (Math.abs(diff) > toleranceDays) {
-      out.push({
-        rule: 'demurrage_divergente',
-        severity: 'warning',
-        entity: 'invoice',
-        ref: inv.invoice_no,
-        message: `Fatura ${inv.invoice_no} cobra ${inv.days} dia(s) de ${inv.kind} para ${inv.container_no}; o cálculo dá ${seg.excess} (diferença de ${diff > 0 ? '+' : ''}${diff}).`,
-      });
-    }
+    const c = checkInvoice(inv, containers.get(inv.container_no), now, toleranceDays);
+    if (!c.divergent) continue;
+    out.push({
+      rule: 'demurrage_divergente',
+      severity: 'warning',
+      entity: 'invoice',
+      ref: inv.invoice_no,
+      message: `Fatura ${inv.invoice_no} cobra ${inv.days} dia(s) de ${inv.kind} para ${inv.container_no}; o cálculo dá ${c.calculated} (diferença de ${c.diff! > 0 ? '+' : ''}${c.diff}).`,
+    });
   }
   return out;
 }

@@ -199,6 +199,8 @@ Filtros comuns (`_lib/filters.ts`, Zod): `flow` (`import`|`export`), `period` (`
 | `/api/porto` | `meses` (6\|12\|24), `portos` (lista de UN/LOCODE; vazio = só Itajaí) | tudo de `/porto` (`db/queries/porto.ts`): células porto × mês, KPIs do complexo, ranking do Sul |
 | `/api/rotas` | `flow`, `period`, `carrier`, `port` (UN/LOCODE) | tudo de `/rotas` (`db/queries/rotas.ts`): KPIs, todas as rotas do globo, matriz armador × rota, ranking, histograma do desvio, navios atrasados |
 | `/api/prazos` | `flow`, `period`, `carrier`, `embarque` | tudo de `/prazos` (`db/queries/prazos.ts`): KPIs, etapas, grade etapa × semana, canais, 20 maiores lead times com as etapas para o Gantt |
+| `/api/demurrage` | `period`, `carrier` | tudo de `/demurrage` (`db/queries/demurrage.ts`): KPIs de D&D (US$ e R$), barras armador × 6 meses por segmento, alertas com embarque, faturas conferidas, contêineres do simulador |
+| `/api/demurrage/alerts.csv` | `carrier` | todos os contêineres em aberto em CSV (`alertas-free-time-AAAA-MM-DD.csv`; `;`, vírgula decimal, BOM UTF-8) |
 | `/api/health` | — (**pública**) | banco ok? e frescor por fonte (status, última ingestão, prazo); 503 se o banco cair; `no-store` |
 
 - `scope` (Comex Stat): `brasil` → `br_country`, `sc` → `sc_country`, `itajai` (padrão) → `urf_detail`, `municipio`
@@ -238,6 +240,15 @@ Superfície 3D etapa × semana (semana local, segunda a domingo, pela data de fi
 `stage_breakdown`) com a tabela "Etapas por semana" ao lado. Os 20 maiores lead times trazem a etapa responsável
 (a que mais passou do p90 da etapa no período; se nenhuma passou, a mais acima da média). Escolher um embarque só
 muda a URL (`?embarque=`) e abre o Gantt, com o p90 de cada etapa como prazo — sem nova consulta.
+
+### Demurrage e alertas (`/demurrage`)
+Custo D&D do período (US$; R$ pela PTAX do fim de cada período de uso), dias excedentes, incidência, custo por TEU,
+uso do free time e contêineres em risco. Barras 3D armador × últimos 6 meses com Demurrage | Detention | Total (só troca
+os dados, sem nova consulta; mesma escala nas três vistas; contêineres de free time combinado entram só no total).
+Alertas com semáforo e botão "Baixar alertas (CSV)" (`/api/demurrage/alerts.csv`). Faturas comparadas com o cálculo
+(`domain/invoiceCheck.ts`, o mesmo do job de qualidade): mais de 1 dia de diferença = divergente, destacada.
+Simulador de free time no navegador (`domain/simulator.ts`): troca o free time de um armador e recalcula o custo do
+período com `domain/demurrage` — com o free time de cada contêiner, reproduz o `dd_cost`.
 
 ### Torre de controle (`/`)
 Server Component lê a sessão (sem sessão: cartão "Entre para ver a torre"; em desenvolvimento, botão do login de

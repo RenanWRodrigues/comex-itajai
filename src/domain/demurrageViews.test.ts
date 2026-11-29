@@ -101,3 +101,24 @@ describe('ddCostBrl', () => {
     expect(ddCostBrl([free], opts, [])).toEqual({ brl_cents: 0, missing_rate: 0 });
   });
 });
+
+describe('ddMatrix por tipo de segmento', () => {
+  const opts = { from: '2026-11-01', to: '2026-11-30', today: '2026-11-28T09:00:00-03:00' };
+  const rows = [
+    // demurrage: used 10, free 7 → 3 days (US$ 300), ends 10/11; detention: used 16, free 7 → 9 days (US$ 900), ends 25/11
+    box({ container_no: 'S1', discharged_at: '2026-11-01T10:00:00-03:00', gate_out_at: '2026-11-10T09:00:00-03:00', empty_returned_at: '2026-11-25T10:00:00-03:00' }),
+    // combined: used 22, free 14 → 8 days (US$ 800): only in the total
+    box({ container_no: 'K1', free_mode: 'combined', free_days_demurrage: 14, discharged_at: '2026-11-01T10:00:00-03:00', gate_out_at: '2026-11-10T09:00:00-03:00', empty_returned_at: '2026-11-22T10:00:00-03:00' }),
+  ];
+  const total = (kind?: 'demurrage' | 'detention' | 'total') => ddMatrix(rows, opts, kind).cells.reduce((a, c) => a + c.usd_cents, 0);
+  it('demurrage + detention + combinado = total', () => {
+    expect(total('demurrage')).toBe(30_000);
+    expect(total('detention')).toBe(90_000);
+    expect(total()).toBe(30_000 + 90_000 + 80_000);
+    expect(total('total')).toBe(total());
+  });
+  it('freeTimeList leva o embarque do contêiner', () => {
+    const [i] = freeTimeList([box({ container_no: 'X', shipment_id: 'S-9', discharged_at: '2026-11-20T10:00:00-03:00' })], { today: opts.today });
+    expect(i!.shipment_id).toBe('S-9');
+  });
+});

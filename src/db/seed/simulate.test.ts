@@ -81,15 +81,15 @@ describe('coerência dos dados simulados', () => {
     for (const [id, n] of teu) expect(n).toBe(byShipment.get(id)!.teus);
   });
 
-  it('faturas cobram os dias excedentes calculados (≈10% com um dia a mais, para divergência)', () => {
+  it('faturas cobram os dias excedentes calculados (≈10% com 2 ou 3 dias a mais: acima da tolerância de 1 dia)', () => {
     const containers = new Map(a.containers.map((c) => [c.container_no, c]));
     let divergent = 0;
     for (const inv of a.invoices) {
       const c = containers.get(inv.container_no)!;
       const dd = computeContainerDD(c, { today: '2026-11-24T12:00:00-03:00' });
       const seg = inv.kind === 'detention' ? dd.detention : dd.demurrage;
-      expect(inv.days - seg.excess).toBeGreaterThanOrEqual(0);
-      expect(inv.days - seg.excess).toBeLessThanOrEqual(1);
+      const diff = inv.days - seg.excess;
+      expect([0, 2, 3]).toContain(diff);
       expect(inv.amount_cents).toBe(tieredCost(inv.days, c.tariff_tiers));
       if (inv.days !== seg.excess) divergent++;
     }

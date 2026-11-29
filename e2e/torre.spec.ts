@@ -64,6 +64,8 @@ test('filtrar não recria o canvas 3D', async ({ page }) => {
 });
 
 test('sem violações sérias de acessibilidade (logado)', async ({ page }) => {
+  // axe scans the whole dashboard DOM: under a parallel run it can pass 30 s.
+  test.setTimeout(60_000);
   await page.goto('/?static=1');
   await expect(page.locator('[data-integration]').first()).toBeVisible();
   const r = await new AxeBuilder({ page }).analyze();

@@ -7,7 +7,9 @@
 import type { FullConfig } from '@playwright/test';
 import { ADMIN_ROUTES, DASHBOARD_ROUTES, ROUTES, WARM_APIS } from './routes';
 
-const DEADLINE_MS = 180_000;
+// One deadline for every first compile: 8 public routes, 6 dashboards logged in and the APIs they call. In Docker each
+// first compile takes several seconds; 180 s stopped being enough once the six dashboards existed (prompt 18).
+const DEADLINE_MS = 420_000;
 
 async function warm(url: URL, deadline: number, cookie?: string): Promise<void> {
   for (;;) {
