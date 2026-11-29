@@ -62,6 +62,24 @@
 4. **Visual**: screenshot do card com rotação pausada (`?static=1` congela tempo e ângulo).
 5. **Desempenho**: frame do globo < 16 ms em média (Playwright `performance.now()` em 120 frames, CI tolerância 25 ms).
 
+## Qualidade final (prompt 20)
+- **A11y**: `e2e/a11y.spec.ts` passa o axe em todas as páginas, sem sessão e logado, nos dois projetos (desktop e
+  celular); estados de interação têm o próprio axe (`prazos.spec.ts` com o Gantt aberto, `importar.spec.ts` com a
+  prévia). `e2e/keyboard.spec.ts` usa **só o teclado**: chega aos filtros, à ordenação das tabelas e aos controles 3D
+  com Tab (prova que estão na ordem de foco), confere o anel de foco e aciona com Enter/Espaço; cada 3D tem resumo
+  (`role="img"` + `aria-label`) e a tabela equivalente.
+- **Desempenho**: `pnpm test:perf` (`scripts/lhci.mjs` + `lighthouserc.js`) faz o build de produção, prepara um PGlite
+  descartável (`.data/lhci`) com a simulação e uma sessão criada direto no banco (`scripts/perf-session.ts` — produção
+  continua sem atalho de login) e roda o Lighthouse nas páginas principais. Orçamento: Performance ≥ 85 (desktop),
+  LCP ≤ 2,5 s, CLS ≤ 0,05 e JS da página < 250 KB gzip (somado dos relatórios). `--skip-build` reaproveita o build.
+  Navegador: `CHROME_PATH`, o Chrome instalado ou o Chromium do Playwright.
+- **Segurança**: `pnpm test:bundle` (depois do `pnpm build`) procura segredos, nomes de variáveis do servidor e o host do
+  Portal Único no JavaScript do cliente (`.next/static`); `tests/security/fixtures.test.ts` (no `pnpm test`) procura
+  chaves, certificados, tokens e senhas em URL nas fixtures e modelos; `e2e/headers.spec.ts` confere CSP e
+  `frame-ancestors`; `pnpm audit --audit-level=high` no CI.
+- **Mutação** (Stryker, opcional no prompt): ainda não configurada — fica como próximo passo.
+
 ## CI (GitHub Actions `ci.yml`)
-lint → typecheck → test (cobertura) → build → e2e + a11y + visual (Chromium) → upload de relatórios.
+lint → typecheck → test (cobertura) → build → bundle sem segredos → audit → e2e + a11y → Lighthouse → visual
+(Chromium) → upload de relatórios.
 `nightly.yml`: `pnpm test:live` + ingestão em homologação; abre issue automática se um contrato quebrar.

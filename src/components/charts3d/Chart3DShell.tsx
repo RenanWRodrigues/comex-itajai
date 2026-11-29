@@ -42,7 +42,7 @@ export function Chart3DShell({ label, testId, height, hostRef, handle, failed, c
   return (
     <div className={styles.frame} data-testid={testId}>
       <div className={styles.tools} aria-label={`Controles: ${label}`} role="toolbar">
-        <button type="button" className={controls.button} onClick={toggle}>
+        <button type="button" className={controls.button} onClick={toggle} aria-pressed={spinning}>
           {spinning ? 'Pausar' : 'Girar'}
         </button>
         <button type="button" className={controls.button} aria-label="Aproximar" onClick={() => handle.current?.zoom(1.2)}>

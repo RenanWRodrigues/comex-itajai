@@ -31,8 +31,10 @@ describe('Globe', () => {
     vi.spyOn(lite3d, 'createGlobe').mockReturnValue(handle);
     const { unmount } = render(<Globe routes={[]} bars={[]} label="Rotas" />);
     const user = userEvent.setup();
+    expect(screen.getByRole('button', { name: 'Pausar' })).toHaveAttribute('aria-pressed', 'true'); // state, not only the label
     await user.click(screen.getByRole('button', { name: 'Pausar' }));
     expect(handle.setSpin).toHaveBeenLastCalledWith(false);
+    expect(screen.getByRole('button', { name: 'Girar' })).toHaveAttribute('aria-pressed', 'false');
     await user.click(screen.getByRole('button', { name: 'Girar' }));
     expect(handle.setSpin).toHaveBeenLastCalledWith(true);
     await user.click(screen.getByRole('button', { name: 'Aproximar' }));

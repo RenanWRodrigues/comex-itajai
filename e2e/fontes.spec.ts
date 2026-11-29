@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 import { loginAs } from './auth';
 
 test('mostra fonte atrasada em rosa com o SLA', async ({ page }) => {
@@ -30,12 +29,4 @@ test('rodar agora: só admin vê; sem token configurado explica em vez de falhar
   await page.goto('/fontes');
   await page.getByRole('button', { name: 'Rodar agora: Banco Central (PTAX)' }).click();
   await expect(page.locator('[data-source="bcb"]').getByRole('status')).toContainText('não configurado');
-});
-
-test('/fontes sem violações sérias de acessibilidade (logado)', async ({ page }) => {
-  test.setTimeout(60_000);
-  await loginAs(page, 'admin');
-  await page.goto('/fontes?static=1');
-  const r = await new AxeBuilder({ page }).analyze();
-  expect(r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
 });

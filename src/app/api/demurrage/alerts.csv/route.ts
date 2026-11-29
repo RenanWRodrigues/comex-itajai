@@ -14,7 +14,7 @@ import { inArray } from 'drizzle-orm';
 import { appNow } from '@/lib/clock';
 import { getDb } from '@/db/app';
 import { requireUser } from '../../_lib/auth';
-import { ApiError, errorResponse } from '../../_lib/http';
+import { ApiError, errorResponse, rateLimited } from '../../_lib/http';
 import { parseParams } from '../../_lib/filters';
 
 export const runtime = 'nodejs';
@@ -27,7 +27,10 @@ const situation = (r: number) => (r < 0 ? 'excedido' : r <= DEFAULT_RISK_THRESHO
 
 export async function GET(req: Request): Promise<Response> {
   try {
-    if (!(await requireUser(req, getDb))) return errorResponse(401, 'Faça login para acessar os dados.');
+    const user = await requireUser(req, getDb);
+    if (!user) return errorResponse(401, 'Faça login para acessar os dados.');
+    const limited = rateLimited(user);
+    if (limited) return limited;
     const q = parseParams(schema, new URL(req.url).searchParams);
     const db = await getDb();
     const now = appNow();

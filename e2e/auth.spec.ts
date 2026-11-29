@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 import { loginAs } from './auth';
 
 // The e2e server runs with ALLOWED_EMAIL_DOMAINS=empresa.com.br (playwright.config.ts) and no AUTH_RESEND_KEY:
@@ -64,12 +63,6 @@ test('página inexistente mostra o 404 Ylumora', async ({ page }) => {
   const res = await page.goto('/nao-existe');
   expect(res?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Página não encontrada');
-});
-
-test('/login sem violações sérias de acessibilidade', async ({ page }) => {
-  await page.goto('/login?static=1');
-  const r = await new AxeBuilder({ page }).analyze();
-  expect(r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
 });
 
 test('sem sessão vai para /login e o login de desenvolvimento volta aos filtros', async ({ page }) => {

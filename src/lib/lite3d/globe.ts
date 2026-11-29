@@ -97,7 +97,8 @@ export function createGlobe(host: HTMLElement, opts: GlobeOptions): GlobeHandle 
   const tex = document.createElement('canvas');
   tex.width = TEX_W;
   tex.height = TEX_H;
-  const tc = tex.getContext('2d')!;
+  // Read back with getImageData after every paint: a CPU-backed canvas avoids a GPU→CPU copy (a long main-thread task).
+  const tc = tex.getContext('2d', { willReadFrequently: true })!;
   let texData: Uint8ClampedArray = new Uint8ClampedArray(TEX_W * TEX_H * 4);
   const paint = (world: readonly CountryShape[]) => {
     paintTexture(tc, world, { width: TEX_W, height: TEX_H, theme, ...(opts.highlight ? { highlight: opts.highlight } : {}) });

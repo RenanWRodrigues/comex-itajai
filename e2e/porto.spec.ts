@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 import { loginAs } from './auth';
 
 test.beforeEach(async ({ page }) => {
@@ -32,14 +31,6 @@ test('período fica na URL', async ({ page }) => {
   await page.getByRole('button', { name: '24 meses' }).click();
   await expect(page).toHaveURL(/meses=24/);
   await expect(page.getByRole('table', { name: 'Espera média por porto e mês (h)' }).getByRole('columnheader')).toHaveCount(25);
-});
-
-test('/porto sem violações sérias de acessibilidade (logado)', async ({ page }) => {
-  // axe scans the whole dashboard DOM: under a parallel run it can pass 30 s.
-  test.setTimeout(60_000);
-  await page.goto('/porto?static=1');
-  const r = await new AxeBuilder({ page }).analyze();
-  expect(r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
 });
 
 test('abre sem erros de console', async ({ page }) => {

@@ -4,24 +4,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–07 e 09–19 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
+> **Estado atual:** prompts 00–07 e 09–20 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
 > domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`, cliente HTTP + logger + fixtures
 > + executor de ingestão, conectores Comex Stat, Banco Central e Siscomex, importação de CSV, agendamento em
 > `.github/workflows/ingest.yml`, qualidade de dados, frescor e alertas de free time em `src/jobs`, API interna em
 > `src/app/api` — KPIs com tom, rotas do globo, demurrage, etapas, Comex Stat, escalas e `/api/health` — e gráficos
 > 2D SVG + tabela ordenável em `src/components/charts`, com catálogo em `/_design` — e a torre de controle em `/`
-> com dados do banco, filtros na URL, globo e barras 3D; `/brasil` com Comex Stat real e `/porto` à espera da ANTAQ; `/rotas`, `/prazos` e `/demurrage` com simulador de free time e CSV de alertas; login por e-mail (Auth.js), papéis, menu e `/fontes`).
+> com dados do banco, filtros na URL, globo e barras 3D; `/brasil` com Comex Stat real e `/porto` à espera da ANTAQ; `/rotas`, `/prazos` e `/demurrage` com simulador de free time e CSV de alertas; login por e-mail (Auth.js), papéis, menu e `/fontes`;
+> CSP com nonce, cabeçalhos de segurança, limite de consultas por usuário, axe e teclado em todas as páginas,
+> Lighthouse CI e varredura de segredos no bundle; README do produto e `docs/RUNBOOK.md`).
 > `pnpm ingest --source=comexstat|bcb` funciona; Siscomex roda simulado por padrão (real só pelo usuário, com
 > certificado, na validação). Importação de CSV em `/admin/importar` (só admin). Tudo exige sessão do Auth.js, menos
 > `/login` e `/api/health`.
 > **Prompt 08 (ANTAQ) adiado**: o download da ANTAQ está fora do ar desde 23/06/2026 (docs/DATA_SOURCES.md §2).
-> Próximo: `prompts/20-qualidade-final.md`.
+> Próximo: `prompts/21-deploy-e-operacao.md`.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,
 Portal Único Siscomex) e mostra tudo em dashboards com a identidade visual Ylumora AI e gráficos 3D giratórios.
 
-Leia antes de qualquer tarefa: `docs/ARCHITECTURE.md`, `docs/KPIS.md`, `docs/DATA_SOURCES.md`, `docs/DESIGN_SYSTEM.md`, `docs/TESTING.md`, `docs/SECURITY.md`.
+Leia antes de qualquer tarefa: `docs/ARCHITECTURE.md`, `docs/KPIS.md`, `docs/DATA_SOURCES.md`, `docs/DESIGN_SYSTEM.md`, `docs/TESTING.md`, `docs/SECURITY.md`
+(operação: `docs/RUNBOOK.md`).
 Os prompts de construção estão em `prompts/` e devem ser executados em ordem numérica.
 
 ## Stack (decidida em docs/adr — não troque sem um novo ADR)
@@ -46,6 +49,8 @@ pnpm playwright test e2e/demurrage.spec.ts     # um e2e
 pnpm test:e2e            # Playwright (sobe o app sozinho)
 pnpm test:visual         # screenshots em Linux: via Docker no Windows/macOS (Docker Desktop ligado), direto no CI
 pnpm test:live           # contratos contra as APIs reais (só manual ou nightly; precisa de rede)
+pnpm build && pnpm test:bundle   # nenhum segredo no JavaScript do cliente
+pnpm test:perf [--skip-build]    # Lighthouse CI no build de produção (orçamentos em lighthouserc.js)
 pnpm db:generate && pnpm db:migrate   # migrações em drizzle/; sem DATABASE_URL usa PGlite em .data/dev
 pnpm seed:sim            # dados simulados determinísticos (semente 20261124); Postgres remoto só com --allow-remote
 pnpm db:prune --dry-run  # retenção LGPD (DATA_RETENTION_MONTHS, padrão 60); sem --dry-run apaga

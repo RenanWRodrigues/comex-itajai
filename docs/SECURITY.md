@@ -44,7 +44,22 @@
 - **"Rodar agora"** (`/fontes`, só admin, conferido de novo na server action): dispara o workflow pela API do GitHub
   com `GITHUB_DISPATCH_TOKEN` (permissão só de Actions do repositório), `GITHUB_REPOSITORY` e `GITHUB_DISPATCH_REF`.
   O token nunca vai ao navegador; a resposta mostra só uma mensagem e o status HTTP.
-- **Cabeçalhos**: CSP restritiva (sem `unsafe-eval`), `frame-ancestors 'none'`, HSTS.
+- **Cabeçalhos** (prompt 20): `middleware.ts` envia a **CSP com nonce por pedido** (`src/lib/security/csp.ts`): em
+  produção `script-src 'self' 'nonce-…' 'strict-dynamic'`, nunca `unsafe-eval` nem `unsafe-inline` em scripts,
+  `connect-src 'self'` (o navegador nunca fala com APIs externas), `object-src 'none'`, `frame-ancestors 'none'`. O
+  `next dev` avalia código com `eval`, então em desenvolvimento a CSP fica só com as diretivas que não tocam scripts.
+  `next.config.ts` envia em todas as rotas `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`,
+  `Referrer-Policy`, `Permissions-Policy` (câmera, microfone, localização desligados), `Cross-Origin-Opener-Policy` e
+  HSTS de 2 anos.
+- **Limite de consultas**: a API interna (e o CSV de alertas) aceita até `API_RATE_LIMIT` consultas por minuto por
+  usuário (padrão 240); acima disso responde 429 com `Retry-After`. A contagem é na memória de cada instância — serve
+  para conter um script ou uma aba presa em recarga, não é cota exata.
+- **Bundle do cliente**: `pnpm test:bundle` (no CI, depois do build) falha se o JavaScript enviado ao navegador tiver
+  nomes de variáveis do servidor (`AUTH_SECRET`, `SISCOMEX_PFX`…), o host do Portal Único, certificado, chave privada
+  ou token. `tests/security/fixtures.test.ts` faz a mesma busca por valores nas fixtures e modelos.
+- **Auditoria**: `pnpm audit --audit-level=high` no CI. O `postcss` fixado pelo Next 15 (8.4.31, vulnerável) é trocado
+  por 8.5.x via `overrides` em `pnpm-workspace.yaml` — remover quando o Next atualizar. Resta um aviso moderado do
+  `esbuild` antigo dentro do `drizzle-kit` (ferramenta de desenvolvimento; não vai para produção).
 - **Uploads CSV** (`/admin/importar`, prompt 11): limite 10 MB (conferido no navegador e no servidor), validação Zod
   linha a linha **refeita no servidor** antes de gravar, gravação em transação (tudo ou nada), registro em
   `ingestion_runs` (`source='csv'`, usuário). Células de texto que começam com `=`, `+`, `-`, `@`, tab ou CR ganham um
@@ -53,4 +68,4 @@
   `admin@exemplo.dev`/`viewer@exemplo.dev`, sem e-mail; `/api/dev/fixtures` grava cenários de teste (só admin). Os dois
   **não existem em produção** (404) e podem ser desligados com `DEV_LOGIN=off`. O parâmetro `next` só aceita caminhos
   do próprio app (sem redirecionamento aberto).
-- **Dependências**: `pnpm audit` no CI; Renovate semanal.
+- **Dependências**: `pnpm audit --audit-level=high` no CI; Renovate semanal.

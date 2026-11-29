@@ -33,7 +33,10 @@
 }
 
 .headline {
-  max-width: 26ch;
+  /* em, not ch: `ch` is the width of the "0" of the font in use, so the column shrank while the fallback font was
+     showing (712 px vs 828 px in Inter); the headline re-wrapped when Inter arrived and pushed the page down —
+     CLS 0.396 on /rotas (prompt 20). 18em = the former 26ch of Inter 800. */
+  max-width: 18em;
   margin: 18px 0 6px;
   font:
     800 clamp(28px, 3.6vw, 46px) / 1.04 var(--font-inter, Inter),
@@ -52,7 +55,7 @@
 }
 
 .lede {
-  max-width: 80ch;
+  max-width: 50.5em; /* the former 80ch of Inter; em keeps it the same in the fallback font (see .headline) */
   margin: 0 0 16px;
   color: var(--mut);
 }

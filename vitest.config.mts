@@ -59,7 +59,7 @@ export default defineConfig({
           name: 'unit',
           environment: 'node',
           include: ['src/**/*.test.ts', 'tests/**/*.test.ts'],
-          exclude: ['tests/live/**', 'node_modules/**', 'src/db/**', 'src/jobs/**', 'src/app/api/**'],
+          exclude: ['tests/live/**', 'tests/security/bundle.test.ts', 'node_modules/**', 'src/db/**', 'src/jobs/**', 'src/app/api/**'],
         },
       },
       {
@@ -87,6 +87,15 @@ export default defineConfig({
           environment: 'jsdom',
           include: ['src/**/*.test.tsx'],
           setupFiles: ['tests/setup-dom.ts'],
+        },
+      },
+      {
+        // Scans the production client bundle: only via `pnpm test:bundle`, after `pnpm build`.
+        extends: true,
+        test: {
+          name: 'bundle',
+          environment: 'node',
+          include: ['tests/security/bundle.test.ts'],
         },
       },
       {

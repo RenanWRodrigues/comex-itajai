@@ -48,6 +48,11 @@
 }
 
 .button {
+  /* Centered by itself: also used on links (<a> styled as a button), which do not center like <button> does. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   min-height: 44px;
   min-width: 44px;
   padding: 0 14px;

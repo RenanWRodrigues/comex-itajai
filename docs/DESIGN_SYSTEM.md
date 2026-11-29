@@ -35,6 +35,16 @@ texto ("meta 95%"), ícone ou posição.
 Inter (Google Fonts, `next/font`). Títulos 800, `letter-spacing:-.04em`, 28–46 px, `text-wrap:balance`.
 Números de KPI 800, 19–28 px, `font-variant-numeric: tabular-nums`. Corpo 15–16 px. Mínimo 12,5 px.
 
+**Sem salto de layout quando a fonte chega** (prompt 20, CLS do Lighthouse):
+- A fonte fica em `src/app/_lib/font.ts` com `display: 'optional'` no build (com o *preload*, Inter chega antes da
+  primeira pintura; se não chegar, a página fica com o fallback calibrado, sem trocar depois). O `next dev` usa
+  `font.dev.ts` (`swap`) por um alias no `next.config.ts`, porque lá o CSS entra por JavaScript e o `optional` nunca
+  aplicaria Inter.
+- Larguras de texto em `em`/`px`/`%`, **nunca `ch`**: `ch` é a largura do "0" da fonte em uso e encolhia a coluna do
+  título enquanto o fallback aparecia (712 px em vez de 828 px). `tokens.test.ts` bloqueia `ch` nos CSS.
+- No Windows o Next 15 não gerava o *preload* da fonte (bug no caminho com barra invertida): `patches/next.patch`
+  corrige; no Linux não muda nada.
+
 ## Fundo espacial (`<Sky />`)
 Camadas fixas atrás do conteúdo (`position:fixed; z-index:0; pointer-events:none`):
 1. Gradientes radiais: violeta (82% 12%), violeta claro (98% 38%), azul (40% 42%), azul (5% 75%), índigo (60% 70%) sobre `linear-gradient(#05061C,#080A2C,#04051A)`.

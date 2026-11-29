@@ -34,11 +34,17 @@ jobs:
         run: pnpm test --coverage
       - name: Build
         run: pnpm build
+      - name: No secrets in the client bundle
+        run: pnpm test:bundle
+      - name: Dependency audit (high and critical)
+        run: pnpm audit --audit-level=high
 
       - name: Install Playwright browser
         run: pnpm exec playwright install --with-deps chromium
       - name: E2E + a11y
         run: pnpm test:e2e
+      - name: Lighthouse budgets (production build)
+        run: pnpm test:perf --skip-build
 
       - name: Upload reports
         if: ${{ !cancelled() }}
@@ -48,6 +54,7 @@ jobs:
           path: |
             coverage/
             playwright-report/
+            .lighthouseci/
             test-results/
           retention-days: 14
 

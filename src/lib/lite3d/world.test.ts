@@ -112,4 +112,19 @@ describe('world', () => {
     expect(fills[0]?.toLowerCase()).toBe(testTheme.highlightLand.toLowerCase());
     expect(fills[1]?.toLowerCase()).toBe(testTheme.land.toLowerCase());
   });
+
+  it('só repete nas bordas o anel que cruza (ou toca) o antimeridiano', () => {
+    const ctx = document.createElement('canvas').getContext('2d')!;
+    const starts: number[] = [];
+    vi.spyOn(ctx, 'moveTo').mockImplementation((x: number) => void starts.push(x));
+    const shape = (name: string, ring: [number, number][]): CountryShape => ({ name, rings: [ring] });
+    const draw = (s: CountryShape) => {
+      starts.length = 0;
+      paintTexture(ctx, [s], { width: 360, height: 180, theme: testTheme });
+      return starts.length - 18; // rings drawn = moveTo calls minus the graticule (13 meridians + 5 parallels)
+    };
+    expect(draw(shape('Meio', [[10, 10], [20, 10], [20, 20]]))).toBe(1);
+    expect(draw(shape('Fiji', [[175, -17], [-178, -17], [-178, -18]]))).toBe(2); // unwraps to 175…182: also at x − W
+    expect(draw(shape('Toca', [[170, 70], [180, 70], [180, 65]]))).toBe(2); // the stroke on lon 180 spills to x = 0
+  });
 });

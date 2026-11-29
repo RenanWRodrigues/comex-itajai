@@ -38,3 +38,14 @@ describe('regra 8 do CLAUDE.md — só tokens nos componentes', () => {
     expect(src).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
   });
 });
+
+describe('larguras que não dependem da fonte (CLS)', () => {
+  // `ch` is the width of the "0" of the font in use: while the fallback font shows (before Inter arrives) a column
+  // sized in ch is narrower, text re-wraps when Inter loads and everything below jumps (CLS 0.396 on /rotas, prompt 20).
+  const sheets = globSync('src/{components,app}/**/*.css');
+
+  it.each(sheets)('%s não dimensiona em ch', (file) => {
+    const src = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(src).not.toMatch(/(?:^|[\s:(,])-?\d*\.?\d+ch\b/m);
+  });
+});

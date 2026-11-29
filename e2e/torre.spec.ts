@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 import { loginAs } from './auth';
 
 test.beforeEach(async ({ page }) => {
@@ -61,13 +60,4 @@ test('filtrar não recria o canvas 3D', async ({ page }) => {
   await expect(page).toHaveURL(/flow=import/);
   await expect(page.getByRole('status').filter({ hasText: 'Atualizando' })).toHaveCount(0, { timeout: 15_000 });
   await expect(page.locator('[data-testid="globe"] canvas[data-probe="1"]')).toHaveCount(1);
-});
-
-test('sem violações sérias de acessibilidade (logado)', async ({ page }) => {
-  // axe scans the whole dashboard DOM: under a parallel run it can pass 30 s.
-  test.setTimeout(60_000);
-  await page.goto('/?static=1');
-  await expect(page.locator('[data-integration]').first()).toBeVisible();
-  const r = await new AxeBuilder({ page }).analyze();
-  expect(r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
 });

@@ -56,7 +56,7 @@
 }
 .email {
   overflow: hidden;
-  max-width: 22ch;
+  max-width: 13.5em; /* not ch: independent of the font in use (no shift when Inter arrives) */
   color: var(--mut);
   font-size: 13px;
   text-overflow: ellipsis;

@@ -1,75 +1,106 @@
-# Kit Claude Code · Ylumora Comex Itajaí
+# Ylumora Comex Itajaí
 
-Tudo o que o Claude Code precisa para construir, do zero e com testes, a **torre de controle de comércio exterior
-marítimo de Itajaí–Navegantes**: dashboards no visual Ylumora AI, gráficos 3D giratórios, KPIs logísticos (OTIF, OTD,
-pontualidade, lead time, desembaraço, demurrage/detention) e integração com Comex Stat, ANTAQ, Banco Central e Portal
-Único Siscomex.
+Torre de controle de comércio exterior marítimo do complexo portuário **Itajaí–Navegantes (SC)**. Une estatísticas
+públicas (Comex Stat, ANTAQ, Banco Central) aos dados operacionais da empresa (embarques, contêineres, eventos,
+faturas de demurrage e o Portal Único Siscomex) e mostra tudo em painéis com a identidade visual Ylumora AI, gráficos
+3D giratórios e, ao lado de cada 3D, a tabela com os valores exatos.
 
-## Conteúdo
+![Torre de controle](docs/img/torre.png)
+
+## O que tem
+| Página | Para que serve |
+|---|---|
+| `/` Torre de controle | OTIF, OTD, pontualidade, lead time, desembaraço, demurrage, contêineres em risco; globo de rotas e barras 3D de demurrage |
+| `/brasil` | Importação e exportação de Brasil, SC e Itajaí (Comex Stat): países, produtos, preço × volume |
+| `/porto` | Atracações e espera para atracar em Itajaí × outros portos (ANTAQ) |
+| `/rotas` | Trânsito real × contratado por rota e armador, rolagens |
+| `/prazos` | Onde o prazo porta a porta é consumido (Gantt por embarque, superfície 3D) |
+| `/demurrage` | Custos por armador, alertas de free time (CSV), conferência de faturas, simulador de free time |
+| `/fontes` | Frescor de cada fonte contra o SLA, últimas execuções, erros e "rodar agora" (admin) |
+| `/admin/importar` | Importação de CSV validada linha a linha (admin) |
+
+Todo dado simulado aparece com o selo **exemplo** e usa armadores e terminais fictícios; portos e rotas são reais.
+
+| Rotas | Demurrage | Fontes |
+|---|---|---|
+| ![Rotas](docs/img/rotas.png) | ![Demurrage](docs/img/demurrage.png) | ![Fontes](docs/img/fontes.png) |
+
+## Como rodar
+Pré-requisitos: Node 22+ (testado no 24), pnpm 10 (`corepack enable`), Git. Docker só para os testes visuais.
+
+```bash
+pnpm install
+pnpm dev                 # http://localhost:3000 — PGlite local (.data/dev) com dados simulados
 ```
-CLAUDE.md                     regras do projeto lidas pelo Claude Code em toda sessão
-README.md                     este guia
-.claude/
-  settings.json               permissões (libera pnpm/testes; bloqueia .env, certificados e ingestão real do Siscomex)
-  skills/                     8 skills: ylumora-design, motor-3d, kpi-comex-maritimo, conector-api, novo-kpi,
-                              testes, siscomex, definicao-de-pronto (com modelos, vetores e script de scaffold)
-  commands/                   /novo-kpi, /novo-conector, /testar, /verificar-fontes, /revisar
-  agents/                     test-engineer, code-reviewer, data-auditor
-docs/
-  ARCHITECTURE.md             camadas, fluxo de dados, modelo de dados (ERD), páginas
-  KPIS.md                     dicionário de indicadores com fórmulas e vetores de teste
-  DATA_SOURCES.md             endpoints, limites e regras de cada fonte
-  DESIGN_SYSTEM.md            tokens, fundo espacial, componentes, regras do 3D
-  TESTING.md                  pirâmide de testes, metas de cobertura, como testar o 3D, CI
-  SECURITY.md                 segredos, certificado e-CNPJ, LGPD, uploads
-  adr/                        4 decisões de arquitetura
-prompts/                      22 prompts (00 a 21), cada um com tarefas, testes prontos e critérios de aceite
-design-reference/
-  comex-itajai-3d.html        protótipo da torre de controle (abrir no navegador)
-  globo-comercio-exterior-3d.html  protótipo do globo "Para onde vai o Brasil?"
-  lite3d.js                   motor 3D de referência (canvas 2D, sem WebGL)
-  assets/                     logo Ylumora AI, fundo espacial 1920×1080, print do site
-  fixtures/                   TopoJSON mínimo para testes do 3D
-data/templates/               modelos de CSV (embarques, contêineres, eventos, faturas)
+Sem `DATABASE_URL` o app usa o PGlite em `.data/dev`, aplica as migrações e carrega a simulação determinística na
+primeira consulta. Para entrar em desenvolvimento:
+- **atalho:** http://localhost:3000/api/dev/login?role=admin (ou `role=viewer`) — só fora de produção;
+- **link mágico:** http://localhost:3000/login com um e-mail de `ALLOWED_EMAIL_DOMAINS`; sem `AUTH_RESEND_KEY` o link
+  aparece no terminal do `pnpm dev`.
+
+Dados públicos reais: `pnpm ingest --source=comexstat` (Comex Stat) e `pnpm ingest --source=bcb` (PTAX). A ANTAQ está
+fora do ar desde 23/06/2026 (`/porto` explica e mostra o estado vazio).
+
+### Variáveis de ambiente (só no servidor)
+| Variável | Para quê |
+|---|---|
+| `DATABASE_URL` | Postgres (Neon) em produção; `pglite://pasta` ou `pglite://memory` fora dela |
+| `AUTH_SECRET` | Obrigatória em produção (Auth.js) |
+| `AUTH_RESEND_KEY`, `AUTH_EMAIL_FROM` | Envio do link de acesso |
+| `ALLOWED_EMAIL_DOMAINS` | Domínios que podem entrar (vazio = ninguém) |
+| `ADMIN_EMAILS` | E-mails que viram administradores no primeiro login |
+| `API_RATE_LIMIT` | Consultas por minuto por usuário na API (padrão 240) |
+| `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPOSITORY`, `GITHUB_DISPATCH_REF` | "Rodar agora" em `/fontes` |
+| `SISCOMEX_*` | Portal Único (veja abaixo) |
+| `RESEND_API_KEY`, `ALERT_EMAIL_*`, `TEAMS_WEBHOOK_URL` | Alertas de free time (no GitHub Actions) |
+
+Detalhes e regras de segredo: [`docs/SECURITY.md`](docs/SECURITY.md).
+
+## Como importar CSV
+1. Entre como administrador e abra **Importar** no menu (`/admin/importar`).
+2. Baixe o modelo do tipo de arquivo (embarques, contêineres, eventos ou faturas) — os mesmos de `data/templates/`:
+   separador `;`, decimal com vírgula, datas `dd/MM/aaaa HH:mm` (horário de Brasília).
+3. Envie o arquivo (até 10 MB). A prévia mostra cada linha com erro, o motivo em português e quantas linhas são válidas.
+4. Confirme: só as linhas válidas são gravadas, tudo numa transação. A importação aparece em `/fontes` (CSV).
+
+Contêineres são validados pelo dígito ISO 6346; textos que começam com `=`, `+`, `-` ou `@` são neutralizados para
+nunca virarem fórmula numa planilha.
+
+## Como configurar o Siscomex (Portal Único)
+O conector consulta **DUIMPs** no perfil `IMPEXP`, com certificado e-CNPJ (mTLS). Até ser ligado, usa um portal
+simulado só sobre declarações simuladas.
+1. No servidor que roda a ingestão (GitHub Actions), cadastre os *secrets*:
+   `SISCOMEX_PFX_BASE64` (o `.pfx` em base64) e `SISCOMEX_PFX_PASSWORD`. O certificado nunca vai para o repositório,
+   para disco persistente nem para o navegador.
+2. Variáveis: `SISCOMEX_ENABLED=true`, `SISCOMEX_ROLE_TYPE=IMPEXP` (padrão) e, para começar, o ambiente de **validação**
+   (padrão de `SISCOMEX_BASE_URL`). Produção exige também `SISCOMEX_ALLOW_PRODUCTION=true`.
+3. Rode `pnpm ingest --source=siscomex` uma vez e confira `/fontes`. O agendamento (`.github/workflows/ingest.yml`)
+   consulta a cada 30 min em dias úteis, nunca autentica com menos de 60 s de intervalo e reutiliza o token.
+
+Regras completas: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) §4. Quando algo falhar: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
+
+## Testes e qualidade
+```bash
+pnpm lint && pnpm typecheck
+pnpm test                # unitários, componentes e integração (Vitest + PGlite)
+pnpm test:e2e            # Playwright (desktop e celular), inclui axe e navegação por teclado
+pnpm test:visual         # screenshots em Linux via Docker
+pnpm build && pnpm test:bundle   # procura segredos no JavaScript enviado ao navegador
+pnpm test:perf           # Lighthouse CI no build de produção (Performance ≥ 85, LCP < 2,5 s, CLS < 0,05, JS < 250 KB)
+pnpm audit --audit-level=high
 ```
+Pirâmide de testes, metas de cobertura e como testar o 3D: [`docs/TESTING.md`](docs/TESTING.md).
 
-## Como usar
-1. Pré-requisitos: Node 20+, pnpm 9+, Git, Claude Code; contas GitHub e Vercel; Neon (Postgres) para staging/produção;
-   opcional: Resend (e-mail) e webhook do Teams. Para o Siscomex: certificado ICP-Brasil e perfil no Portal Único.
-2. Crie um repositório vazio e copie **todo** o conteúdo deste kit para a raiz.
-3. Abra o Claude Code na pasta. Ative o modo de plano e cole `prompts/00-visao-e-plano.md`.
-4. Execute os prompts **na ordem**, um por vez, conferindo os critérios de aceite e fazendo commit ao fim de cada um:
+## Documentação
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — camadas, fluxo de dados, modelo de dados, páginas
+- [`docs/KPIS.md`](docs/KPIS.md) — fórmulas e vetores de teste dos 25 indicadores
+- [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) — endpoints, limites e regras de cada fonte
+- [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — tokens, fundo espacial, componentes, regras do 3D
+- [`docs/SECURITY.md`](docs/SECURITY.md) — acesso, segredos, cabeçalhos, LGPD
+- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — o que fazer quando uma fonte falha, reprocessar, rotacionar certificado
+- [`docs/adr/`](docs/adr) — decisões de arquitetura
 
-| # | Prompt | Entrega | Testes principais |
-|---|---|---|---|
-| 00 | Visão e plano | plano revisado | — |
-| 01 | Bootstrap | app, Vitest, Playwright, CI, regras de camadas | smoke, arquitetura |
-| 02 | Design system | tokens, fundo espacial, componentes | formatadores, componentes, visual, axe |
-| 03 | Motor 3D | globo, barras e superfície 3D em TS | matemática (inclui propriedade), colisão, pixels, snapshot, desempenho |
-| 04 | Domínio e KPIs | 25 KPIs, demurrage, fuso | vetores do KPIS.md, propriedades |
-| 05 | Banco e simulação | schema, repositórios, seed determinístico | migrações, seed, idempotência |
-| 06 | HTTP e fixtures | cliente com retry/limite, logger, gravador | 429/Retry-After, timeout, máscara |
-| 07 | Comex Stat | ingestão Brasil/SC/Itajaí | contrato, mapeamento, incremental |
-| 08 | ANTAQ | atracações e espera | parser `;`/Latin-1, espera em horas |
-| 09 | Banco Central | PTAX e SGS | janelas de 10 anos, fechamento, conversão |
-| 10 | Siscomex | DUIMP/DU-E com mTLS | regra dos 60 s, token 55 min, 401, fixtures limpas |
-| 11 | Importação CSV | upload validado | ISO 6346, mensagens pt-BR, fórmulas neutralizadas |
-| 12 | Ingestão e qualidade | agendamento, frescor, alertas | regras, SLA, alerta sem repetição |
-| 13 | API | endpoints filtrados | filtros, tom pela meta, health |
-| 14 | Gráficos 2D | SVG e tabelas | componentes, visual |
-| 15 | Torre de controle | página `/` | e2e de filtros, 3D, visual, axe |
-| 16 | Brasil e Porto | `/brasil`, `/porto` | recortes, preço × volume |
-| 17 | Rotas e Prazos | `/rotas`, `/prazos` | filtro pelo globo, Gantt, superfície |
-| 18 | Demurrage | `/demurrage` | simulador, CSV, divergência |
-| 19 | Auth e fontes | login, papéis, `/fontes` | redirecionamento, papéis, dispatch |
-| 20 | Qualidade final | a11y, desempenho, segurança, docs | bundle sem segredos, cabeçalhos, Lighthouse |
-| 21 | Deploy | ambientes, agendas, runbook | env, smoke de staging |
-
-5. Durante o trabalho, use os comandos: `/novo-kpi`, `/novo-conector`, `/testar`, `/verificar-fontes`, `/revisar`.
-
-## Pontos a confirmar durante a construção
-Os prompts mandam o Claude Code **gravar respostas reais** antes de codar cada conector. Atenção especial a:
-- Comex Stat: nomes exatos de `details`, `filters` e `metrics`, e o código da URF de Itajaí (descobertos pela própria API).
-- ANTAQ: nomes de arquivos e colunas da base para download.
-- Portal Único: endpoints liberados para o seu perfil, valor do `Role-Type` e limites de consulta vigentes.
-- Os dashboards usam **dados simulados** (armadores e terminais genéricos) até os dados reais da empresa entrarem.
+## Como este repositório foi construído
+O projeto foi construído com o Claude Code a partir de prompts numerados em `prompts/` (00 a 21), executados em ordem,
+cada um com testes e critérios de aceite. `CLAUDE.md` guarda as regras que valem em toda sessão; `.claude/` traz as
+skills, comandos e agentes usados. O prompt 08 (ANTAQ) está adiado até a ANTAQ voltar a publicar os dados abertos.

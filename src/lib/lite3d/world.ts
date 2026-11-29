@@ -99,11 +99,19 @@ export function paintTexture(
   for (const shape of world) {
     const me = shape.name === opts.highlight;
     ctx.beginPath();
-    // Draw each unwrapped ring at its place and shifted one map width left/right, so shapes crossing the
-    // antimeridian appear on both edges of the texture.
-    for (const shift of [-W, 0, W]) {
-      for (const raw of shape.rings) {
-        const ring = unwrapRing(raw);
+    // Each ring is unwrapped once and drawn at its place; only a ring that crosses the antimeridian (unwrapped beyond
+    // ±180°) is drawn again one map width left/right, so it appears on both edges. Drawing every ring three times
+    // (as before) gave the same pixels at ~3× the cost — it dominated the main-thread time of pages with the globe.
+    for (const raw of shape.rings) {
+      const ring = unwrapRing(raw);
+      let min = Infinity;
+      let max = -Infinity;
+      for (const [lon] of ring) {
+        if (lon < min) min = lon;
+        if (lon > max) max = lon;
+      }
+      const shifts = [0, ...(max >= 180 ? [-W] : []), ...(min <= -180 ? [W] : [])]; // touching ±180 too: the stroke spills over
+      for (const shift of shifts) {
         ring.forEach(([lon, lat], i) => {
           const x = ((lon + 180) / 360) * W + shift;
           const y = ((90 - lat) / 180) * H;

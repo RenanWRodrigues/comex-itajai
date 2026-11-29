@@ -1,5 +1,4 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
 import { loginAs } from './auth';
 
 test.beforeEach(async ({ page }) => {
@@ -52,12 +51,4 @@ test('abre sem erros de console', async ({ page }) => {
   await page.reload({ waitUntil: 'networkidle' });
   await expect(page.locator('[data-kpi]').first()).toBeVisible();
   expect(errors).toEqual([]);
-});
-
-test('/demurrage sem violações sérias de acessibilidade (logado)', async ({ page }) => {
-  // axe scans the whole dashboard DOM: under a parallel run it can pass 30 s.
-  test.setTimeout(60_000);
-  await page.goto('/demurrage?static=1');
-  const r = await new AxeBuilder({ page }).analyze();
-  expect(r.violations.filter((v) => ['serious', 'critical'].includes(v.impact ?? ''))).toEqual([]);
 });

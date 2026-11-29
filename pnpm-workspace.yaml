@@ -1,6 +1,17 @@
 onlyBuiltDependencies:
   - esbuild
 
+# Security (prompt 20): Next 15 pins postcss 8.4.31, affected by GHSA-r28c-9q8g-f849 and GHSA-6g55-p6wh-862q (high:
+# source map path traversal). 8.5.x is semver-compatible; remove when Next ships a patched postcss.
+overrides:
+  'next>postcss': ^8.5.23
+# Next 15.5 on Windows: next-font-manifest-plugin looks for '/next-font-loader/index.js?' in webpack requests, which use
+# backslashes on Windows, so the font manifest came out empty and no font preload was emitted (Linux/Vercel were fine).
+# Without the preload Inter arrived after the first paint (CLS) or, with font-display 'optional', never showed.
+# The patch normalises the slashes; a no-op on Linux. Remove when Next fixes it upstream (prompt 20).
+patchedDependencies:
+  next: patches/next.patch
+
 # eslint-config-next 15 loads its plugins by name through FlatCompat
 publicHoistPattern:
   - '*eslint*'
