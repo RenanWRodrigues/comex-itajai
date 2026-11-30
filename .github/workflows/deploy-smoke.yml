@@ -1,0 +1,42 @@
+# Post-deploy smoke (prompt 21): Vercel reports each deployment to GitHub (deployment_status). When a deploy of the
+# `staging` branch or of production succeeds, e2e/staging.smoke.spec.ts runs against its URL: /api/health answers,
+# the control tower loads for a real viewer session and shows no "exemplo" seal, the dev login does not exist.
+# Secrets per GitHub Environment: SMOKE_SESSION_TOKEN (`pnpm -s smoke:session | gh secret set …`) and
+# VERCEL_AUTOMATION_BYPASS_SECRET (Vercel → Settings → Deployment Protection → Protection Bypass for Automation).
+name: Deploy smoke
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      (github.event.deployment.environment == 'Production' || github.event.deployment.ref == 'staging')
+    runs-on: ubuntu-latest
+    environment: ${{ github.event.deployment.environment == 'Production' && 'production' || 'staging' }}
+    timeout-minutes: 15
+    env:
+      PLAYWRIGHT_BASE_URL: ${{ github.event.deployment_status.environment_url || github.event.deployment_status.target_url }}
+      SMOKE_SESSION_TOKEN: ${{ secrets.SMOKE_SESSION_TOKEN }}
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: ./.github/actions/setup
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Smoke against ${{ env.PLAYWRIGHT_BASE_URL }}
+        run: pnpm test:smoke
+      - name: Upload report
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

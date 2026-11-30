@@ -12,6 +12,7 @@
 | E2E | Playwright | `e2e/*.spec.ts` | filtros recalculam KPIs, navegação, upload CSV |
 | Visual | Playwright screenshots | `e2e/visual/*.spec.ts` | fundo Ylumora, layout, 3D renderizado (tolerância 2%). Sempre em Linux: `pnpm test:visual` usa a imagem `mcr.microsoft.com/playwright` via Docker fora do Linux, e o CI roda na mesma imagem |
 | A11y | @axe-core/playwright | `e2e/a11y.spec.ts` | zero violações sérias/críticas |
+| Smoke pós-deploy | Playwright (projeto `smoke`) | `e2e/*.smoke.spec.ts` | contra a URL publicada (`pnpm test:smoke`, `deploy-smoke.yml`): health ok, torre sem selo "exemplo", sem login de desenvolvimento |
 | Ao vivo | Vitest (`--project live`) | `tests/live/*.test.ts` | APIs reais ainda batem com o schema (nightly) |
 
 ## Metas de cobertura (falham o CI)
@@ -82,4 +83,6 @@
 ## CI (GitHub Actions `ci.yml`)
 lint → typecheck → test (cobertura) → build → bundle sem segredos → audit → e2e + a11y → Lighthouse → visual
 (Chromium) → upload de relatórios.
-`nightly.yml`: `pnpm test:live` + ingestão em homologação; abre issue automática se um contrato quebrar.
+`nightly.yml`: `pnpm test:live` (abre — ou comenta — a issue "Contrato de API quebrado" quando falha) + ingestão das
+fontes públicas em staging. `deploy-smoke.yml`: smoke depois de cada deploy de staging e produção.
+E2E local roda com 2 workers (como no CI): mais que isso sobrecarrega o `next dev` e os testes estouram o tempo.

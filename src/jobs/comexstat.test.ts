@@ -21,6 +21,11 @@ describe('janela e pedaços', () => {
     expect(windowFor('2026-10', '2026-10')).toEqual({ from: '2026-08', to: '2026-10' });
     expect(windowFor('2026-01', '2026-02')).toEqual({ from: '2025-11', to: '2026-02' });
   });
+  it('carga histórica (bootstrap): `since` antecipa o início, nunca o atrasa', () => {
+    expect(windowFor(null, '2026-10', '2023-11')).toEqual({ from: '2023-11', to: '2026-10' });
+    expect(windowFor('2026-10', '2026-10', '2023-11')).toEqual({ from: '2023-11', to: '2026-10' });
+    expect(windowFor('2026-10', '2026-10', '2026-10')).toEqual({ from: '2026-08', to: '2026-10' });
+  });
   it('pedaços nunca atravessam o ano (a API devolveria vazio)', () => {
     expect(chunkMonths('2025-11', '2026-04', 3)).toEqual([['2025-11', '2025-12'], ['2026-01', '2026-02', '2026-03'], ['2026-04']]);
     expect(chunkMonths('2025-01', '2026-10', 12).map((c) => [c[0], c.at(-1)])).toEqual([

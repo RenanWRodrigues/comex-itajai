@@ -21,6 +21,8 @@ export type IngestBcbOpts = {
   api?: BcbApi;
   log?: Logger;
   currencies?: readonly (typeof CURRENCIES)[number][];
+  /** First day of a history load (`pnpm bootstrap:prod`): moves the start earlier, never later. */
+  since?: LocalDate;
 };
 
 /** [from, to] in calendar-year windows. */
@@ -46,7 +48,8 @@ export async function ingestBcb(db: Db, opts: IngestBcbOpts = {}): Promise<JobRe
 
   for (const currency of opts.currencies ?? CURRENCIES) {
     const last = await repo.lastDate(currency);
-    const from = last ? addDaysLocal(last, -REVISION_DAYS) : `${Number(today.slice(0, 4)) - 1}-01-01`;
+    const base = last ? addDaysLocal(last, -REVISION_DAYS) : `${Number(today.slice(0, 4)) - 1}-01-01`;
+    const from = opts.since && opts.since < base ? opts.since : base;
     for (const [a, b] of yearWindows(from, today)) {
       const rates = await api.ptax(currency, a, b);
       const n = await repo.upsert(rates);

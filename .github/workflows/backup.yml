@@ -1,0 +1,52 @@
+# Weekly encrypted export of the operational tables (prompt 21). Neon's point-in-time restore is the first line of
+# defence (configured in the Neon console, docs/RUNBOOK.md §5); this export is the copy that survives outside Neon.
+# Only what cannot be re-ingested from the public sources: the company's operation, user roles and the ingestion
+# history. Never sessions, accounts or verification tokens. The dump goes straight from pg_dump into gpg (AES-256,
+# BACKUP_PASSPHRASE): no plaintext copy touches the disk or the artifact.
+name: Backup
+
+on:
+  schedule:
+    - cron: '0 8 * * 0' # Sundays 05:00 BRT
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    concurrency: { group: backup, cancel-in-progress: false }
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+      # pg_dump must be >= the server's major version (Neon: 17 by default; set the variable if the project differs).
+      PG_MAJOR: ${{ vars.PG_MAJOR || '17' }}
+    steps:
+      - name: Check configuration
+        run: |
+          test -n "$DATABASE_URL" || { echo "::error::DATABASE_URL ausente no ambiente production"; exit 1; }
+          test ${#BACKUP_PASSPHRASE} -ge 20 || { echo "::error::BACKUP_PASSPHRASE ausente ou com menos de 20 caracteres"; exit 1; }
+      - name: Install pg_dump ${{ env.PG_MAJOR }}
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends "postgresql-client-${PG_MAJOR}"
+      - name: Dump and encrypt
+        run: |
+          set -o pipefail
+          file="comex-operacional-$(date -u +%Y-%m-%d).dump.gpg"
+          tables=(carriers terminals shipments shipment_events containers customs_declarations demurrage_invoices port_calls alerts_sent users ingestion_runs data_quality_issues)
+          args=(); for t in "${tables[@]}"; do args+=(--table="public.${t}"); done
+          "/usr/lib/postgresql/${PG_MAJOR}/bin/pg_dump" --format=custom --no-owner --no-privileges "${args[@]}" "$DATABASE_URL" \
+            | gpg --batch --yes --symmetric --cipher-algo AES256 --passphrase-fd 3 --output "$file" 3<<<"$BACKUP_PASSPHRASE"
+          test -s "$file"
+          echo "BACKUP_FILE=$file" >> "$GITHUB_ENV"
+          ls -l "$file"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BACKUP_FILE }}
+          path: ${{ env.BACKUP_FILE }}
+          retention-days: 90
+          compression-level: 0

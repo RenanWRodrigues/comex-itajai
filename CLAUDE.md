@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Ylumora Comex Itajaí
 
-> **Estado atual:** prompts 00–07 e 09–20 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
+> **Estado atual:** prompts 00–07 e 09–21 concluídos (esqueleto, testes, design system em `/_design`, motor 3D em `/_3d`,
 > domínio e os 25 KPIs em `src/domain`, banco + repositórios + simulação em `src/db`, cliente HTTP + logger + fixtures
 > + executor de ingestão, conectores Comex Stat, Banco Central e Siscomex, importação de CSV, agendamento em
 > `.github/workflows/ingest.yml`, qualidade de dados, frescor e alertas de free time em `src/jobs`, API interna em
@@ -12,12 +12,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > 2D SVG + tabela ordenável em `src/components/charts`, com catálogo em `/_design` — e a torre de controle em `/`
 > com dados do banco, filtros na URL, globo e barras 3D; `/brasil` com Comex Stat real e `/porto` à espera da ANTAQ; `/rotas`, `/prazos` e `/demurrage` com simulador de free time e CSV de alertas; login por e-mail (Auth.js), papéis, menu e `/fontes`;
 > CSP com nonce, cabeçalhos de segurança, limite de consultas por usuário, axe e teclado em todas as páginas,
-> Lighthouse CI e varredura de segredos no bundle; README do produto e `docs/RUNBOOK.md`).
+> Lighthouse CI e varredura de segredos no bundle; README do produto e `docs/RUNBOOK.md`; deploy Vercel `gru1` + Neon
+> com preview/staging/produção, variáveis validadas em `src/lib/env.ts`, trava de migração destrutiva,
+> `pnpm bootstrap:prod`, alertas de operação no Teams, backup semanal criptografado e smoke pós-deploy — ADR 0005).
 > `pnpm ingest --source=comexstat|bcb` funciona; Siscomex roda simulado por padrão (real só pelo usuário, com
 > certificado, na validação). Importação de CSV em `/admin/importar` (só admin). Tudo exige sessão do Auth.js, menos
 > `/login` e `/api/health`.
 > **Prompt 08 (ANTAQ) adiado**: o download da ANTAQ está fora do ar desde 23/06/2026 (docs/DATA_SOURCES.md §2).
-> Próximo: `prompts/21-deploy-e-operacao.md`.
+> Próximo: publicar (RUNBOOK §6–7: repositório, Neon, Vercel, secrets) e o prompt 08 quando a ANTAQ voltar.
 
 Torre de controle de comércio exterior marítimo com foco no complexo portuário de Itajaí–Navegantes (SC).
 Une estatísticas públicas (Comex Stat, ANTAQ, Banco Central) a dados operacionais da empresa (ERP/TMS, armadores,
@@ -63,6 +65,10 @@ pnpm job:quality         # regras de qualidade + frescor → data_quality_issues
 pnpm job:alerts          # alertas de free time (e-mail Resend / Teams; sem canal configurado só registra no log)
 pnpm job:freshness       # frescor de cada fonte (sai com 1 se alguma atrasou)
 pnpm fixtures:record --source=<fonte>   # grava respostas reais em tests/fixtures (revise antes de commitar)
+pnpm job:ops             # alertas de operação no Teams (2 falhas seguidas, fonte fora do SLA)
+pnpm bootstrap:prod      # primeira carga de staging/produção (idempotente; precisa de rede e DATABASE_URL)
+pnpm vercel-build        # build da Vercel: valida env → next build → migra (trava destrutiva; ALLOW_DESTRUCTIVE_MIGRATIONS=<tag>)
+pnpm test:smoke          # smoke contra um deploy: PLAYWRIGHT_BASE_URL + SMOKE_SESSION_TOKEN (pnpm -s smoke:session)
 ```
 
 ## Estrutura

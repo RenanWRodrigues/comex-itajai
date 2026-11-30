@@ -72,3 +72,15 @@
   **não existem em produção** (404) e podem ser desligados com `DEV_LOGIN=off`. O parâmetro `next` só aceita caminhos
   do próprio app (sem redirecionamento aberto).
 - **Dependências**: `pnpm audit --audit-level=high` no CI; Renovate semanal.
+- **Deploy** (prompt 21, `docs/adr/0005-deploy.md`): cada ambiente (preview, staging, produção) tem banco, `AUTH_SECRET`
+  e GitHub Environment próprios — um segredo de staging nunca abre produção. `src/lib/env.ts` recusa subir sem as
+  variáveis obrigatórias, com `AUTH_SECRET` curto, com PGlite ou com `APP_NOW` num ambiente publicado; as mensagens
+  citam o nome da variável, nunca o valor. "Rodar agora" dispara só o ambiente do próprio deploy (nunca em preview).
+- **Previews**: branch do Neon criado a partir de `preview-base` (vazio + simulação), nunca de produção — PRs não
+  veem dados reais. Proteção de deploy da Vercel ligada; a automação passa só com `VERCEL_AUTOMATION_BYPASS_SECRET`.
+- **Sessão do smoke**: `pnpm smoke:session` cria uma sessão de **leitura** (`smoke@exemplo.dev`, 90 dias) e imprime só
+  o token, direto para `gh secret set`. Rotacione a cada 90 dias; revogue apagando as linhas do usuário em `sessions`.
+- **Backup** (`.github/workflows/backup.yml`): só tabelas operacionais (sem `sessions`, `accounts`,
+  `verification_tokens`), criptografadas com AES-256 (`gpg`, `BACKUP_PASSPHRASE`) antes de sair do runner; artefato
+  privado por 90 dias. Guarde a senha também fora do GitHub, senão o backup é irrecuperável.
+- **Migrações destrutivas** só com aprovação por nome (`ALLOW_DESTRUCTIVE_MIGRATIONS`), removida após o deploy.

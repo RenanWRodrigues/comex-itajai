@@ -4,8 +4,9 @@
  * just a pt-BR message and the HTTP status, never the token, the URL with credentials or GitHub's body.
  */
 import type { User } from '@/lib/auth/session';
+import { appEnvOf } from '@/lib/env';
 
-export const DISPATCH_TASKS = ['bcb', 'comexstat', 'antaq', 'siscomex', 'quality', 'alerts'] as const;
+export const DISPATCH_TASKS = ['bcb', 'comexstat', 'antaq', 'siscomex', 'quality', 'alerts', 'ops'] as const;
 export type DispatchTask = (typeof DISPATCH_TASKS)[number];
 export type DispatchResult = { ok: boolean; message: string };
 
@@ -18,6 +19,11 @@ export async function dispatchWorkflow(user: User | null, task: string, opts: { 
   const env = opts.env ?? process.env;
   if (user?.role !== 'admin') return { ok: false, message: 'Só administradores podem disparar a ingestão.' };
   if (!(DISPATCH_TASKS as readonly string[]).includes(task)) return { ok: false, message: 'Tarefa desconhecida.' };
+  // The workflow takes its secrets (DATABASE_URL…) from the GitHub Environment named here: staging must never start
+  // the production ingestion. A preview's database (a PR's Neon branch) belongs to no scheduled environment.
+  const appEnv = appEnvOf(env);
+  if (appEnv === 'preview') return { ok: false, message: 'Disparo manual não existe em preview: o banco deste deploy é um branch temporário.' };
+  const environment = appEnv === 'staging' ? 'staging' : 'production';
   const token = env.GITHUB_DISPATCH_TOKEN?.trim();
   const repo = env.GITHUB_REPOSITORY?.trim();
   const ref = env.GITHUB_DISPATCH_REF?.trim() || 'main';
@@ -34,7 +40,7 @@ export async function dispatchWorkflow(user: User | null, task: string, opts: { 
         'Content-Type': 'application/json',
         'User-Agent': 'ylumora-comex-itajai',
       },
-      body: JSON.stringify({ ref, inputs: { task } }),
+      body: JSON.stringify({ ref, inputs: { task, environment } }),
       signal: AbortSignal.timeout(15_000),
     });
     if (res.status === 204) return { ok: true, message: `Ingestão "${task}" solicitada. Acompanhe a execução no GitHub Actions; esta página atualiza na próxima visita.` };

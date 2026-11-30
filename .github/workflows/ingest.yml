@@ -17,12 +17,19 @@ on:
       task:
         description: Tarefa
         type: choice
-        options: [bcb, comexstat, antaq, siscomex, quality, alerts]
+        options: [bcb, comexstat, antaq, siscomex, quality, alerts, ops]
       force:
         description: Reprocessar mesmo sem novidade na fonte
         type: boolean
         default: false
+      environment:
+        description: Ambiente (secrets do GitHub Environment de mesmo nome)
+        type: choice
+        options: [production, staging]
+        default: production
 
+# Secrets come from the GitHub Environment of the job (prompt 21): `production` on schedule, or the one picked in a
+# manual run. Each environment has its own DATABASE_URL (Neon main branch / staging branch) and channels.
 env:
   TZ: America/Sao_Paulo
   LOG_LEVEL: info
@@ -35,8 +42,9 @@ jobs:
   bcb:
     if: github.event.schedule == '0 17 * * 1-5' || inputs.task == 'bcb'
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'production' }}
     timeout-minutes: 15
-    concurrency: { group: ingest-bcb, cancel-in-progress: false }
+    concurrency: { group: "ingest-bcb-${{ inputs.environment || 'production' }}", cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -45,8 +53,9 @@ jobs:
   comexstat:
     if: github.event.schedule == '0 10 * * *' || inputs.task == 'comexstat'
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'production' }}
     timeout-minutes: 60
-    concurrency: { group: ingest-comexstat, cancel-in-progress: false }
+    concurrency: { group: "ingest-comexstat-${{ inputs.environment || 'production' }}", cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -55,8 +64,9 @@ jobs:
   antaq:
     if: github.event.schedule == '0 9 * * 1' || inputs.task == 'antaq'
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'production' }}
     timeout-minutes: 30
-    concurrency: { group: ingest-antaq, cancel-in-progress: false }
+    concurrency: { group: "ingest-antaq-${{ inputs.environment || 'production' }}", cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -66,8 +76,9 @@ jobs:
     # Only with the real connector switched on (repository variable SISCOMEX_ENABLED=true).
     if: vars.SISCOMEX_ENABLED == 'true' && (github.event.schedule == '*/30 11-21 * * 1-5' || github.event.schedule == '0 22 * * 1-5' || inputs.task == 'siscomex')
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'production' }}
     timeout-minutes: 25
-    concurrency: { group: ingest-siscomex, cancel-in-progress: false }
+    concurrency: { group: "ingest-siscomex-${{ inputs.environment || 'production' }}", cancel-in-progress: false }
     env:
       SISCOMEX_ENABLED: 'true'
       SISCOMEX_BASE_URL: ${{ vars.SISCOMEX_BASE_URL }}
@@ -84,8 +95,9 @@ jobs:
   quality:
     if: github.event.schedule == '30 10 * * *' || inputs.task == 'quality'
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'production' }}
     timeout-minutes: 15
-    concurrency: { group: job-quality, cancel-in-progress: false }
+    concurrency: { group: "job-quality-${{ inputs.environment || 'production' }}", cancel-in-progress: false }
     env:
       SISCOMEX_ENABLED: ${{ vars.SISCOMEX_ENABLED }}
     steps:
@@ -94,11 +106,13 @@ jobs:
       - run: pnpm job:quality
 
   alerts:
-    if: github.event.schedule == '15 * * * *' || inputs.task == 'alerts'
+    if: github.event.schedule == '15 * * * *' || inputs.task == 'alerts' || inputs.task == 'ops'
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment || 'production' }}
     timeout-minutes: 10
-    concurrency: { group: job-alerts, cancel-in-progress: false }
+    concurrency: { group: "job-alerts-${{ inputs.environment || 'production' }}", cancel-in-progress: false }
     env:
+      SISCOMEX_ENABLED: ${{ vars.SISCOMEX_ENABLED }}
       ALERT_THRESHOLD: ${{ vars.ALERT_THRESHOLD }}
       ALERT_EMAIL_FROM: ${{ vars.ALERT_EMAIL_FROM }}
       ALERT_EMAIL_TO: ${{ vars.ALERT_EMAIL_TO }}
@@ -108,3 +122,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - run: pnpm job:alerts
+      # Platform incidents to Teams: 2 failed ingestions in a row or a source past its SLA (src/jobs/ops.ts).
+      - name: Operations alerts
+        if: ${{ !cancelled() }}
+        run: pnpm job:ops

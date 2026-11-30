@@ -52,7 +52,12 @@ fora do ar desde 23/06/2026 (`/porto` explica e mostra o estado vazio).
 | `API_RATE_LIMIT` | Consultas por minuto por usuário na API (padrão 240) |
 | `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPOSITORY`, `GITHUB_DISPATCH_REF` | "Rodar agora" em `/fontes` |
 | `SISCOMEX_*` | Portal Único (veja abaixo) |
-| `RESEND_API_KEY`, `ALERT_EMAIL_*`, `TEAMS_WEBHOOK_URL` | Alertas de free time (no GitHub Actions) |
+| `RESEND_API_KEY`, `ALERT_EMAIL_*`, `TEAMS_WEBHOOK_URL` | Alertas de free time e de operação (no GitHub Actions) |
+| `APP_ENV`, `STAGING_BRANCH` | Ambiente (`development`, `preview`, `staging`, `production`); na Vercel é deduzido sozinho |
+| `ALLOW_DESTRUCTIVE_MIGRATIONS` | Aprova pelo nome uma migração destrutiva no deploy (apague depois) |
+| `BACKUP_PASSPHRASE`, `SMOKE_SESSION_TOKEN`, `VERCEL_AUTOMATION_BYPASS_SECRET` | Backup semanal e smoke pós-deploy (GitHub Environments) |
+
+Em produção o servidor não sobe com variável faltando: o build e a largada listam o que falta (`src/lib/env.ts`).
 
 Detalhes e regras de segredo: [`docs/SECURITY.md`](docs/SECURITY.md).
 
@@ -79,6 +84,19 @@ simulado só sobre declarações simuladas.
 
 Regras completas: [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) §4. Quando algo falhar: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
 
+## Deploy
+Vercel (região São Paulo) + Neon, com três ambientes — `preview` (cada PR, dados simulados), `staging` (branch
+`staging`, fontes públicas reais) e `production` (`main`). O build (`pnpm vercel-build`) valida as variáveis, roda
+`next build` e só então aplica as migrações, travando as destrutivas. Passo a passo, primeira carga
+(`pnpm bootstrap:prod`) e checklist de go-live: [`docs/RUNBOOK.md`](docs/RUNBOOK.md) §6–7; decisões em
+[`docs/adr/0005-deploy.md`](docs/adr/0005-deploy.md).
+
+```bash
+pnpm bootstrap:prod      # primeira carga de um banco novo (migrações, portos/rotas, 36 meses de Comex Stat, 3 anos de PTAX)
+pnpm job:ops             # alertas de operação no Teams (ingestão falhou 2× seguidas, fonte fora do SLA)
+pnpm test:smoke          # smoke contra um deploy (PLAYWRIGHT_BASE_URL + SMOKE_SESSION_TOKEN)
+```
+
 ## Testes e qualidade
 ```bash
 pnpm lint && pnpm typecheck
@@ -97,7 +115,7 @@ Pirâmide de testes, metas de cobertura e como testar o 3D: [`docs/TESTING.md`](
 - [`docs/DATA_SOURCES.md`](docs/DATA_SOURCES.md) — endpoints, limites e regras de cada fonte
 - [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) — tokens, fundo espacial, componentes, regras do 3D
 - [`docs/SECURITY.md`](docs/SECURITY.md) — acesso, segredos, cabeçalhos, LGPD
-- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — o que fazer quando uma fonte falha, reprocessar, rotacionar certificado
+- [`docs/RUNBOOK.md`](docs/RUNBOOK.md) — fonte falhou, reprocessar, certificado, migrações e backups, deploy, go-live
 - [`docs/adr/`](docs/adr) — decisões de arquitetura
 
 ## Como este repositório foi construído

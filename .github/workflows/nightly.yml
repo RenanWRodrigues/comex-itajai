@@ -8,18 +8,56 @@ on:
 env:
   TZ: America/Sao_Paulo
 
+permissions:
+  contents: read
+
 jobs:
   live-contracts:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/setup
       - name: Contract tests against the real public APIs
         run: pnpm test:live
-      # Prompt 21 adds: staging ingestion and an automatic issue when a contract breaks.
+      # A broken contract means a source changed its format (CLAUDE.md: stop, record the fixture, update Zod and
+      # DATA_SOURCES.md). One open issue at a time: later failures comment on it instead of opening duplicates.
+      - name: Open or update the "contract broken" issue
+        if: ${{ failure() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Contrato de API quebrado (nightly)"
+          body="Os testes de contrato contra as APIs reais falharam: ${RUN_URL}
+
+          Passos (docs/RUNBOOK.md §1, erro de validação): \`pnpm fixtures:record --source=<fonte>\`, atualizar o schema Zod e o docs/DATA_SOURCES.md no mesmo commit."
+          gh label create contrato --color B60205 --description "Contrato de API externa quebrado" 2>/dev/null || true
+          num=$(gh issue list --state open --label contrato --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body "Falhou de novo: ${RUN_URL}"
+          else
+            gh issue create --title "$title" --label contrato --body "$body"
+          fi
+
+  # Staging follows the public sources every night with the same code as production (secrets of the `staging`
+  # GitHub Environment), so a change in a source shows up there before it reaches production data.
+  staging-ingest:
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 60
+    concurrency: { group: nightly-staging-ingest, cancel-in-progress: false }
+    env:
+      LOG_LEVEL: info
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: pnpm ingest --source=comexstat
+      - if: ${{ !cancelled() }}
+        run: pnpm ingest --source=bcb
+      - if: ${{ !cancelled() }}
+        run: pnpm job:quality

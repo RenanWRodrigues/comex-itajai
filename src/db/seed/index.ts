@@ -18,6 +18,16 @@ import { ROUTES } from './routes';
 import { simulate, SIM_SEED, type Simulation } from './simulate';
 import { TERMINALS } from './terminals';
 
+/**
+ * Real reference data only — ports and routes (with waypoints), which may be real (CLAUDE.md rule 6). Used by
+ * `pnpm bootstrap:prod`; carriers and terminals of the seed are generic simulation entities and stay out of it.
+ */
+export async function seedPortsAndRoutes(db: Db): Promise<void> {
+  const ref = referenceRepo(db);
+  await ref.upsertPorts(PORTS);
+  await ref.upsertRoutes(ROUTES);
+}
+
 export async function seedReference(db: Db): Promise<void> {
   const ref = referenceRepo(db);
   await ref.upsertPorts(PORTS);

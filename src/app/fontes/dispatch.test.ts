@@ -27,7 +27,7 @@ it('dispara workflow só para admin e sem expor o token', async () => {
   const ok = await dispatchWorkflow(admin, 'bcb', { env });
   expect(ok.ok).toBe(true);
   expect(auth).toBe(`Bearer ${TOKEN}`);
-  expect(body).toEqual({ ref: 'main', inputs: { task: 'bcb' } });
+  expect(body).toEqual({ ref: 'main', inputs: { task: 'bcb', environment: 'production' } });
   expect(JSON.stringify(ok)).not.toContain(TOKEN);
 
   // viewer: refused before any request (MSW would fail an unexpected call)
@@ -56,6 +56,22 @@ describe('dispatchWorkflow', () => {
     expect((await dispatchWorkflow(admin, 'bcb', { env: { ...env, GITHUB_REPOSITORY: 'x/y/../z?' } })).message).toMatch(/não configurado/);
   });
 
+  it('o deploy de staging dispara a ingestão de staging; preview não dispara nada', async () => {
+    let body: unknown;
+    server.use(
+      http.post(URL_, async ({ request }) => {
+        body = await request.json();
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    await dispatchWorkflow(admin, 'bcb', { env: { ...env, VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'staging' } });
+    expect(body).toEqual({ ref: 'main', inputs: { task: 'bcb', environment: 'staging' } });
+    await dispatchWorkflow(admin, 'ops', { env: { ...env, VERCEL_ENV: 'production' } });
+    expect(body).toEqual({ ref: 'main', inputs: { task: 'ops', environment: 'production' } });
+    // Preview (a PR's Neon branch): no scheduled environment owns that database — refused before any request.
+    expect((await dispatchWorkflow(admin, 'bcb', { env: { ...env, VERCEL_ENV: 'preview', VERCEL_GIT_COMMIT_REF: 'feat/x' } })).message).toMatch(/preview/);
+  });
+
   it('usa o ref configurado', async () => {
     let body: unknown;
     server.use(
@@ -65,6 +81,6 @@ describe('dispatchWorkflow', () => {
       }),
     );
     await dispatchWorkflow(admin, 'alerts', { env: { ...env, GITHUB_DISPATCH_REF: 'release' } });
-    expect(body).toEqual({ ref: 'release', inputs: { task: 'alerts' } });
+    expect(body).toEqual({ ref: 'release', inputs: { task: 'alerts', environment: 'production' } });
   });
 });

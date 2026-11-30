@@ -23,10 +23,14 @@ export default defineConfig({
     locale: 'pt-BR',
     timezoneId: 'America/Sao_Paulo',
     trace: 'on-first-retry',
+    // Deployed smoke: Vercel Deployment Protection lets automation through with this header (project secret).
+    ...(process.env.VERCEL_AUTOMATION_BYPASS_SECRET ? { extraHTTPHeaders: { 'x-vercel-protection-bypass': process.env.VERCEL_AUTOMATION_BYPASS_SECRET } } : {}),
   },
   projects: [
-    { name: 'chromium', testIgnore: /visual\//, use: { ...devices['Desktop Chrome'] } },
-    { name: 'mobile', testIgnore: /visual\//, use: { ...devices['Pixel 7'] } },
+    { name: 'chromium', testIgnore: [/visual\//, /\.smoke\.spec\.ts$/], use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile', testIgnore: [/visual\//, /\.smoke\.spec\.ts$/], use: { ...devices['Pixel 7'] } },
+    // Post-deploy smoke against PLAYWRIGHT_BASE_URL (`pnpm test:smoke`, .github/workflows/deploy-smoke.yml).
+    { name: 'smoke', testMatch: /\.smoke\.spec\.ts$/, use: { ...devices['Desktop Chrome'] } },
     {
       // Screenshot comparisons. Baselines must be generated on Linux (CI or the Playwright
       // Docker image): font rendering differs on Windows/macOS and would always mismatch.

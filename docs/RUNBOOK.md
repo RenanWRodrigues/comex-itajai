@@ -62,3 +62,73 @@ O Claude Code não roda a ingestão real do Siscomex (`.claude/settings.json`): 
   `GITHUB_REPOSITORY` ou `GITHUB_DISPATCH_REF` no servidor.
 - **Retenção LGPD**: `pnpm db:prune --dry-run` conta o que sairia (padrão 60 meses, `DATA_RETENTION_MONTHS`); sem
   `--dry-run` apaga.
+- **Alerta no Teams "falhou 2 vezes seguidas" / "passou do prazo"**: vem de `pnpm job:ops` (a cada hora, junto dos
+  alertas de free time). Siga a seção 1 para a fonte citada. O aviso sai uma vez por incidente; acompanhe em `/fontes`.
+
+## 5. Migrações e backups
+**Migração destrutiva.** O build de staging/produção para com "Migração destrutiva pendente" quando uma migração
+nova tem `DROP TABLE/COLUMN`, `TRUNCATE`, `DELETE`, `ALTER COLUMN … TYPE` ou `RENAME`. Nada foi aplicado.
+1. Confirme que a mudança é intencional e que o código novo não lê mais o que vai sumir (prefira duas etapas: um
+   deploy que para de usar a coluna, outro que a remove).
+2. Garanta um ponto de restauração: o point-in-time do Neon cobre a janela configurada; para uma cópia fora do Neon,
+   rode *Actions → Backup → Run workflow*.
+3. Aprove só aquela migração: na Vercel, `ALLOW_DESTRUCTIVE_MIGRATIONS=<tag>` (ex.: `0004_drop_legacy`) no ambiente,
+   faça o redeploy e **apague a variável** depois.
+
+**Restaurar.**
+- Erro recente (dados apagados, migração ruim): Neon → *Branches → Restore* para o instante anterior (point-in-time).
+  Restaure primeiro num branch novo, confira, e só então troque o `DATABASE_URL`.
+- A partir do export semanal: baixe o artefato `comex-operacional-AAAA-MM-DD.dump.gpg` (*Actions → Backup*, 90 dias)
+  e, numa máquina confiável:
+  `gpg --decrypt comex-operacional-AAAA-MM-DD.dump.gpg > dump && pg_restore --no-owner --data-only -d "$DATABASE_URL" dump && rm dump`.
+  O export tem só as tabelas operacionais; Comex Stat e PTAX voltam com `pnpm bootstrap:prod`.
+- Ensaie a restauração num branch do Neon a cada trimestre.
+
+## 6. Ambientes e deploy
+Decisões em `docs/adr/0005-deploy.md`. Preparação (uma vez):
+1. **GitHub**: repositório privado, `main` protegida (exige o workflow **CI** verde e PR):
+   `gh api -X PUT repos/<dono>/<repo>/branches/main/protection --input .github/branch-protection.json`.
+   Crie os *Environments* `production` e `staging` (Settings → Environments).
+2. **Neon**: projeto na região de São Paulo (ou a mais próxima), com point-in-time ligado. Branches: principal
+   (produção), `staging` e `preview-base` **vazio** (nunca derivado de produção). Integração Neon ↔ Vercel criando um
+   branch por preview a partir de `preview-base`.
+3. **Vercel**: importe o repositório (framework Next.js; `vercel.json` já define `gru1` e `pnpm vercel-build`). Em
+   *Settings → Environment Variables*:
+
+   | Variável | Produção | Preview (branch `staging`) | Preview (demais) |
+   |---|---|---|---|
+   | `DATABASE_URL` | Neon principal | Neon `staging` | integração Neon (automático) |
+   | `AUTH_SECRET` (≥ 32 caracteres) | próprio | próprio | próprio |
+   | `AUTH_RESEND_KEY`, `AUTH_EMAIL_FROM` | sim | sim | opcional |
+   | `ALLOWED_EMAIL_DOMAINS`, `ADMIN_EMAILS` | sim | sim | sim |
+   | `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPOSITORY` | sim | sim | — |
+   | `SISCOMEX_*` | quando aprovado | validação | — |
+
+   Ative *Deployment Protection → Protection Bypass for Automation* e guarde o segredo para o smoke.
+4. **GitHub Environments** (secrets por ambiente): `DATABASE_URL`; `TEAMS_WEBHOOK_URL`; `RESEND_API_KEY` e variáveis
+   `ALERT_*`; `SMOKE_SESSION_TOKEN`; `VERCEL_AUTOMATION_BYPASS_SECRET`; em produção também `BACKUP_PASSPHRASE`
+   (≥ 20 caracteres, guardada também fora do GitHub) e, quando houver, `SISCOMEX_PFX_BASE64`/`SISCOMEX_PFX_PASSWORD`.
+5. **Primeira carga** de cada banco: `DATABASE_URL=<neon> pnpm bootstrap:prod` (idempotente; leva minutos — o Comex
+   Stat pede 10 s a cada 429). Pode rodar de novo se uma fonte falhar.
+6. **Sessão do smoke** (por ambiente): `DATABASE_URL=<neon> pnpm -s smoke:session | gh secret set SMOKE_SESSION_TOKEN --env <ambiente>`.
+   Vale 90 dias, só leitura (`smoke@exemplo.dev`). Para revogar: apague as linhas desse usuário em `sessions`.
+
+Deploy do dia a dia: PR → preview com simulação; merge em `staging` → staging + smoke; merge em `main` → produção +
+smoke (`.github/workflows/deploy-smoke.yml`). Rollback: Vercel → *Deployments → Instant Rollback* (o banco não volta;
+por isso as migrações são aditivas).
+
+## 7. Checklist de go-live
+- [ ] `main` protegida exigindo CI verde; Environments `production` e `staging` criados com os secrets da seção 6.
+- [ ] Variáveis da Vercel conferidas: o build mostra `Ambiente: production` e não reclama de nenhuma variável.
+- [ ] Domínios permitidos (`ALLOWED_EMAIL_DOMAINS`) e administradores (`ADMIN_EMAILS`) corretos; login por e-mail
+      testado de ponta a ponta (link chega, entra, sai).
+- [ ] `pnpm bootstrap:prod` concluído sem ERRO; `/fontes` mostra Comex Stat e PTAX "em dia".
+- [ ] Alertas testados: *Actions → Ingest → Run workflow → ops* e uma mensagem de teste no canal do Teams; alerta de
+      free time chega por e-mail.
+- [ ] Certificado e-CNPJ instalado nos secrets e Siscomex validado em staging antes de `SISCOMEX_ALLOW_PRODUCTION`.
+- [ ] Dados reais substituindo o seed: nenhuma linha `source='sim'` em produção
+      (`select count(*) from shipments where source = 'sim'` = 0) e operação carregada por CSV/Siscomex.
+- [ ] Selo "exemplo" sumiu de todas as páginas; smoke de produção verde.
+- [ ] Backup: point-in-time ligado no Neon e primeira execução do workflow **Backup** com artefato gerado; ensaio
+      de restauração feito num branch.
+- [ ] `/api/health` monitorado de fora (ex.: monitor de uptime a cada 5 min).

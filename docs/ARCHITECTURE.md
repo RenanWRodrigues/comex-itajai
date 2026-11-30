@@ -270,3 +270,14 @@ integrações lê `/api/health` no navegador. Selo "exemplo" quando os embarques
 - ADR 0002 — Motor 3D próprio em canvas 2D (sem WebGL) por compatibilidade com navegadores corporativos e iframes.
 - ADR 0003 — Ingestão fora da requisição do usuário (jobs agendados) e leitura só do banco.
 - ADR 0004 — Siscomex atrás de feature flag e certificado no servidor; modo simulado por padrão.
+- ADR 0005 — Ambientes preview/staging/produção na Vercel (`gru1`) + Neon; variáveis validadas no build e na
+  largada (`src/lib/env.ts`); migrações depois do build com trava para destrutivas (`src/db/migrationGuard.ts`);
+  primeira carga `pnpm bootstrap:prod` (`src/jobs/bootstrap.ts`); alertas de operação no Teams (`src/jobs/ops.ts`).
+
+## Deploy e operação
+```
+PR ──► Vercel preview (branch Neon por PR + simulação) ──► merge staging ──► staging (Neon staging) ─► smoke
+                                                          merge main ─────► produção (Neon main) ───► smoke
+GitHub Actions (environment: production|staging): ingest.yml (cron) · nightly.yml (contratos + staging) ·
+backup.yml (semanal, criptografado) · deploy-smoke.yml · ci.yml (obrigatório na main)
+```

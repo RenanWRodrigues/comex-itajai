@@ -40,6 +40,12 @@ describe('ingestBcb', () => {
     expect(r.rows).toBeGreaterThan(900);
   });
 
+  it('carga histórica (bootstrap): `since` antecipa o início', async () => {
+    await ingestBcb(db, { now: '2026-11-27', api: fastApi(), currencies: ['USD'], since: '2023-11-27' });
+    expect((await fxRepo(db).between('USD', '2023-11-27', '2023-11-30'))[0]!.date).toBe('2023-11-27');
+    expect(new URL(srv.requests[0]!).searchParams.get('@dataInicial')).toBe("'11-27-2023'");
+  });
+
   it('é incremental e idempotente', async () => {
     await ingestBcb(db, { now: '2026-11-27', api: fastApi() });
     const count = async () => (await db.execute('select count(*)::int n from fx_rates')).rows[0];

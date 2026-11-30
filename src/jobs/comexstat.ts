@@ -101,10 +101,14 @@ export function chunkMonths(from: string, to: string, size: number): string[][] 
   return out;
 }
 
-/** Window of one scope/flow: last stored − revisions (or Jan of the previous year) → published. */
-export function windowFor(last: string | null, published: string): { from: string; to: string } | null {
+/**
+ * Window of one scope/flow: last stored − revisions (or Jan of the previous year) → published. `since` (the history
+ * load of `pnpm bootstrap:prod`) moves the start earlier, never later.
+ */
+export function windowFor(last: string | null, published: string, since?: string): { from: string; to: string } | null {
   const first = `${Number(published.slice(0, 4)) - 1}-01`;
-  const from = last ? addMonths(last, -REVISION_MONTHS) : first;
+  const base = last ? addMonths(last, -REVISION_MONTHS) : first;
+  const from = since && since < base ? since : base;
   return from <= published ? { from, to: published } : null;
 }
 
@@ -118,6 +122,8 @@ export type IngestComexOpts = {
   scopes?: readonly ComexScope[];
   /** Ingest even when the API's update date did not change since the last successful run. */
   force?: boolean;
+  /** First month (YYYY-MM) of a history load; see windowFor. */
+  since?: string;
 };
 
 export async function ingestComexStat(db: Db, opts: IngestComexOpts = {}): Promise<JobResult> {
@@ -180,7 +186,7 @@ export async function ingestComexStat(db: Db, opts: IngestComexOpts = {}): Promi
   let rows = 0;
   for (const spec of SCOPES.filter((s) => wanted.has(s.scope))) {
     for (const flow of FLOWS) {
-      const win = windowFor(await repo.lastYm(spec.scope, flow), published);
+      const win = windowFor(await repo.lastYm(spec.scope, flow), published, opts.since);
       if (!win) continue;
       for (const months of chunkMonths(win.from, win.to, spec.months)) {
         const q: Query = {

@@ -49,6 +49,8 @@ async function devLogin(base: string): Promise<string> {
 
 export default async function globalSetup(config: FullConfig): Promise<void> {
   const base = config.projects[0]?.use.baseURL ?? 'http://localhost:3000';
+  // A deployed URL (smoke) is a production build: nothing to compile, and the development login does not exist there.
+  if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(base)) return;
   const deadline = Date.now() + DEADLINE_MS;
   for (const route of ROUTES) await warm(new URL(route, base), deadline);
   // Admin pages: log in with the dev login (no redirect following, to keep the cookie) and open them, which also
