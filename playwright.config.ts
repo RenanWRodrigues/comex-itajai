@@ -14,7 +14,9 @@ export default defineConfig({
   expect: { timeout: 15_000 },
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  ...(process.env.CI ? { workers: 2 } : {}),
+  // Two workers locally too: Playwright's default (half the cores, 4 on an 8-core laptop) swamps the single `next dev`
+  // and 16 tests timed out at 30 s on Windows; with 2 the same tests pass. Override with --workers when needed.
+  workers: 2,
   reporter: process.env.CI ? [['html', { open: 'never' }], ['github']] : [['list']],
   use: {
     baseURL,
