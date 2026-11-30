@@ -83,4 +83,28 @@ describe('RotasView', () => {
     expect(screen.getByRole('button', { name: /Porto: Xangai · limpar/ })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('em Xangai');
   });
+
+  it('o botão do porto segue o filtro escolhido na hora, sem esperar a API (e o segundo clique desmarca)', async () => {
+    fetchMock.mockImplementation(() => new Promise<Response>(() => {})); // API lenta: nunca responde
+    const user = userEvent.setup();
+    render(<RotasView initial={data()} />);
+    const xangai = screen.getByRole('button', { name: 'Filtrar por Xangai' });
+    await user.click(xangai);
+    expect(xangai).toHaveAttribute('aria-pressed', 'true');
+    await user.click(xangai);
+    expect(xangai).toHaveAttribute('aria-pressed', 'false');
+    expect(fetchMock).toHaveBeenLastCalledWith('/api/rotas', expect.anything());
+    expect(window.location.search).toBe('');
+  });
+
+  it('limpar desmarca o botão do porto mesmo se a API falhar', async () => {
+    window.history.replaceState(null, '', '/rotas?port=CNSHA');
+    fetchMock.mockResolvedValue(new Response('erro', { status: 500 }));
+    const user = userEvent.setup();
+    render(<RotasView initial={data({ filters: { flow: 'all', period: 90, carrier: null, port: 'CNSHA' } })} />);
+    expect(screen.getByRole('button', { name: 'Filtrar por Xangai' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: /Porto: Xangai · limpar/ }));
+    expect(screen.getByRole('button', { name: 'Filtrar por Xangai' })).toHaveAttribute('aria-pressed', 'false');
+    expect(window.location.search).toBe('');
+  });
 });

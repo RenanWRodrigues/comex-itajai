@@ -44,7 +44,10 @@ export function RotasView({ initial }: { initial: RotasData }) {
   const portName = useMemo(() => new Map(routes.map((r) => [r.port, r.name])), [routes]);
   const nameOf = (locode: string) => portName.get(locode) ?? locode;
   const carrierName = (id: string | null) => (id ? (data.carriers.find((c) => c.id === id)?.name ?? id) : '—');
+  // `selected`: port of the numbers on screen (globe colors, matrix, labels). `picked`: port the user chose — the toggle
+  // buttons follow it at once, like the other filters, so "limpar" or a second click never leaves a stale pressed button.
   const selected = data.filters.port;
+  const picked = filters.port;
   const k = data.kpis;
 
   const worstCarrier = [...data.ranking].filter((r) => r.reliability !== null && r.calls >= 3).at(-1);
@@ -152,12 +155,12 @@ export function RotasView({ initial }: { initial: RotasData }) {
               { label: '< 88%', swatch: 'mg' },
             ]}
           />
-          <Globe routes={globeRoutes} bars={globeBars} origin={origin} center={[-25, 5]} label={globeLabel} height={560} onBarClick={(b) => b.id && change({ port: b.id === selected ? null : b.id })} />
+          <Globe routes={globeRoutes} bars={globeBars} origin={origin} center={[-25, 5]} label={globeLabel} height={560} onBarClick={(b) => b.id && change({ port: b.id === picked ? null : b.id })} />
           <div className={styles.portButtons} role="group" aria-label="Filtrar por porto">
             {[...routes]
               .sort((a, b) => b.teus - a.teus)
               .map((r) => (
-                <button key={r.port} type="button" className={controls.button} aria-pressed={r.port === selected} onClick={() => change({ port: r.port === selected ? null : r.port })}>
+                <button key={r.port} type="button" className={controls.button} aria-pressed={r.port === picked} onClick={() => change({ port: r.port === picked ? null : r.port })}>
                   Filtrar por {r.name}
                 </button>
               ))}
