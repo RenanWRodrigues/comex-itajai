@@ -51,7 +51,7 @@ O Claude Code não roda a ingestão real do Siscomex (`.claude/settings.json`): 
 5. Revogue o certificado antigo depois de confirmar que o novo funciona.
 
 ## 4. Outras situações
-- **Ninguém consegue entrar**: confira `ALLOWED_EMAIL_DOMAINS` (vazio bloqueia todo mundo), `AUTH_SECRET`,
+- **Ninguém consegue entrar**: confira `ALLOWED_EMAIL_DOMAINS` e `ALLOWED_EMAILS` (as duas vazias bloqueiam todo mundo), `AUTH_SECRET`,
   `AUTH_RESEND_KEY` e `AUTH_EMAIL_FROM` no Vercel. Sessões ficam na tabela `sessions`; apagar as linhas de um usuário
   encerra as sessões dele.
 - **Alguém precisa virar admin**: inclua o e-mail em `ADMIN_EMAILS` (vale no primeiro login) ou mude `users.role`
@@ -100,7 +100,7 @@ Decisões em `docs/adr/0005-deploy.md`. Preparação (uma vez):
    | `DATABASE_URL` | Neon principal | Neon `staging` | integração Neon (automático) |
    | `AUTH_SECRET` (≥ 32 caracteres) | próprio | próprio | próprio |
    | `AUTH_RESEND_KEY`, `AUTH_EMAIL_FROM` | sim | sim | opcional |
-   | `ALLOWED_EMAIL_DOMAINS`, `ADMIN_EMAILS` | sim | sim | sim |
+   | `ALLOWED_EMAIL_DOMAINS` e/ou `ALLOWED_EMAILS`, `ADMIN_EMAILS` | sim | sim | sim |
    | `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPOSITORY` | sim | sim | — |
    | `SISCOMEX_*` | quando aprovado | validação | — |
 
@@ -120,7 +120,7 @@ por isso as migrações são aditivas).
 ## 7. Checklist de go-live
 - [ ] `main` protegida exigindo CI verde; Environments `production` e `staging` criados com os secrets da seção 6.
 - [ ] Variáveis da Vercel conferidas: o build mostra `Ambiente: production` e não reclama de nenhuma variável.
-- [ ] Domínios permitidos (`ALLOWED_EMAIL_DOMAINS`) e administradores (`ADMIN_EMAILS`) corretos; login por e-mail
+- [ ] Domínios e e-mails permitidos (`ALLOWED_EMAIL_DOMAINS`, `ALLOWED_EMAILS`) e administradores (`ADMIN_EMAILS`) corretos; login por e-mail
       testado de ponta a ponta (link chega, entra, sai).
 - [ ] `pnpm bootstrap:prod` concluído sem ERRO; `/fontes` mostra Comex Stat e PTAX "em dia".
 - [ ] Alertas testados: *Actions → Ingest → Run workflow → ops* e uma mensagem de teste no canal do Teams; alerta de

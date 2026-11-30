@@ -40,6 +40,7 @@ export const envSchema = z
     AUTH_RESEND_KEY: opt,
     AUTH_EMAIL_FROM: opt,
     ALLOWED_EMAIL_DOMAINS: opt,
+    ALLOWED_EMAILS: opt,
     ADMIN_EMAILS: opt,
     APP_NOW: opt,
     SISCOMEX_ENABLED: z.enum(['true', 'false']).optional(),
@@ -55,8 +56,17 @@ export const envSchema = z
       if (!filled(e.DATABASE_URL)) need('DATABASE_URL', 'é obrigatória em produção (Postgres/Neon).');
       if (!filled(e.AUTH_SECRET)) need('AUTH_SECRET', 'é obrigatória em produção (gere com `openssl rand -base64 32`).');
       const domains = (e.ALLOWED_EMAIL_DOMAINS ?? '').split(',').filter((d) => d.trim());
-      if (!domains.length) need('ALLOWED_EMAIL_DOMAINS', 'vazia bloqueia todo login: informe os domínios permitidos.');
+      const emails = (e.ALLOWED_EMAILS ?? '').split(',').filter((d) => d.trim());
+      if (!domains.length && !emails.length) {
+        need('ALLOWED_EMAIL_DOMAINS', 'e ALLOWED_EMAILS vazias bloqueiam todo login: informe ALLOWED_EMAIL_DOMAINS ou ALLOWED_EMAILS.');
+      }
     }
+    const badEmail = (e.ALLOWED_EMAILS ?? '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .some((s) => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(s));
+    if (badEmail) need('ALLOWED_EMAILS', 'deve listar e-mails completos (nome@dominio), separados por vírgula; domínios vão em ALLOWED_EMAIL_DOMAINS.');
     if (deployed) {
       if (filled(e.DATABASE_URL) && !/^postgres(ql)?:\/\//.test(e.DATABASE_URL)) need('DATABASE_URL', 'deve ser postgres:// num ambiente publicado (PGlite não é compartilhado entre instâncias).');
       if (filled(e.AUTH_SECRET) && e.AUTH_SECRET.length < 32) need('AUTH_SECRET', 'precisa de pelo menos 32 caracteres.');

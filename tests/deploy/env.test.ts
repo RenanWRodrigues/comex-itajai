@@ -42,6 +42,18 @@ describe('envSchema', () => {
     expect(envProblems({ NODE_ENV: 'production', DATABASE_URL: 'postgres://x', AUTH_SECRET: 'y', ALLOWED_EMAIL_DOMAINS: ' , ' }).join()).toMatch(/ALLOWED_EMAIL_DOMAINS/);
   });
 
+  it('basta uma das listas de acesso: domínios ou e-mails exatos (ALLOWED_EMAILS)', () => {
+    const base = { NODE_ENV: 'production', DATABASE_URL: 'postgres://x', AUTH_SECRET: 'y' };
+    expect(envProblems({ ...base, ALLOWED_EMAILS: 'dono@gmail.com' })).toEqual([]);
+    expect(envProblems({ ...base, ALLOWED_EMAILS: ' , ' }).join()).toMatch(/ALLOWED_EMAIL_DOMAINS ou ALLOWED_EMAILS/);
+  });
+
+  it('ALLOWED_EMAILS só aceita endereços completos', () => {
+    const base = { NODE_ENV: 'production', DATABASE_URL: 'postgres://x', AUTH_SECRET: 'y', ALLOWED_EMAIL_DOMAINS: 'a.com' };
+    expect(envProblems({ ...base, ALLOWED_EMAILS: 'gmail.com' }).join()).toMatch(/ALLOWED_EMAILS/);
+    expect(envProblems({ ...base, ALLOWED_EMAILS: 'dono@gmail.com,@gmail.com' }).join()).toMatch(/ALLOWED_EMAILS/);
+  });
+
   it('ambiente publicado completo passa', () => {
     expect(envProblems(deployed)).toEqual([]);
     expect(envSchema.parse(deployed).appEnv).toBe('production');

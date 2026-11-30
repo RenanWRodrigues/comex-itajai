@@ -34,8 +34,9 @@
   banco, nunca os valores gravados.
 - **Acesso ao app** (prompt 19): Auth.js v5 (`src/auth.ts`) com login por e-mail (link mágico via Resend, válido por
   15 min, uso único) e **sessões no banco** (`sessions`; o cookie `authjs.session-token` guarda só um token aleatório,
-  httpOnly, SameSite=Lax, 30 dias). Só entram e-mails dos domínios de `ALLOWED_EMAIL_DOMAINS` (domínio exato; vazio =
-  ninguém, *fail closed*); `ADMIN_EMAILS` viram `admin` no primeiro login, o resto `viewer` (papel na tabela `users`).
+  httpOnly, SameSite=Lax, 30 dias). Só entram e-mails dos domínios de `ALLOWED_EMAIL_DOMAINS` (domínio exato) e os
+  endereços exatos de `ALLOWED_EMAILS` (para uma pessoa num provedor público, sem liberar o provedor inteiro); as duas
+  vazias = ninguém, *fail closed*; `ADMIN_EMAILS` viram `admin` no primeiro login, o resto `viewer` (papel na tabela `users`).
   O `middleware.ts` só faz a checagem otimista (sem cookie → `/login` ou 401); páginas, APIs e o CSV validam o token na
   tabela `sessions` a cada pedido (`db/repos/sessions.ts`), então cookie vencido ou forjado não dá acesso. `/admin/*`
   exige `admin`. Públicos: `/login`, `/api/auth/*`, `/api/health`, assets. Variáveis só do servidor: `AUTH_SECRET`

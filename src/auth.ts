@@ -1,6 +1,7 @@
 /**
  * Auth.js (NextAuth v5) — prompt 19. E-mail login with a magic link (Resend), database sessions in Postgres through
- * the Drizzle adapter, only domains in ALLOWED_EMAIL_DOMAINS (fail closed), ADMIN_EMAILS become admin.
+ * the Drizzle adapter, only domains in ALLOWED_EMAIL_DOMAINS or addresses in ALLOWED_EMAILS (fail closed), ADMIN_EMAILS
+ * become admin.
  * Without AUTH_RESEND_KEY outside production the link is written to the server log (no e-mail service needed to
  * develop or test); in production a missing key is a configuration error.
  */

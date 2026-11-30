@@ -20,13 +20,16 @@ const list = (v: string | undefined) =>
     .filter(Boolean);
 
 /**
- * Only e-mails of the domains in ALLOWED_EMAIL_DOMAINS (comma-separated, exact domain) can sign in. Empty or unset
- * → nobody (fail closed): the development login (devLoginEnabled) is the only way in until it is configured.
+ * Who can sign in: e-mails of the domains in ALLOWED_EMAIL_DOMAINS (comma-separated, exact domain) and the exact
+ * addresses in ALLOWED_EMAILS (comma-separated — one person on a public provider such as gmail.com, without opening
+ * the whole provider). Both empty or unset → nobody (fail closed): the development login (devLoginEnabled) is the
+ * only way in until it is configured.
  */
 export function isAllowedEmail(email: string | null | undefined, env: Env = process.env): boolean {
-  const domains = list(env.ALLOWED_EMAIL_DOMAINS);
-  const m = /^[^@\s]+@([^@\s]+)$/.exec((email ?? '').trim().toLowerCase());
-  return !!m && domains.includes(m[1]!);
+  const addr = (email ?? '').trim().toLowerCase();
+  const m = /^[^@\s]+@([^@\s]+)$/.exec(addr);
+  if (!m) return false;
+  return list(env.ALLOWED_EMAIL_DOMAINS).includes(m[1]!) || list(env.ALLOWED_EMAILS).includes(addr);
 }
 
 /** ADMIN_EMAILS (comma-separated) become `admin` on their first sign-in; everyone else is `viewer`. */

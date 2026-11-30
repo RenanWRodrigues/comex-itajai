@@ -15,6 +15,18 @@ describe('regras de acesso (prompt 19)', () => {
     expect(isAllowedEmail('ana@empresa.com.br', {})).toBe(false);
   });
 
+  it('ALLOWED_EMAILS libera e-mails exatos sem abrir o domínio inteiro', () => {
+    const env = { ALLOWED_EMAIL_DOMAINS: 'empresa.com.br', ALLOWED_EMAILS: ' Dono@Gmail.com , consultor@outlook.com' };
+    expect(isAllowedEmail('dono@gmail.com', env)).toBe(true);
+    expect(isAllowedEmail('  DONO@gmail.COM ', env)).toBe(true);
+    expect(isAllowedEmail('consultor@outlook.com', env)).toBe(true);
+    expect(isAllowedEmail('outra.pessoa@gmail.com', env)).toBe(false); // gmail.com itself stays closed
+    expect(isAllowedEmail('dono@gmail.com.evil.com', env)).toBe(false);
+    expect(isAllowedEmail('ana@empresa.com.br', env)).toBe(true); // domains still work
+    expect(isAllowedEmail('dono@gmail.com', { ALLOWED_EMAILS: 'dono@gmail.com' })).toBe(true); // only the list
+    expect(isAllowedEmail('dono@gmail.com', { ALLOWED_EMAILS: ' , ' })).toBe(false);
+  });
+
   it('ADMIN_EMAILS viram admin; o resto é viewer', () => {
     const env = { ADMIN_EMAILS: 'chefe@empresa.com.br' };
     expect(roleFor('Chefe@Empresa.com.br', env)).toBe('admin');
