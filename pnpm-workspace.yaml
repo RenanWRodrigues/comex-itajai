@@ -5,6 +5,9 @@ onlyBuiltDependencies:
 # source map path traversal). 8.5.x is semver-compatible; remove when Next ships a patched postcss.
 overrides:
   'next>postcss': ^8.5.23
+  # drizzle-kit 0.31 (latest) still loads TS through @esbuild-kit, pinned to esbuild 0.18 (GHSA-67mh-4wv8-2f99,
+  # moderate: dev server answers cross-origin requests). Same transform API in 0.25, which the project already uses.
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0
 # Next 15.5 on Windows: next-font-manifest-plugin looks for '/next-font-loader/index.js?' in webpack requests, which use
 # backslashes on Windows, so the font manifest came out empty and no font preload was emitted (Linux/Vercel were fine).
 # Without the preload Inter arrived after the first paint (CLS) or, with font-display 'optional', never showed.

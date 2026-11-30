@@ -4,6 +4,8 @@
  * validates and returns a preview of the first 20 lines and the errors per line → "Importar" (only with 0 errors),
  * or "Importar válidas" after an explicit confirmation. The server validates again before writing.
  */
+// Before any Zod parse in the browser: no `new Function` probe under the production CSP.
+import '@/app/_lib/zodBrowser';
 import { useId, useRef, useState, useTransition } from 'react';
 import { Card } from '@/components/ui/Card';
 import { Pill } from '@/components/ui/Pill';

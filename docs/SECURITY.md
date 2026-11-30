@@ -58,8 +58,11 @@
   nomes de variáveis do servidor (`AUTH_SECRET`, `SISCOMEX_PFX`…), o host do Portal Único, certificado, chave privada
   ou token. `tests/security/fixtures.test.ts` faz a mesma busca por valores nas fixtures e modelos.
 - **Auditoria**: `pnpm audit --audit-level=high` no CI. O `postcss` fixado pelo Next 15 (8.4.31, vulnerável) é trocado
-  por 8.5.x via `overrides` em `pnpm-workspace.yaml` — remover quando o Next atualizar. Resta um aviso moderado do
-  `esbuild` antigo dentro do `drizzle-kit` (ferramenta de desenvolvimento; não vai para produção).
+  por 8.5.x via `overrides` em `pnpm-workspace.yaml` — remover quando o Next atualizar. O `esbuild` 0.18 que o
+  `drizzle-kit` traz por `@esbuild-kit` (aviso moderado) também é trocado pelo 0.25 via `overrides`. `pnpm audit`: zero.
+- **Zod no navegador**: a CSP de produção bloqueia `eval`; o Zod 4 testa `new Function` para compilar validadores e a
+  CSP registrava a violação. Componentes de cliente que validam com Zod importam `src/app/_lib/zodBrowser.ts`
+  (`jitless`), só no navegador.
 - **Uploads CSV** (`/admin/importar`, prompt 11): limite 10 MB (conferido no navegador e no servidor), validação Zod
   linha a linha **refeita no servidor** antes de gravar, gravação em transação (tudo ou nada), registro em
   `ingestion_runs` (`source='csv'`, usuário). Células de texto que começam com `=`, `+`, `-`, `@`, tab ou CR ganham um
