@@ -1,17 +1,18 @@
 /**
  * Auth.js (NextAuth v5) — prompt 19. E-mail login with a magic link (Resend), database sessions in Postgres through
  * the Drizzle adapter, only domains in ALLOWED_EMAIL_DOMAINS or addresses in ALLOWED_EMAILS (fail closed), ADMIN_EMAILS
- * become admin.
+ * become admin. Optional "Entrar com Google" (AUTH_GOOGLE_ID/AUTH_GOOGLE_SECRET) with the same lists.
  * Without AUTH_RESEND_KEY outside production the link is written to the server log (no e-mail service needed to
  * develop or test); in production a missing key is a configuration error.
  */
 import NextAuth, { type NextAuthConfig } from 'next-auth';
+import Google from 'next-auth/providers/google';
 import Resend from 'next-auth/providers/resend';
 import { DrizzleAdapter } from '@auth/drizzle-adapter';
 import { eq } from 'drizzle-orm';
 import { getDb } from '@/db/app';
 import { accounts, sessions, users, verification_tokens } from '@/db/schema';
-import { isAllowedEmail, roleFor, SESSION_DAYS } from '@/lib/auth/session';
+import { canSignIn, googleLoginEnabled, roleFor, SESSION_DAYS } from '@/lib/auth/session';
 import { createLogger } from '@/lib/log';
 
 const log = createLogger().child({ component: 'auth' });
@@ -47,10 +48,15 @@ export const { handlers, auth, signIn, signOut } = NextAuth(async (): Promise<Ne
             }
           : {}),
       }),
+      // "Entrar com Google" (only with AUTH_GOOGLE_ID/AUTH_GOOGLE_SECRET). Linking by e-mail lets someone who first
+      // came in by magic link use Google on the same user; safe because canSignIn demands Google's email_verified.
+      ...(googleLoginEnabled() ? [Google({ allowDangerousEmailAccountLinking: true })] : []),
     ],
     callbacks: {
-      // Refuse e-mails outside the allowed domains before any link is sent (and again when it is used).
-      signIn: ({ user }) => isAllowedEmail(user.email),
+      // Refuse addresses outside the access lists before any link is sent (and again when it is used); with Google,
+      // also unverified addresses.
+      signIn: ({ user, account, profile }) =>
+        canSignIn({ email: user.email, provider: account?.provider, ...(profile?.email_verified !== undefined ? { emailVerified: profile.email_verified === true } : {}) }),
     },
     events: {
       async createUser({ user }) {

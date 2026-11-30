@@ -49,6 +49,7 @@ fora do ar desde 23/06/2026 (`/porto` explica e mostra o estado vazio).
 | `AUTH_RESEND_KEY`, `AUTH_EMAIL_FROM` | Envio do link de acesso |
 | `ALLOWED_EMAIL_DOMAINS` | Domínios que podem entrar (vazio = ninguém) |
 | `ALLOWED_EMAILS` | E-mails exatos que também podem entrar (ex.: um Gmail), sem liberar o domínio inteiro |
+| `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | Opcional: botão "Entrar com Google" (mesmas listas de acesso; RUNBOOK §6) |
 | `ADMIN_EMAILS` | E-mails que viram administradores no primeiro login |
 | `API_RATE_LIMIT` | Consultas por minuto por usuário na API (padrão 240) |
 | `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPOSITORY`, `GITHUB_DISPATCH_REF` | "Rodar agora" em `/fontes` |

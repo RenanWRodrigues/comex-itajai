@@ -110,7 +110,14 @@ Decisões em `docs/adr/0005-deploy.md`. Preparação (uma vez):
    (≥ 20 caracteres, guardada também fora do GitHub) e, quando houver, `SISCOMEX_PFX_BASE64`/`SISCOMEX_PFX_PASSWORD`.
 5. **Primeira carga** de cada banco: `DATABASE_URL=<neon> pnpm bootstrap:prod` (idempotente; leva minutos — o Comex
    Stat pede 10 s a cada 429). Pode rodar de novo se uma fonte falhar.
-6. **Sessão do smoke** (por ambiente): `DATABASE_URL=<neon> pnpm -s smoke:session | gh secret set SMOKE_SESSION_TOKEN --env <ambiente>`.
+6. **Entrar com Google** (opcional): Google Cloud Console → *APIs e serviços* → *Tela de consentimento OAuth*
+   (tipo **Externo**, nome do app, seu e-mail; em *Público-alvo*, adicione como **usuário de teste** cada e-mail que
+   vai entrar enquanto o app estiver "Em teste") → *Credenciais* → *Criar credenciais* → **ID do cliente OAuth**,
+   tipo **Aplicativo da Web**, *URI de redirecionamento autorizado*:
+   `https://<dominio-de-producao>/api/auth/callback/google`. Copie o ID e o segredo para `AUTH_GOOGLE_ID` e
+   `AUTH_GOOGLE_SECRET` (Vercel, **só Production** — os previews mudam de endereço a cada deploy e continuam com o
+   link por e-mail) e faça o redeploy. Quem entra continua limitado a `ALLOWED_EMAILS`/`ALLOWED_EMAIL_DOMAINS`.
+7. **Sessão do smoke** (por ambiente): `DATABASE_URL=<neon> pnpm -s smoke:session | gh secret set SMOKE_SESSION_TOKEN --env <ambiente>`.
    Vale 90 dias, só leitura (`smoke@exemplo.dev`). Para revogar: apague as linhas desse usuário em `sessions`.
 
 Deploy do dia a dia: PR → preview com simulação; merge em `staging` → staging + smoke; merge em `main` → produção +

@@ -32,6 +32,21 @@ export function isAllowedEmail(email: string | null | undefined, env: Env = proc
   return list(env.ALLOWED_EMAIL_DOMAINS).includes(m[1]!) || list(env.ALLOWED_EMAILS).includes(addr);
 }
 
+/** "Entrar com Google" exists only where both AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET are set (Auth.js reads them). */
+export function googleLoginEnabled(env: Env = process.env): boolean {
+  return !!env.AUTH_GOOGLE_ID?.trim() && !!env.AUTH_GOOGLE_SECRET?.trim();
+}
+
+/**
+ * The Auth.js signIn gate, for every provider: the address must be on the access lists (isAllowedEmail). With Google
+ * the address must also be verified by Google (`email_verified`), because Google accounts are linked to an existing
+ * user by e-mail (src/auth.ts) — an unverified address could otherwise take over that user.
+ */
+export function canSignIn(a: { email: string | null | undefined; provider: string | undefined; emailVerified?: boolean }, env: Env = process.env): boolean {
+  if (a.provider === 'google' && a.emailVerified !== true) return false;
+  return isAllowedEmail(a.email, env);
+}
+
 /** ADMIN_EMAILS (comma-separated) become `admin` on their first sign-in; everyone else is `viewer`. */
 export function roleFor(email: string, env: Env = process.env): Role {
   return list(env.ADMIN_EMAILS).includes(email.trim().toLowerCase()) ? 'admin' : 'viewer';

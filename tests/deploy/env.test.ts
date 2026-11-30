@@ -48,6 +48,13 @@ describe('envSchema', () => {
     expect(envProblems({ ...base, ALLOWED_EMAILS: ' , ' }).join()).toMatch(/ALLOWED_EMAIL_DOMAINS ou ALLOWED_EMAILS/);
   });
 
+  it('login com Google exige o par AUTH_GOOGLE_ID e AUTH_GOOGLE_SECRET', () => {
+    const base = { NODE_ENV: 'production', DATABASE_URL: 'postgres://x', AUTH_SECRET: 'y', ALLOWED_EMAILS: 'dono@gmail.com' };
+    expect(envProblems({ ...base, AUTH_GOOGLE_ID: 'id' }).join()).toMatch(/AUTH_GOOGLE_SECRET/);
+    expect(envProblems({ ...base, AUTH_GOOGLE_SECRET: 's' }).join()).toMatch(/AUTH_GOOGLE_ID/);
+    expect(envProblems({ ...base, AUTH_GOOGLE_ID: 'id', AUTH_GOOGLE_SECRET: 's' })).toEqual([]);
+  });
+
   it('ALLOWED_EMAILS só aceita endereços completos', () => {
     const base = { NODE_ENV: 'production', DATABASE_URL: 'postgres://x', AUTH_SECRET: 'y', ALLOWED_EMAIL_DOMAINS: 'a.com' };
     expect(envProblems({ ...base, ALLOWED_EMAILS: 'gmail.com' }).join()).toMatch(/ALLOWED_EMAILS/);

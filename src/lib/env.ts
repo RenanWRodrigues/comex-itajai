@@ -41,6 +41,8 @@ export const envSchema = z
     AUTH_EMAIL_FROM: opt,
     ALLOWED_EMAIL_DOMAINS: opt,
     ALLOWED_EMAILS: opt,
+    AUTH_GOOGLE_ID: opt,
+    AUTH_GOOGLE_SECRET: opt,
     ADMIN_EMAILS: opt,
     APP_NOW: opt,
     SISCOMEX_ENABLED: z.enum(['true', 'false']).optional(),
@@ -75,6 +77,10 @@ export const envSchema = z
     if (appEnv === 'staging' || appEnv === 'production') {
       if (!filled(e.AUTH_RESEND_KEY)) need('AUTH_RESEND_KEY', 'é obrigatória: sem ela o link de login não é enviado.');
       if (!filled(e.AUTH_EMAIL_FROM)) need('AUTH_EMAIL_FROM', 'é obrigatória (remetente verificado no Resend).');
+    }
+    if (filled(e.AUTH_GOOGLE_ID) !== filled(e.AUTH_GOOGLE_SECRET)) {
+      if (!filled(e.AUTH_GOOGLE_ID)) need('AUTH_GOOGLE_ID', 'falta: o login com Google precisa de AUTH_GOOGLE_ID e AUTH_GOOGLE_SECRET juntos.');
+      else need('AUTH_GOOGLE_SECRET', 'falta: o login com Google precisa de AUTH_GOOGLE_ID e AUTH_GOOGLE_SECRET juntos.');
     }
     if (e.SISCOMEX_ENABLED === 'true') {
       if (!filled(e.SISCOMEX_PFX_BASE64)) need('SISCOMEX_PFX_BASE64', 'é obrigatória com SISCOMEX_ENABLED=true (certificado e-CNPJ em base64).');

@@ -3,8 +3,8 @@ import { Card } from '@/components/ui/Card';
 import { DashboardShell } from '@/components/ui/DashboardShell';
 import controls from '@/components/ui/controls.module.css';
 import { getCurrentUser } from '@/lib/auth/server';
-import { devLoginEnabled, safeNext } from '@/lib/auth/session';
-import { sendMagicLink } from './actions';
+import { devLoginEnabled, googleLoginEnabled, safeNext } from '@/lib/auth/session';
+import { sendMagicLink, signInWithGoogle } from './actions';
 import styles from './login.module.css';
 
 export type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -16,7 +16,9 @@ const ERRORS: Record<string, string> = {
   AccessDenied: 'Este e-mail não está autorizado. Use o e-mail da empresa ou fale com a equipe responsável.',
   Verification: 'O link expirou ou já foi usado. Peça um novo abaixo.',
   EmailInvalido: 'Informe um e-mail válido.',
-  Configuration: 'O login por e-mail não está configurado neste ambiente.',
+  Configuration: 'Este tipo de login não está configurado neste ambiente.',
+  OAuthAccountNotLinked: 'Este e-mail já está ligado a outra forma de login. Entre pelo link de e-mail.',
+  OAuthCallbackError: 'O Google não confirmou o login. Tente de novo.',
 };
 
 /**
@@ -29,6 +31,7 @@ export async function LoginScreen({ searchParams, sent }: { searchParams: Search
   if (await getCurrentUser()) redirect(next);
   const error = one(params.error);
   const dev = devLoginEnabled();
+  const google = googleLoginEnabled();
   return (
     <DashboardShell section="Comex Marítimo · Itajaí–Navegantes" headline="Entre com o e-mail da empresa" highlight="e-mail" lede="Enviamos um link de acesso que vale por 15 minutos. Não há senha.">
       <div className={styles.wrap}>
@@ -42,6 +45,15 @@ export async function LoginScreen({ searchParams, sent }: { searchParams: Search
             <p role="status" className={styles.ok}>
               Se o e-mail estiver autorizado, o link de acesso chega em instantes. Ele vale por 15 minutos e só pode ser usado uma vez.
             </p>
+          ) : null}
+          {google && !sent ? (
+            <form action={signInWithGoogle} className={styles.google}>
+              <input type="hidden" name="next" value={next} />
+              <button type="submit" className={controls.button}>
+                Entrar com Google
+              </button>
+              <p className={styles.or}>ou receba um link por e-mail</p>
+            </form>
           ) : null}
           <form action={sendMagicLink} className={styles.form}>
             <input type="hidden" name="next" value={next} />

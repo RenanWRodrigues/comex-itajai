@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cookieValue, devEmail, devLoginEnabled, isAllowedEmail, roleFor, safeNext, sessionTokenFrom } from './session';
+import { canSignIn, cookieValue, devEmail, devLoginEnabled, googleLoginEnabled, isAllowedEmail, roleFor, safeNext, sessionTokenFrom } from './session';
 
 describe('regras de acesso (prompt 19)', () => {
   it('só e-mails dos domínios permitidos; sem lista, ninguém (fail closed)', () => {
@@ -25,6 +25,23 @@ describe('regras de acesso (prompt 19)', () => {
     expect(isAllowedEmail('ana@empresa.com.br', env)).toBe(true); // domains still work
     expect(isAllowedEmail('dono@gmail.com', { ALLOWED_EMAILS: 'dono@gmail.com' })).toBe(true); // only the list
     expect(isAllowedEmail('dono@gmail.com', { ALLOWED_EMAILS: ' , ' })).toBe(false);
+  });
+
+  it('Google só aparece com ID e segredo configurados', () => {
+    expect(googleLoginEnabled({ AUTH_GOOGLE_ID: 'id', AUTH_GOOGLE_SECRET: 's' })).toBe(true);
+    expect(googleLoginEnabled({ AUTH_GOOGLE_ID: 'id' })).toBe(false);
+    expect(googleLoginEnabled({ AUTH_GOOGLE_ID: ' ', AUTH_GOOGLE_SECRET: 's' })).toBe(false);
+    expect(googleLoginEnabled({})).toBe(false);
+  });
+
+  it('canSignIn: lista de acesso para todos; pelo Google, só e-mail verificado', () => {
+    const env = { ALLOWED_EMAILS: 'dono@gmail.com' };
+    expect(canSignIn({ email: 'dono@gmail.com', provider: 'resend' }, env)).toBe(true);
+    expect(canSignIn({ email: 'dono@gmail.com', provider: 'google', emailVerified: true }, env)).toBe(true);
+    expect(canSignIn({ email: 'dono@gmail.com', provider: 'google', emailVerified: false }, env)).toBe(false);
+    expect(canSignIn({ email: 'dono@gmail.com', provider: 'google' }, env)).toBe(false); // missing claim = not verified
+    expect(canSignIn({ email: 'outro@gmail.com', provider: 'google', emailVerified: true }, env)).toBe(false);
+    expect(canSignIn({ email: null, provider: 'google', emailVerified: true }, env)).toBe(false);
   });
 
   it('ADMIN_EMAILS viram admin; o resto é viewer', () => {

@@ -58,7 +58,8 @@ pnpm seed:sim            # dados simulados determinísticos (semente 20261124); 
 pnpm db:prune --dry-run  # retenção LGPD (DATA_RETENTION_MONTHS, padrão 60); sem --dry-run apaga
 # login: http://localhost:3000/login (link mágico; sem AUTH_RESEND_KEY o link sai no terminal do servidor)
 # atalho de desenvolvimento: http://localhost:3000/api/dev/login?role=admin&next=/admin/importar (nunca em produção)
-# variáveis de acesso: AUTH_SECRET, AUTH_RESEND_KEY, AUTH_EMAIL_FROM, ALLOWED_EMAIL_DOMAINS, ALLOWED_EMAILS, ADMIN_EMAILS;
+# variáveis de acesso: AUTH_SECRET, AUTH_RESEND_KEY, AUTH_EMAIL_FROM, ALLOWED_EMAIL_DOMAINS, ALLOWED_EMAILS, ADMIN_EMAILS,
+# AUTH_GOOGLE_ID/AUTH_GOOGLE_SECRET (opcional: "Entrar com Google");
 # "rodar agora" em /fontes: GITHUB_DISPATCH_TOKEN, GITHUB_REPOSITORY, GITHUB_DISPATCH_REF; APP_NOW=<ISO> fixa o relógio fora de produção
 pnpm ingest --source=comexstat|antaq|bcb|siscomex|all [--force]   # --force: Comex Stat mesmo sem atualização nova
 pnpm job:quality         # regras de qualidade + frescor → data_quality_issues
